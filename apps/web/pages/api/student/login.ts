@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import { fetchFromAirtable, fetchAirtableRecord, findAirtableRecords } from '@/lib/airtable'
+import { fetchFromDB as fetchFromAirtable, fetchDBRecord as fetchAirtableRecord, findDBRecords as findAirtableRecords } from '@/lib/database'
 import { supabase } from '@/lib/supabaseClient'
+import { setSessionCookie } from '@/lib/auth'
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
@@ -69,6 +70,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const parsedTokens = parseInt(String(rawTokens), 10)
     const rawClasses = record.fields['Classes Remaining'] ?? record.fields['ClassesRemaining'] ?? 0
     const parsedClasses = parseInt(String(rawClasses), 10)
+
+    setSessionCookie(res, { sub: record.id, role: 'student' })
 
     return res.status(200).json({
       id: record.id,

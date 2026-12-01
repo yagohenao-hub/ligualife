@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word Formation Lab — Taller Creativo | LinguaLife</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #E8EDF7;
+      --surface: #F4F7FD;
+      --surface-2: #EAEFFA;
+      --sunk: #DCE4F3;
+      --border: rgba(30, 41, 59, 0.12);
+      --ink: #182032;
+      --ink-2: #334155;
+      --muted: #64748B;
+      --cyan: #1AC1E7;
+      --cyan-ink: #0369A1;
+      --pink: #FF5076;
+      --pink-ink: #BE123C;
+      --purple: #8C31C5;
+      --purple-ink: #6B21A8;
+      --yellow: #FDBA3B;
+      --yellow-ink: #92400E;
+      --mint: #10B981;
+      --mint-ink: #065F46;
+      --clay: 0 18px 34px -16px rgba(35, 45, 65, 0.22), inset 2px 2px 4px rgba(255, 255, 255, 0.9), inset -2px -4px 8px rgba(35, 45, 65, 0.05);
+      --clay-sm: 0 8px 18px -10px rgba(35, 45, 65, 0.18), inset 1px 1px 2px rgba(255, 255, 255, 0.85);
+      --well: inset 3px 4px 10px -3px rgba(35, 45, 65, 0.18), inset -2px -2px 5px rgba(255, 255, 255, 0.85);
+      --mono: 'JetBrains Mono', monospace;
+      --display: 'Outfit', sans-serif;
+    }
+
+    body.dark {
+      --bg: #090C10;
+      --surface: #121722;
+      --surface-2: #1A2232;
+      --sunk: #0C1018;
+      --border: rgba(255, 255, 255, 0.10);
+      --ink: #F1F5F9;
+      --ink-2: #CBD5E1;
+      --muted: #94A3B8;
+      --cyan-ink: #38BDF8;
+      --pink-ink: #FF7A97;
+      --purple-ink: #D8B4FE;
+      --yellow-ink: #FDBA3B;
+      --mint: #34D399;
+      --mint-ink: #6EE7B7;
+      --clay: 0 22px 40px -20px rgba(0, 0, 0, 0.85), inset 1px 2px 3px rgba(255, 255, 255, 0.08), inset -3px -5px 9px rgba(0, 0, 0, 0.65);
+      --clay-sm: 0 10px 22px -12px rgba(0, 0, 0, 0.7), inset 1px 1px 2px rgba(255, 255, 255, 0.06);
+      --well: inset 4px 5px 11px -3px rgba(0, 0, 0, 0.8), inset -1px -2px 4px rgba(255, 255, 255, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 12%, rgba(253, 186, 59, 0.15) 0%, transparent 32%),
+        radial-gradient(circle at 88% 15%, rgba(26, 193, 231, 0.16) 0%, transparent 36%),
+        radial-gradient(circle at 82% 86%, rgba(140, 49, 197, 0.13) 0%, transparent 36%),
+        radial-gradient(circle at 12% 88%, rgba(255, 80, 118, 0.12) 0%, transparent 34%);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(244, 247, 253, 0.86);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    body.dark .topbar { background: rgba(13, 17, 25, 0.88); }
+
+    .brand-group { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .pill-tag {
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 0.24rem 0.65rem; border-radius: 999px;
+      background: rgba(26, 193, 231, 0.15); color: var(--cyan-ink); border: 1px solid rgba(26, 193, 231, 0.35);
+    }
+
+    .hud-group { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .hud-stat {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.78rem; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      box-shadow: var(--clay-sm); font-size: 0.8rem; font-weight: 800;
+    }
+
+    .btn {
+      font-family: inherit; font-weight: 700; font-size: 0.82rem;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      padding: 0.45rem 0.9rem; border-radius: 11px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      box-shadow: var(--clay-sm); transition: all 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--cyan); }
+    .btn-primary {
+      background: linear-gradient(135deg, #1AC1E7 0%, #8C31C5 100%);
+      color: #fff; border: none;
+    }
+    .btn-cyan { background: var(--cyan); color: #090C10; border: none; font-weight: 800; }
+    .btn-pink { background: var(--pink); color: #fff; border: none; font-weight: 800; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 1.75rem 2rem;
+      box-shadow: var(--clay);
+      margin-bottom: 1.25rem;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding: 1.35rem; } }
+
+    .hero h1 {
+      font-family: var(--display); font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-weight: 900; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 0.55rem;
+    }
+    .grad-text {
+      background: linear-gradient(135deg, #1AC1E7 0%, #8C31C5 52%, #FF5076 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { color: var(--ink-2); font-size: 0.94rem; }
+
+    .golden-rule-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem 1.15rem;
+      box-shadow: var(--well);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .rule-row { display: flex; align-items: center; gap: 0.6rem; font-size: 0.84rem; font-weight: 600; }
+    .rule-badge {
+      font-size: 0.7rem; font-weight: 800; padding: 0.18rem 0.52rem; border-radius: 7px;
+      text-transform: uppercase; letter-spacing: 0.04em; flex-shrink: 0;
+    }
+
+    /* Mode Tabs Strip */
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.35rem;
+    }
+    @media (max-width: 900px) { .tabs-nav { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .tabs-nav { grid-template-columns: 1fr; } }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.8rem 0.9rem;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--clay-sm);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--ink);
+    }
+    .tab-btn:hover { transform: translateY(-2px); border-color: var(--cyan); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(26, 193, 231, 0.18), rgba(140, 49, 197, 0.16));
+      border-color: var(--cyan);
+      box-shadow: 0 10px 22px -10px rgba(26, 193, 231, 0.35);
+    }
+    .tab-icon {
+      width: 36px; height: 36px; border-radius: 11px;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0;
+    }
+    .tab-title { display: block; font-size: 0.86rem; font-weight: 800; line-height: 1.2; }
+    .tab-sub { display: block; font-size: 0.71rem; color: var(--muted); margin-top: 0.12rem; }
+
+    /* Panels */
+    .panel { display: none; animation: fadeIn 0.25s ease-out; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1.65rem;
+      box-shadow: var(--clay);
+      margin-bottom: 1.25rem;
+    }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+    .section-head h2 { font-family: var(--display); font-size: 1.35rem; font-weight: 800; }
+    .section-head p { color: var(--muted); font-size: 0.86rem; margin-top: 0.2rem; }
+
+    /* Chips */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .chip {
+      font-family: inherit; font-size: 0.83rem; font-weight: 700;
+      padding: 0.46rem 0.9rem; border-radius: 11px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--ink);
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .chip:hover { border-color: var(--cyan); transform: translateY(-1px); }
+    .chip.active-cyan { background: var(--cyan); color: #090C10; border-color: transparent; }
+    .chip.active-purple { background: var(--purple); color: #fff; border-color: transparent; }
+    .chip.active-pink { background: var(--pink); color: #fff; border-color: transparent; }
+    .chip.active-yellow { background: var(--yellow); color: #090C10; border-color: transparent; }
+    .chip.active-mint { background: var(--mint); color: #090C10; border-color: transparent; }
+
+    /* TAB 1: Máquina de LEGO (Interruptor + Núcleo + Adaptador) */
+    .lego-explain-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 820px) { .lego-explain-strip { grid-template-columns: 1fr; } }
+    .lego-explain-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.8rem 1rem;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--ink-2);
+    }
+    .lego-explain-pill strong { display: block; font-size: 0.84rem; margin-bottom: 0.2rem; }
+
+    .combo-stage {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.5rem;
+      box-shadow: var(--well);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-top: 1.15rem;
+    }
+    .combo-badge-box {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.45rem 1rem; margin: 0 auto 0.75rem;
+      border-radius: 999px; font-size: 0.85rem; font-weight: 800;
+      background: rgba(26, 193, 231, 0.14); border: 1px solid rgba(26, 193, 231, 0.35);
+      color: var(--cyan-ink);
+      transition: all 0.25s ease;
+    }
+    .combo-badge-box.spell-glow {
+      border-color: var(--yellow);
+      background: rgba(253, 186, 59, 0.18);
+      color: var(--yellow-ink);
+      box-shadow: 0 0 22px rgba(253, 186, 59, 0.25);
+    }
+    .morpheme-formula {
+      display: flex; align-items: center; justify-content: center; gap: 0.45rem; flex-wrap: wrap;
+      margin: 0.85rem 0;
+    }
+    .m-block {
+      padding: 0.38rem 0.72rem; border-radius: 10px; font-family: var(--mono); font-weight: 700; font-size: 0.92rem;
+    }
+    .m-prefix { background: rgba(255, 80, 118, 0.16); color: var(--pink-ink); border: 1px solid rgba(255, 80, 118, 0.35); }
+    .m-spell { background: rgba(253, 186, 59, 0.22); color: var(--yellow-ink); border: 1px solid rgba(253, 186, 59, 0.5); }
+    .m-root { background: rgba(26, 193, 231, 0.16); color: var(--cyan-ink); border: 1px solid rgba(26, 193, 231, 0.4); }
+    .m-suffix { background: rgba(140, 49, 197, 0.16); color: var(--purple-ink); border: 1px solid rgba(140, 49, 197, 0.4); }
+
+    .result-word {
+      font-family: var(--display); font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 900; letter-spacing: -0.02em; margin: 0.25rem 0;
+    }
+    .ipa-tag {
+      font-family: var(--mono); font-size: 0.86rem; color: var(--cyan-ink);
+      background: rgba(26, 193, 231, 0.12); padding: 0.18rem 0.6rem; border-radius: 7px;
+      display: inline-block; margin-bottom: 0.65rem;
+    }
+    .example-card {
+      background: var(--surface); border-left: 4px solid var(--cyan);
+      border-radius: 0 12px 12px 0; padding: 0.8rem 1rem; text-align: left;
+      margin-top: 0.9rem; font-size: 0.9rem;
+    }
+
+    /* Máquina de LEGO (Circuito de 3 piezas) */
+    .lego-slot-inline {
+      display: inline-block; min-width: 150px; padding: 0.15rem 0.7rem; margin: 0 0.25rem;
+      border-radius: 10px; border: 2px dashed var(--cyan); background: rgba(26, 193, 231, 0.12);
+      font-family: var(--mono); font-weight: 700; color: var(--cyan-ink);
+    }
+    .lego-machine {
+      display: grid; grid-template-columns: 1fr auto 1.15fr auto 1fr; gap: 0.75rem; align-items: stretch;
+      margin-bottom: 0.5rem;
+    }
+    @media (max-width: 880px) {
+      .lego-machine { grid-template-columns: 1fr; }
+      .lego-plus { display: none; }
+    }
+    .lego-plus {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; font-weight: 900; color: var(--muted);
+    }
+    .lego-block {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; padding: 1.05rem;
+      display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    .lego-block.piece-left { border-top: 3px solid var(--pink); }
+    .lego-block.piece-core { border-top: 3px solid var(--cyan); }
+    .lego-block.piece-right { border-top: 3px solid var(--purple); }
+    .lego-block-title { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* TAB 3: 80/20 + 3+1 Spells */
+    .pack-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem;
+    }
+    @media (max-width: 720px) { .pack-grid { grid-template-columns: 1fr; } }
+    .pack-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; padding: 1.2rem;
+    }
+    .pack-title { font-family: var(--display); font-size: 1.08rem; font-weight: 800; margin-bottom: 0.45rem; display: flex; align-items: center; gap: 0.45rem; }
+    .suffix-pill {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.35rem 0.7rem; border-radius: 9px; font-family: var(--mono); font-size: 0.8rem; font-weight: 700;
+      background: var(--surface); border: 1px solid var(--border); cursor: pointer; margin: 0.22rem 0.22rem 0 0;
+      transition: 0.15s;
+    }
+    .suffix-pill:hover { border-color: var(--cyan); transform: translateY(-1px); }
+
+    .spells-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem;
+    }
+    .spell-card {
+      background: var(--surface-2); border: 1px solid rgba(253, 186, 59, 0.4); border-radius: 16px;
+      padding: 1.05rem; display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .spell-example-btn {
+      display: flex; justify-content: space-between; align-items: center; width: 100%;
+      padding: 0.42rem 0.65rem; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .spell-example-btn:hover { border-color: var(--yellow); }
+
+    /* TAB 4: Family of 4 */
+    .family-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem;
+    }
+    .family-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; padding: 1.1rem;
+      display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    .family-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .f-slot {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 0.55rem 0.7rem;
+      display: flex; flex-direction: column; gap: 0.15rem;
+    }
+    .f-role { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    .f-word { font-size: 0.95rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+    .f-input {
+      width: 100%; padding: 0.25rem 0.45rem; border-radius: 7px; border: 1px solid var(--cyan);
+      background: var(--surface-2); color: var(--ink); font-family: inherit; font-weight: 700; font-size: 0.85rem; outline: none;
+    }
+    .f-input.ok { border-color: var(--mint); background: rgba(16, 185, 129, 0.14); color: var(--mint-ink); }
+    .f-input.bad { border-color: var(--pink); background: rgba(255, 80, 118, 0.12); }
+
+    /* TAB 5: Exam Arena */
+    .arena-prompt {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px;
+      padding: 1.5rem; box-shadow: var(--well); margin-bottom: 1rem;
+    }
+    .arena-input-row { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; margin-top: 1rem; }
+    .arena-input {
+      flex: 1 1 240px; padding: 0.72rem 1rem; border-radius: 12px;
+      border: 2px solid var(--border); background: var(--surface); color: var(--ink);
+      font-family: var(--mono); font-size: 1rem; font-weight: 700; outline: none;
+    }
+    .arena-input:focus { border-color: var(--cyan); }
+    .feedback-banner {
+      margin-top: 0.9rem; padding: 0.9rem 1rem; border-radius: 13px; font-size: 0.88rem; font-weight: 600;
+      display: none;
+    }
+    .feedback-banner.ok { display: block; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: var(--ink); }
+    .feedback-banner.bad { display: block; background: rgba(255, 80, 118, 0.12); border: 1px solid rgba(255, 80, 118, 0.4); color: var(--ink); }
+  </style>
+</head>
+<body class="dark">
+  <header class="topbar">
+    <div class="brand-group">
+      <!-- Official LinguaLife Brand SVG Logo -->
+      <svg width="145" height="32" viewBox="0 0 694 153" style="display:inline-block;vertical-align:middle;flex-shrink:0;" role="img" aria-label="LinguaLife">
+        <defs>
+          <linearGradient id="wfY" gradientUnits="userSpaceOnUse" x1="9" y1="38.62" x2="107.71" y2="38.62">
+            <stop offset="0%" stop-color="#FDB93A"/><stop offset="7.54%" stop-color="#FDB93A"/><stop offset="100%" stop-color="#E6F07F"/>
+          </linearGradient>
+          <linearGradient id="wfPC" gradientUnits="userSpaceOnUse" x1="11" y1="90.25" x2="116.72" y2="102.13">
+            <stop offset="0%" stop-color="#972FC2"/><stop offset="19.83%" stop-color="#972FC2"/><stop offset="48.32%" stop-color="#6C35CE"/><stop offset="74.86%" stop-color="#20A9E3"/><stop offset="100%" stop-color="#12DEEC"/>
+          </linearGradient>
+          <linearGradient id="wfPM" gradientUnits="userSpaceOnUse" x1="8.17" y1="63.52" x2="140.83" y2="63.52">
+            <stop offset="0%" stop-color="#FF5076"/><stop offset="19.83%" stop-color="#FF5076"/><stop offset="48.32%" stop-color="#E1509D"/><stop offset="74.86%" stop-color="#80A4C3"/><stop offset="100%" stop-color="#79F7D3"/>
+          </linearGradient>
+          <linearGradient id="wfSh" gradientUnits="userSpaceOnUse" x1="83.61" y1="13.93" x2="83.61" y2="124.34">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="19.83%" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="99.44%" stop-color="#000000" stop-opacity="1"/><stop offset="100%" stop-color="#000000" stop-opacity="1"/>
+          </linearGradient>
+        </defs>
+        <path d="M24.97 11.36 C16.82 17.25 13.74 26.43 12.51 36.03 L12.51 36.03 C11.03 47.51 9.89 59.11 9.04 70.65 L9.04 70.65 C9.02 70.85 9.01 71.04 9.00 71.24 L9.00 71.24 C13.58 61.58 27.62 46.12 71.73 53.53 L71.73 53.53 C80.40 54.58 116.51 56.86 105.72 10.99 L105.72 10.99 C103.38 10.84 101.05 10.71 98.71 10.49 L98.71 10.49 C86.72 9.40 74.72 8.33 62.71 7.39 L62.71 7.39 C56.72 6.92 50.45 6.00 44.33 6.00 L44.33 6.00 C37.49 6.00 30.84 7.15 24.97 11.36" fill="url(#wfY)"/>
+        <path d="M96.62 82.91 C85.86 82.22 74.93 82.31 64.21 83.45 L64.21 83.45 C58.20 84.09 52.10 85.65 47.35 89.38 L47.35 89.38 C43.44 92.45 40.70 96.75 38.38 101.14 L38.38 101.14 C35.93 105.78 33.31 110.94 31.76 116.21 L31.76 116.21 C31.49 121.80 30.28 146.15 30.28 146.15 L30.28 146.15 L62.45 118.17 L62.49 118.17 C71.90 118.82 81.32 119.33 90.75 119.71 L90.75 119.71 C105.93 120.33 122.63 122.09 133.32 108.68 L133.32 108.68 C137.81 103.06 139.62 95.74 140.41 88.57 L140.41 88.57 C141.29 80.49 141.02 72.35 140.83 64.24 L140.83 64.24 C140.75 60.99 140.80 57.74 140.81 54.48 L140.81 54.48 C140.73 53.35 140.66 52.21 140.61 51.08 L140.61 51.08 C138.39 74.15 118.21 84.29 96.62 82.91" fill="url(#wfPC)"/>
+        <path d="M71.73 53.52 C27.62 46.12 13.58 61.58 8.99 71.23 L8.99 71.23 L8.99 71.24 C8.00 84.22 6.00 97.85 16.80 107.35 L16.80 107.35 C19.77 109.97 23.27 111.97 26.95 113.41 L26.95 113.41 C27.22 113.52 31.81 114.93 31.83 114.93 L31.83 114.93 C31.83 114.93 31.82 115.34 31.77 116.06 L31.77 116.06 C33.33 110.80 35.94 105.63 38.39 100.99 L38.39 100.99 C40.72 96.61 43.45 92.30 47.36 89.23 L47.36 89.23 C52.11 85.51 58.21 83.94 64.22 83.30 L64.22 83.30 C74.94 82.16 85.88 82.07 96.63 82.76 L96.63 82.76 C118.22 84.14 138.40 74.00 140.62 50.93 L140.62 50.93 C140.67 52.07 140.74 53.21 140.83 54.34 L140.83 54.34 C140.84 50.38 140.79 46.44 140.36 42.52 L140.36 42.52 C139.12 31.29 134.92 20.10 124.18 14.85 L124.18 14.85 C118.31 12.00 112.05 11.41 105.71 10.99 L105.71 10.99 C116.51 56.86 80.40 54.58 71.73 53.52" fill="url(#wfPM)"/>
+        <path d="M41.79 17.80 C41.44 18.71 41.37 19.98 41.31 21.49 C41.12 26.03 40.94 30.57 40.75 35.11 C40.37 44.37 40.00 53.62 39.63 62.88 C39.34 70.14 39.05 77.41 38.76 84.67 C38.52 90.64 37.48 97.11 40.05 102.75 C43.23 109.77 49.50 108.41 55.81 108.63 C59.51 108.76 63.23 108.94 66.94 109.03 C75.36 109.24 83.81 109.11 92.23 109.38 C102.00 109.70 112.54 108.23 119.75 101.62 C128.94 93.18 129.85 79.07 128.20 67.48 C126.26 54.00 120.05 39.55 107.31 33.11 C88.30 23.50 66.85 20.00 46.08 16.36 C43.44 15.90 42.31 16.48 41.79 17.80" fill="url(#wfSh)" opacity="0.32" style="mix-blend-mode:multiply"/>
+        <path d="M39.41 23.79 L62.88 17.01 C62.98 34.97 63.29 52.96 63.16 70.93 C63.15 72.88 63.13 74.82 63.47 76.76 C63.76 78.46 64.41 80.27 65.89 81.16 C68.03 82.45 71.52 81.77 73.95 81.81 C76.70 81.86 79.46 81.82 82.22 81.82 C83.05 81.82 91.84 81.18 92.13 81.81 C92.13 81.81 101.99 103.32 102.00 103.33 C101.62 102.51 90.21 103.37 89.16 103.37 C81.94 103.39 74.69 103.63 67.44 103.65 C59.47 103.67 53.03 101.17 47.40 95.52 C37.70 85.77 39.96 71.62 39.84 59.08 C39.74 48.45 39.61 37.82 39.46 27.19 C39.44 26.06 39.42 24.92 39.41 23.79" fill="#FFFFFF"/>
+        <g fill="currentColor">
+          <path d="M322.57 100.50 L322.57 89.84 C328.83 89.84 334.89 89.96 340.94 89.82 C350.00 89.60 354.49 85.03 354.67 76.03 C354.74 72.19 354.51 68.33 354.72 64.50 C355.05 58.31 353.28 53.34 347.24 50.73 C340.53 47.83 329.36 49.32 325.42 53.51 C319.45 59.86 322.14 69.85 330.71 72.57 C333.60 73.49 336.72 73.70 340.27 74.33 L340.27 82.85 C320.95 86.17 308.56 76.54 309.74 59.18 C310.30 51.10 313.90 44.94 321.61 41.85 C332.48 37.49 343.51 37.81 354.52 41.46 C355.71 41.86 356.89 42.49 357.91 43.24 C372.55 53.85 366.63 69.32 366.57 83.00 C366.54 91.96 358.93 97.61 348.18 99.67 C345.93 100.10 343.62 100.43 341.34 100.47 C335.25 100.58 329.16 100.50 322.57 100.50"/><path d="M449.62 38.51 L449.62 47.85 C455.11 47.85 460.41 47.75 465.71 47.87 C473.64 48.06 477.58 52.06 477.73 59.95 C477.80 63.31 477.60 66.69 477.77 70.04 C478.06 75.46 476.52 79.81 471.23 82.10 C465.35 84.64 455.57 83.34 452.12 79.67 C446.89 74.11 449.25 65.36 456.75 62.97 C459.28 62.17 462.01 61.98 465.12 61.43 L465.12 53.97 C448.20 51.07 437.35 59.50 438.39 74.70 C438.87 81.78 442.03 87.17 448.78 89.88 C458.30 93.70 467.96 93.42 477.60 90.22 C478.65 89.87 479.67 89.31 480.57 88.67 C493.40 79.37 488.21 65.82 488.16 53.84 C488.13 46.00 481.47 41.04 472.05 39.24 C470.08 38.87 468.06 38.58 466.06 38.55 C460.73 38.45 455.39 38.51 449.62 38.51"/><path d="M303.92 89.59 L291.49 89.59 C291.49 81.22 291.54 72.87 291.47 64.53 C291.38 53.71 286.77 49.30 275.84 49.43 C265.36 49.55 260.86 53.96 260.79 64.31 C260.74 72.46 260.78 80.62 260.78 89.33 L248.67 89.33 C248.67 78.16 247.67 66.89 248.93 55.87 C250.37 43.28 262.57 37.72 282.22 39.09 C294.68 39.96 303.30 47.47 303.82 58.80 C304.29 68.74 303.92 78.72 303.92 89.59"/><path d="M375.06 39.43 L387.43 39.43 C387.43 48.09 387.36 56.45 387.45 64.80 C387.56 74.83 392.56 79.69 402.65 79.81 C412.77 79.92 417.95 75.05 418.10 65.15 C418.19 59.82 418.12 54.48 418.12 48.61 L430.01 48.61 C430.01 57.27 430.02 65.89 430.01 74.51 C430.01 74.76 429.91 75.01 429.83 75.25 C426.54 86.33 414.53 91.51 396.12 89.81 C384.34 88.72 375.90 81.69 375.20 71.05 C374.54 60.88 375.06 50.63 375.06 39.43"/><path d="M219.23 79.78 L219.23 90.55 C208.43 89.80 197.96 89.88 187.79 88.15 C178.09 86.50 172.99 79.27 172.60 69.49 C172.21 59.58 172.51 49.63 172.51 39.38 L185.09 39.38 C185.09 47.95 185.02 56.31 185.10 64.68 C185.20 74.74 189.29 79.18 199.37 79.72 C205.72 80.06 212.10 79.78 219.23 79.78"/><path d="M238.75 89.53 L227.30 89.53 L227.30 54.65 L238.75 54.65 Z"/><path d="M240.23 49.83 L226.01 49.83 L226.01 38.70 L240.23 38.70 Z"/>
+          <path d="M682.66 70.96 L650.10 70.96 L650.10 61.55 L671.29 61.55 C670.18 58.38 669.87 56.09 668.70 54.42 C665.11 49.33 653.19 47.61 645.80 50.84 C639.60 53.55 637.25 59.91 638.99 69.41 C640.44 77.29 646.33 79.36 653.14 79.73 C658.69 80.03 664.27 79.79 670.28 79.79 L670.28 89.49 C661.72 89.49 652.98 90.51 644.56 89.26 C631.68 87.35 626.14 79.28 626.04 65.21 C625.94 50.13 630.96 42.25 643.96 39.94 C651.10 38.68 658.88 38.63 665.99 40.01 C680.71 42.86 685.97 53.31 682.66 70.96"/><path d="M546.05 79.78 L546.05 90.55 C535.24 89.80 524.77 89.88 514.61 88.15 C504.91 86.50 499.81 79.27 499.42 69.49 C499.03 59.58 499.33 49.63 499.33 39.38 L511.91 39.38 C511.91 47.95 511.84 56.31 511.92 64.68 C512.02 74.74 516.11 79.18 526.19 79.72 C532.54 80.06 538.92 79.78 546.05 79.78"/><path d="M580.35 89.56 C580.35 78.86 579.95 68.91 580.46 59.00 C581.00 48.24 588.16 41.02 599.64 39.41 C604.58 38.71 609.71 39.29 615.08 39.29 L615.08 48.26 C614.43 48.76 614.24 49.03 614.02 49.05 C592.77 51.52 592.77 51.51 592.77 73.49 L592.77 89.26 C590.43 89.51 588.50 89.82 586.56 89.88 C584.80 89.93 583.04 89.71 580.35 89.56"/><path d="M554.15 54.54 L565.62 54.54 L565.62 89.33 L554.15 89.33 Z"/><path d="M566.05 49.83 L551.83 49.83 L551.83 38.70 L566.05 38.70 Z"/><path d="M615.51 69.33 L601.29 69.33 L601.29 58.20 L615.51 58.20 Z"/>
+        </g>
+      </svg>
+      <span class="pill-tag">Word Formation Lab</span>
+    </div>
+
+    <div class="hud-group">
+      <span class="hud-stat" title="Puntos ganados en ejercicios">⭐ <span id="hudPoints">0</span> pts</span>
+      <span class="hud-stat" title="Racha de aciertos seguidos">🔥 Racha: <span id="hudStreak">0</span></span>
+      <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()">☀️ Claro</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div>
+        <h1>Domina el <span class="grad-text">Word Formation</span> sin memorizar listas eternas</h1>
+        <p>
+          Olvida aprender 50 reglas sueltas. Separa dos ideas desde el segundo uno, experimenta con combinaciones reales, circuitos LEGO y familias de 4, y entrena tu oído nativo con pronunciación instantánea.
+        </p>
+      </div>
+      <div class="golden-rule-box">
+        <div class="rule-row">
+          <span class="rule-badge" style="background: rgba(255,80,118,0.16); color: var(--pink-ink);">Prefijos (Inicio)</span>
+          <span>Cambian el <strong>significado</strong> (ej. opuesto, repetir, exceso).</span>
+        </div>
+        <div class="rule-row">
+          <span class="rule-badge" style="background: rgba(140,49,197,0.16); color: var(--purple-ink);">Sufijos (Final)</span>
+          <span>Cambian el <strong>trabajo</strong> (Cosa, Cualidad, Acción, Modo).</span>
+        </div>
+        <div class="rule-row">
+          <span class="rule-badge" style="background: rgba(253,186,59,0.22); color: var(--yellow-ink);">Club 3+1 ✨</span>
+          <span>Excepción: <code>en-</code>, <code>be-</code>, <code>a-</code> (+<code>de-</code>) transforman de rol.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Tabs Navigation -->
+    <nav class="tabs-nav" aria-label="Modos de aprendizaje">
+      <button type="button" class="tab-btn active" onclick="switchTab('lego', this)">
+        <span class="tab-icon" style="background: rgba(26,193,231,0.16);">🧱</span>
+        <span>
+          <span class="tab-title">1. Máquina LEGO</span>
+          <span class="tab-sub">Interruptor + Núcleo + Adaptador</span>
+        </span>
+      </button>
+      <button type="button" class="tab-btn" onclick="switchTab('rules', this)">
+        <span class="tab-icon" style="background: rgba(140,49,197,0.16);">⚡</span>
+        <span>
+          <span class="tab-title">2. Regla 80/20 &amp; 3+1</span>
+          <span class="tab-sub">4 Paquetes + Hechizos</span>
+        </span>
+      </button>
+      <button type="button" class="tab-btn" onclick="switchTab('family', this)">
+        <span class="tab-icon" style="background: rgba(16,185,129,0.16);">👨‍👩‍👧‍👦</span>
+        <span>
+          <span class="tab-title">3. Familia de 4</span>
+          <span class="tab-sub">16 cuartetos + Quiz</span>
+        </span>
+      </button>
+      <button type="button" class="tab-btn" onclick="switchTab('arena', this)">
+        <span class="tab-icon" style="background: rgba(255,80,118,0.16);">🔥</span>
+        <span>
+          <span class="tab-title">4. Reto Examen</span>
+          <span class="tab-sub">16 retos B1–C1 reales</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: LA MÁQUINA DE LEGO (INTERRUPTOR + NÚCLEO + ADAPTADOR)         -->
+    <!-- =================================================================== -->
+    <section id="tab-lego" class="panel active">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>🧱 La Máquina de LEGO: Arma cualquier palabra en 3 piezas</h2>
+            <p>Piensa cada palabra como un circuito de <strong>3 bloques con roles fijos</strong>. El <strong>Interruptor</strong> cambia el sentido, el <strong>Núcleo</strong> guarda la idea central y el <strong>Adaptador</strong> hace que encaje en el rol exacto de la oración.</p>
+          </div>
+          <button type="button" class="btn btn-cyan" onclick="speakCurrentRpg()">🔊 Escuchar Palabra y Frase</button>
+        </div>
+
+        <!-- Explicación visual de la Máquina de LEGO -->
+        <div class="lego-explain-strip">
+          <div class="lego-explain-pill" style="border-left: 4px solid var(--pink);">
+            <strong style="color: var(--pink-ink);">1. Pieza Izquierda • El Interruptor</strong>
+            Invierte o modifica la dirección (<code>un-</code>, <code>in-</code>, <code>dis-</code>, <code>re-</code>, <code>over-</code>), o activa un transformador 3+1 (<code>en-</code>, <code>be-</code>, <code>a-</code>).
+          </div>
+          <div class="lego-explain-pill" style="border-left: 4px solid var(--cyan);">
+            <strong style="color: var(--cyan-ink);">2. Pieza Central • El Núcleo</strong>
+            La idea cruda e invariable (ej. <code>act</code>, <code>care</code>, <code>help</code>, <code>comfort</code>). Nunca pierde su significado base.
+          </div>
+          <div class="lego-explain-pill" style="border-left: 4px solid var(--purple);">
+            <strong style="color: var(--purple-ink);">3. Pieza Derecha • El Adaptador</strong>
+            Conecta la palabra al hueco de la oración: cosa (<code>-ion</code>/<code>-ness</code>), persona (<code>-er/-or</code>), cualidad (<code>-ful</code>/<code>-ive</code>) o modo (<code>-ly</code>).
+          </div>
+        </div>
+
+        <!-- Circuito de 3 piezas LEGO -->
+        <div class="lego-machine">
+          <!-- Pieza Izquierda: Interruptor -->
+          <div class="lego-block piece-left">
+            <div class="lego-block-title" style="color: var(--pink-ink);">1. Pieza Izquierda (Interruptor)</div>
+            <p style="font-size: 0.76rem; color: var(--muted); margin: 0;">Cambia dirección, negación o activa transformador:</p>
+            <div class="chip-row" id="rpgBuffs"></div>
+          </div>
+
+          <div class="lego-plus">+</div>
+
+          <!-- Pieza Central: Núcleo -->
+          <div class="lego-block piece-core">
+            <div class="lego-block-title" style="color: var(--cyan-ink);">2. Pieza Central (Núcleo)</div>
+            <div style="text-align: center; padding: 0.35rem 0;">
+              <div id="legoCoreDisplay" style="font-family: var(--display); font-size: 1.75rem; font-weight: 900; color: var(--cyan-ink); letter-spacing: -0.02em;">CARE</div>
+              <div id="legoCoreSub" style="font-size: 0.8rem; color: var(--muted);">Cuidar / El cuidado</div>
+            </div>
+            <div class="chip-row" id="rpgRoots" style="justify-content: center;"></div>
+          </div>
+
+          <div class="lego-plus">+</div>
+
+          <!-- Pieza Derecha: Adaptador -->
+          <div class="lego-block piece-right">
+            <div class="lego-block-title" style="color: var(--purple-ink);">3. Pieza Derecha (Adaptador)</div>
+            <p style="font-size: 0.76rem; color: var(--muted); margin: 0;">Define qué trabajo hace en la oración:</p>
+            <div class="chip-row" id="rpgSuits"></div>
+          </div>
+        </div>
+
+        <!-- Resultado ensamblado del circuito -->
+        <div class="combo-stage">
+          <div class="combo-badge-box" id="rpgRoleTag">Base</div>
+          <div class="morpheme-formula" id="rpgFormula"></div>
+          <div class="result-word" id="rpgResultWord">CARE</div>
+          <div class="ipa-tag" id="rpgIpa">/ker/</div>
+          <div id="rpgMeaning" style="font-weight: 700; color: var(--mint-ink); font-size: 1rem;">Cuidar / El cuidado</div>
+          <div id="rpgNote" style="font-size: 0.84rem; color: var(--ink-2); margin-top: 0.45rem; line-height: 1.5; max-width: 72ch; margin-left: auto; margin-right: auto;"></div>
+          <div class="example-card" id="rpgExample" style="max-width: 72ch; margin-left: auto; margin-right: auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: REGLA DEL 80/20 + CLUB DE LOS 3+1 HECHIZOS                   -->
+    <!-- =================================================================== -->
+    <section id="tab-rules" class="panel">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>⚡ La Regla del 80/20: Los 4 Paquetes de Sufijos</h2>
+            <p>Haz clic en cualquier sufijo para escuchar un ejemplo real y ver cómo transforma la palabra.</p>
+          </div>
+        </div>
+
+        <div class="pack-grid" id="packs8020Container"></div>
+
+        <div class="section-head" style="margin-top: 1.5rem;">
+          <div>
+            <h2>🪄 El Club Cerrado: 3 Hechizos de Transformación (+1 Extra)</h2>
+            <p>Regla: <em>"Los sufijos cambian de profesión, los prefijos solo cambian estado... excepto estos 3+1 hechizos que transforman directamente a Verbo o Estado."</em></p>
+          </div>
+        </div>
+
+        <div class="spells-grid" id="spellsContainer"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: LA FAMILIA DE 4 (CUARTETOS + MODO QUIZ DE MEMORIA)           -->
+    <!-- =================================================================== -->
+    <section id="tab-family" class="panel">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>👨‍👩‍👧‍👦 El Método de "La Familia de 4"</h2>
+            <p>En lugar de sufijos aislados, entrena el cuarteto completo (<strong>Acción → Cosa → Cualidad → Estilo</strong>). Activa el <strong>Modo Quiz</strong> para ocultar piezas y poner a prueba tu memoria.</p>
+          </div>
+          <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+            <button type="button" class="btn" id="familyQuizToggle" onclick="toggleFamilyQuiz()">🎯 Activar Modo Quiz (Ocultar)</button>
+            <button type="button" class="btn btn-cyan" onclick="speakAllSample()">🔊 Oír ritmo del cuarteto #1</button>
+          </div>
+        </div>
+
+        <div class="family-grid" id="familyGrid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: RETO EXAMEN (B1-C1 SENTENCE GAP ARENA)                       -->
+    <!-- =================================================================== -->
+    <section id="tab-arena" class="panel">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>🔥 Arena Word Formation (Estilo Cambridge / TOEFL)</h2>
+            <p>Lee la oración, identifica qué rol pide el hueco (Verbo, Sustantivo, Adjetivo, Adverbio o Prefijo) y escribe la palabra transformada exacta.</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <span class="hud-stat" id="arenaProgress">Pregunta 1 / 20</span>
+            <button type="button" class="btn" onclick="speakArenaSentence()">🔊 Escuchar frase</button>
+          </div>
+        </div>
+
+        <div class="arena-prompt">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+            <span class="pill-tag" id="arenaTag">Nivel B1 • Sustantivo</span>
+            <span style="font-family: var(--mono); font-weight: 800; font-size: 0.9rem; background: rgba(253,186,59,0.2); color: var(--yellow-ink); padding: 0.25rem 0.7rem; border-radius: 8px; border: 1px solid rgba(253,186,59,0.45);">
+              RAÍZ: <span id="arenaBaseWord">DECIDE</span>
+            </span>
+          </div>
+          <div id="arenaSentence" style="font-size: 1.22rem; font-weight: 700; line-height: 1.55;"></div>
+          <div id="arenaTranslation" style="font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem;"></div>
+
+          <div class="arena-input-row">
+            <input type="text" id="arenaInput" class="arena-input" placeholder="Escribe la palabra transformada..." autocomplete="off" onkeydown="if(event.key==='Enter') checkArena()" />
+            <button type="button" class="btn" onclick="toggleArenaHint()">💡 Pista</button>
+            <button type="button" class="btn btn-primary" onclick="checkArena()">Verificar ✓</button>
+            <button type="button" class="btn" onclick="nextArena()">Siguiente →</button>
+          </div>
+
+          <div id="arenaHintBox" style="display: none; margin-top: 0.75rem; font-size: 0.84rem; color: var(--purple-ink); font-weight: 700;"></div>
+          <div id="arenaFeedback" class="feedback-banner"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // AUDIO & THEME ENGINE
+    // =========================================================================
+    let points = 0;
+    let streak = 0;
+
+    function addScore(ok, pts = 10) {
+      if (ok) {
+        streak++;
+        points += pts + Math.min(streak * 2, 10);
+        playChime(true);
+      } else {
+        streak = 0;
+        playChime(false);
+      }
+      document.getElementById('hudPoints').textContent = points;
+      document.getElementById('hudStreak').textContent = streak;
+    }
+
+    function playChime(good) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        const notes = good ? [523.25, 659.25, 783.99] : [260, 210];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = good ? 'triangle' : 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          gain.gain.setValueAtTime(0.08, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.18);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + i * 0.08); osc.stop(now + i * 0.08 + 0.2);
+        });
+      } catch {}
+    }
+
+    function speakText(text, rate = 0.88) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    function toggleTheme() {
+      const dark = document.body.classList.toggle('dark');
+      document.getElementById('themeBtn').textContent = dark ? '☀️ Claro' : '🌙 Oscuro';
+      try { localStorage.setItem('ll_wf_theme_v2', dark ? 'dark' : 'light'); } catch {}
+    }
+    try {
+      if (localStorage.getItem('ll_wf_theme_v2') === 'light') {
+        document.body.classList.remove('dark');
+        document.getElementById('themeBtn').textContent = '🌙 Oscuro';
+      }
+    } catch {}
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    // =========================================================================
+    // TAB 1: COMBINADOR DE PALABRAS (RAÍZ + FUNCIÓN + MODIFICADOR)
+    // =========================================================================
+    const RPG_ROOTS = [
+      { id: 'act', label: 'Act', base: { w: 'act', ipa: '/ækt/', pos: 'Verbo (Acción)', es: 'Actuar / Tomar acción', ex: 'We must act quickly to fix the bug.', whyNoTion: 'Act viene del latín, por eso sí admite -ion (action) y -or (actor).' } },
+      { id: 'care', label: 'Care', base: { w: 'care', ipa: '/ker/', pos: 'Verbo / Sustantivo (misma forma)', es: 'Cuidar / El cuidado', ex: 'She genuinely cares about her students.', whyNoTion: '"Care" es una palabra germánica corta que YA funciona como sustantivo sin cambiar ("el cuidado"), o forma "carefulness / carelessness" con -ness desde su adjetivo. Por eso nunca toma -tion ni -ment.' } },
+      { id: 'help', label: 'Help', base: { w: 'help', ipa: '/help/', pos: 'Verbo / Sustantivo (misma forma)', es: 'Ayudar / La ayuda', ex: 'Can you help me prepare the deck?', whyNoTion: '"Help" tampoco lleva -tion ni -ment porque su raíz pura ya es sustantivo directo ("I need help" = Necesito ayuda). Para expresar la cualidad como sustantivo usa -ness sobre su adjetivo: helpfulness / helplessness.' } },
+      { id: 'create', label: 'Create', base: { w: 'create', ipa: '/kriˈeɪt/', pos: 'Verbo (Acción)', es: 'Crear / Diseñar', ex: 'Let us create an interactive lesson.', whyNoTion: '"Create" es de origen latino (-ate), por eso su sustantivo es creation (-ion) y no usa -ness ni -ment.' } },
+      { id: 'comfort', label: 'Comfort', base: { w: 'comfort', ipa: '/ˈkʌm.fərt/', pos: 'Sustantivo / Verbo (misma forma)', es: 'Comodidad / Consolar', ex: 'Silence brings comfort after a long day.', whyNoTion: '"Comfort" ya es sustantivo por sí solo ("la comodidad"), por eso no existe *comfortment ni *comfortion. Su opuesto sustantivo es discomfort.' } },
+      { id: 'danger', label: 'Danger', base: { w: 'danger', ipa: '/ˈdeɪn.dʒər/', pos: 'Sustantivo (Cosa)', es: 'Peligro', ex: 'Ignoring warnings creates danger.', whyNoTion: '"Danger" ya es sustantivo base ("el peligro"). No cambia por detrás a -tion; para volverlo verbo usa el prefijo transformador en- (endanger).' } },
+      { id: 'power', label: 'Power', base: { w: 'power', ipa: '/ˈpaʊ.ər/', pos: 'Sustantivo (Cosa)', es: 'Poder / Energía', ex: 'Consistency gives you real power.', whyNoTion: '"Power" ya es sustantivo base. Solo acepta -ment cuando primero lo conviertes en verbo con em-: empower → empowerment.' } },
+      { id: 'friend', label: 'Friend', base: { w: 'friend', ipa: '/frend/', pos: 'Sustantivo (Persona)', es: 'Amigo / Amiga', ex: 'A true friend listens carefully.', whyNoTion: '"Friend" ya es sustantivo de persona; para el concepto abstracto ("amistad") usa -ship (friendship), nunca -tion ni -ment.' } }
+    ];
+
+    const RPG_SUITS = [
+      { id: 'none', label: 'Forma base (sin sufijo)' },
+      { id: 'person', label: 'Persona (-er / -or)' },
+      { id: 'noun', label: 'Cosa / Concepto (Sustantivo)' },
+      { id: 'adj', label: 'Cualidad (Adjetivo)' },
+      { id: 'adv', label: 'Modo / Estilo (-ly)' }
+    ];
+
+    const RPG_BUFFS = [
+      { id: 'none', label: 'Sin prefijo', kind: 'buff' },
+      { id: 'neg', label: 'un- / in- / dis- (Opuesto)', kind: 'buff' },
+      { id: 're', label: 're- (Repetir)', kind: 'buff' },
+      { id: 'over', label: 'over- (Exceso)', kind: 'buff' },
+      { id: 'less', label: '-less (Carencia / Sin)', kind: 'buff' },
+      { id: 'spell_en', label: '✨ en- / em- (→ Verbo)', kind: 'spell' },
+      { id: 'spell_be', label: '✨ be- (→ Verbo)', kind: 'spell' },
+      { id: 'spell_a', label: '✨ a- (→ Estado)', kind: 'spell' }
+    ];
+
+    // Valid curated combinations map: `${root}_${suit}_${buff}`
+    const RPG_COMBOS = {
+      // ACT
+      'act_person_none': { pre: '', root: 'act', suf: 'or', w: 'actor', ipa: '/ˈæk.tər/', role: 'Persona (Sustantivo)', es: 'Actor / Persona que actúa', note: 'Sufijo -or (variante latina de -er) señala a la persona que realiza la acción.', ex: 'He is a talented actor in theatre.' },
+      'act_noun_none': { pre: '', root: 'act', suf: 'ion', w: 'action', ipa: '/ˈæk.ʃən/', role: 'Cosa / Concepto (Sustantivo)', es: 'Acción', note: 'Los verbos latinos como "act" forman su sustantivo conceptual con -ion.', ex: 'We need immediate action on this task.' },
+      'act_noun_re': { pre: 're', root: 'act', suf: 'ion', w: 'reaction', ipa: '/riˈæk.ʃən/', role: 'Sustantivo (Respuesta)', es: 'Reacción', note: 're- altera el sentido (respuesta a algo), mientras -ion mantiene la función de Sustantivo.', ex: 'What was their reaction to the news?' },
+      'act_adj_none': { pre: '', root: 'act', suf: 'ive', w: 'active', ipa: '/ˈæk.tɪv/', role: 'Cualidad (Adjetivo)', es: 'Activo / Dinámico', note: 'El sufijo -ive convierte la acción en una cualidad.', ex: 'She plays an active role in the team.' },
+      'act_adj_neg': { pre: 'in', root: 'act', suf: 'ive', w: 'inactive', ipa: '/ɪnˈæk.tɪv/', role: 'Adjetivo (Opuesto)', es: 'Inactivo / En pausa', note: 'in- invierte el significado, sin cambiar que sigue siendo Adjetivo (-ive).', ex: 'Inactive accounts are archived automatically.' },
+      'act_adv_none': { pre: '', root: 'act', suf: 'ively', w: 'actively', ipa: '/ˈæk.tɪv.li/', role: 'Estilo / Modo (Adverbio)', es: 'Activamente', note: 'Adjetivo active + -ly indica el modo en que ocurre la acción.', ex: 'Everyone participates actively in class.' },
+      'act_none_re': { pre: 're', root: 'act', suf: '', w: 'react', ipa: '/riˈækt/', role: 'Verbo (Repetir / Responder)', es: 'Reaccionar', note: 'El prefijo re- cambia el significado sin cambiar que sigue siendo verbo.', ex: 'How did the client react to the offer?' },
+      'act_none_over': { pre: 'over', root: 'act', suf: '', w: 'overact', ipa: '/ˌoʊ.vərˈækt/', role: 'Verbo (Exceso)', es: 'Sobreactuar / Exagerar', note: 'over- añade idea de exceso sobre el verbo.', ex: 'Try not to overact during the video pitch.' },
+
+      // CARE (Con explicación explícita de por qué NO lleva -tion)
+      'care_person_none': { pre: '', root: 'care', suf: 'er', w: 'carer', ipa: '/ˈker.ər/', role: 'Persona (Sustantivo)', es: 'Cuidador / Persona que cuida', note: 'El sufijo -er señala a la persona que brinda cuidado (también se usa "caregiver").', ex: 'Her carer visits every morning.' },
+      'care_noun_none': { pre: '', root: 'care', suf: '(o -fulness)', w: 'care / carefulness', ipa: '/ker/', role: 'Sustantivo Directo (Sin -tion)', es: 'El cuidado / La precaución', note: '¿Por qué NO es *caretion ni *carement? Porque "care" es una raíz germánica corta que YA funciona como sustantivo sin cambiar ("Take care", "With great care"). Si quieres derivar un sustantivo del adjetivo, agregas -ness → carefulness.', ex: 'Handle glass with care. / Her carefulness prevented errors.' },
+      'care_adj_none': { pre: '', root: 'care', suf: 'ful', w: 'careful', ipa: '/ˈker.fəl/', role: 'Cualidad (Adjetivo)', es: 'Cuidadoso / Lleno de cuidado', note: '-ful significa "lleno de".', ex: 'Be careful when editing production files.' },
+      'care_adj_less': { pre: '', root: 'care', suf: 'less', w: 'careless', ipa: '/ˈker.ləs/', role: 'Cualidad (Carencia)', es: 'Descuidado / Imprudente', note: '-less elimina la cualidad ("sin cuidado").', ex: 'A careless mistake broke the build.' },
+      'care_adv_none': { pre: '', root: 'care', suf: 'fully', w: 'carefully', ipa: '/ˈker.fəl.i/', role: 'Estilo / Modo (Adverbio)', es: 'Cuidadosamente', note: 'Adjetivo careful + -ly = carefully.', ex: 'Read the contract carefully before signing.' },
+      'care_adv_less': { pre: '', root: 'care', suf: 'lessly', w: 'carelessly', ipa: '/ˈker.ləs.li/', role: 'Estilo / Modo (Opuesto)', es: 'Descuidadamente', note: 'careless + -ly.', ex: 'He carelessly left the door unlocked.' },
+      'care_noun_less': { pre: '', root: 'care', suf: 'lessness', w: 'carelessness', ipa: '/ˈker.ləs.nəs/', role: 'Sustantivo Abstracto', es: 'Descuido / Negligencia', note: 'Cuando ya convertiste care en adjetivo (careless), -ness sí lo transforma en sustantivo abstracto.', ex: 'Carelessness often leads to rework.' },
+
+      // HELP (Con explicación explícita de por qué NO lleva -tion)
+      'help_person_none': { pre: '', root: 'help', suf: 'er', w: 'helper', ipa: '/ˈhel.pər/', role: 'Persona (Sustantivo)', es: 'Ayudante / Asistente', note: '-er convierte la acción en quien la realiza.', ex: 'Having a helper speeds up onboarding.' },
+      'help_noun_none': { pre: '', root: 'help', suf: '(o -fulness)', w: 'help / helpfulness', ipa: '/help/', role: 'Sustantivo Directo (Sin -tion)', es: 'La ayuda / La utilidad', note: '¿Por qué NO existe *helption ni *helpment? Porque en inglés "help" tiene conversión directa: la misma palabra es verbo ("to help") y sustantivo ("I need help"). Si buscas el sustantivo de cualidad, usas helpful + -ness → helpfulness.', ex: 'Thank you for your help! / We appreciate your helpfulness.' },
+      'help_adj_none': { pre: '', root: 'help', suf: 'ful', w: 'helpful', ipa: '/ˈhelp.fəl/', role: 'Cualidad (Adjetivo)', es: 'Útil / Servicial', note: '-ful = lleno de ayuda.', ex: 'Your feedback was super helpful!' },
+      'help_adj_neg': { pre: 'un', root: 'help', suf: 'ful', w: 'unhelpful', ipa: '/ʌnˈhelp.fəl/', role: 'Adjetivo (Opuesto)', es: 'Poco útil / Nada servicial', note: 'un- invierte el significado manteniendo el rol de Adjetivo.', ex: 'Vague comments are unhelpful during code review.' },
+      'help_adj_less': { pre: '', root: 'help', suf: 'less', w: 'helpless', ipa: '/ˈhelp.ləs/', role: 'Cualidad (Carencia)', es: 'Indefenso / Impotente', note: '-less indica ausencia total de ayuda.', ex: 'Without documentation, new hires feel helpless.' },
+      'help_noun_less': { pre: '', root: 'help', suf: 'lessness', w: 'helplessness', ipa: '/ˈhelp.ləs.nəs/', role: 'Sustantivo Abstracto', es: 'Impotencia / Indefensión', note: 'Adjetivo helpless + -ness = sustantivo abstracto.', ex: 'Clear guides prevent feelings of helplessness.' },
+      'help_adv_none': { pre: '', root: 'help', suf: 'fully', w: 'helpfully', ipa: '/ˈhelp.fəl.i/', role: 'Estilo / Modo (Adverbio)', es: 'Servicialmente / Con amabilidad', note: 'helpful + -ly.', ex: 'She helpfully shared the direct link.' },
+
+      // CREATE
+      'create_person_none': { pre: '', root: 'creat', suf: 'or', w: 'creator', ipa: '/kriˈeɪ.tər/', role: 'Persona (Sustantivo)', es: 'Creador / Creadora', note: '-or = persona que crea.', ex: 'The content creator launched a new series.' },
+      'create_noun_none': { pre: '', root: 'creat', suf: 'ion', w: 'creation', ipa: '/kriˈeɪ.ʃən/', role: 'Cosa / Concepto (Sustantivo)', es: 'Creación', note: 'Los verbos terminados en -ate siempre forman su sustantivo con -ion (create → creation).', ex: 'The creation of this lab took one sprint.' },
+      'create_adj_none': { pre: '', root: 'creat', suf: 'ive', w: 'creative', ipa: '/kriˈeɪ.tɪv/', role: 'Cualidad (Adjetivo)', es: 'Creativo / Innovador', note: '-ive convierte la acción en cualidad.', ex: 'We need a creative hook for Monday.' },
+      'create_adv_none': { pre: '', root: 'creat', suf: 'ively', w: 'creatively', ipa: '/kriˈeɪ.tɪv.li/', role: 'Estilo / Modo (Adverbio)', es: 'Creativamente', note: 'creative + -ly.', ex: 'Solve problems creatively.' },
+      'create_none_re': { pre: 're', root: 'create', suf: '', w: 'recreate', ipa: '/ˌriː.kriˈeɪt/', role: 'Verbo (Repetir)', es: 'Recrear / Volver a crear', note: 're- repite la acción.', ex: 'Can you recreate that design in HTML?' },
+
+      // COMFORT
+      'comfort_noun_none': { pre: '', root: 'comfort', suf: '(base)', w: 'comfort', ipa: '/ˈkʌm.fərt/', role: 'Sustantivo Base (Sin -tion)', es: 'Comodidad / Consuelo', note: 'No lleva -tion ni -ment porque "comfort" ya es el sustantivo base desde el origen.', ex: 'Design for both speed and comfort.' },
+      'comfort_noun_neg': { pre: 'dis', root: 'comfort', suf: '', w: 'discomfort', ipa: '/dɪsˈkʌm.fərt/', role: 'Sustantivo (Opuesto)', es: 'Incomodidad / Malestar', note: 'dis- invierte el sustantivo sin agregar sufijo.', ex: 'Feel free to tell me if you experience any discomfort.' },
+      'comfort_adj_none': { pre: '', root: 'comfort', suf: 'able', w: 'comfortable', ipa: '/ˈkʌmf.tər.bəl/', role: 'Cualidad (Adjetivo)', es: 'Cómodo / Confortable', note: '-able convierte comfort en adjetivo.', ex: 'Make sure you feel comfortable speaking.' },
+      'comfort_adj_neg': { pre: 'un', root: 'comfort', suf: 'able', w: 'uncomfortable', ipa: '/ʌnˈkʌmf.tər.bəl/', role: 'Adjetivo (Opuesto)', es: 'Incómodo', note: 'un- invierte el significado; -able mantiene el rol de adjetivo.', ex: 'Silence on video calls feels uncomfortable.' },
+      'comfort_adv_none': { pre: '', root: 'comfort', suf: 'ably', w: 'comfortably', ipa: '/ˈkʌmf.tər.bli/', role: 'Estilo / Modo (Adverbio)', es: 'Cómodamente', note: 'Adjetivo terminado en -ble cambia a -bly.', ex: 'She passed the interview comfortably.' },
+      'comfort_adv_neg': { pre: 'un', root: 'comfort', suf: 'ably', w: 'uncomfortably', ipa: '/ʌnˈkʌmf.tər.bli/', role: 'Estilo / Modo (Opuesto)', es: 'Incómodamente', note: 'un- + comfort + -ably.', ex: 'He shifted uncomfortably in his chair.' },
+
+      // DANGER
+      'danger_noun_none': { pre: '', root: 'danger', suf: '(base)', w: 'danger', ipa: '/ˈdeɪn.dʒər/', role: 'Sustantivo Base (Sin -tion)', es: 'El peligro', note: '"Danger" ya es un sustantivo puro, por eso no usa -tion ni -ment. Su transformación es hacia adjetivo (-ous) o hacia verbo con en-.', ex: 'There is no danger if you back up first.' },
+      'danger_adj_none': { pre: '', root: 'danger', suf: 'ous', w: 'dangerous', ipa: '/ˈdeɪn.dʒər.əs/', role: 'Cualidad (Adjetivo)', es: 'Peligroso', note: '-ous convierte el sustantivo danger en cualidad.', ex: 'Skipping backups is a dangerous habit.' },
+      'danger_adv_none': { pre: '', root: 'danger', suf: 'ously', w: 'dangerously', ipa: '/ˈdeɪn.dʒər.əs.li/', role: 'Estilo / Modo (Adverbio)', es: 'Peligrosamente', note: 'dangerous + -ly.', ex: 'Battery levels dropped dangerously low.' },
+      'danger_none_spell_en': { pre: 'en', root: 'danger', suf: '', w: 'endanger', ipa: '/ɪnˈdeɪn.dʒər/', role: '✨ Transformador EN- → Verbo', es: 'Poner en peligro / Arriesgar', note: 'Prefijo transformador EN-: convierte el sustantivo "danger" directamente en VERBO.', ex: 'Careless driving can endanger everyone.' },
+
+      // POWER
+      'power_noun_none': { pre: '', root: 'power', suf: '(base)', w: 'power', ipa: '/ˈpaʊ.ər/', role: 'Sustantivo Base (Sin -tion)', es: 'El poder / La energía', note: '"Power" ya es sustantivo por sí mismo. Solo toma el sufijo -ment cuando primero lo vuelves verbo con em- (empowerment).', ex: 'Knowledge gives you real power.' },
+      'power_adj_none': { pre: '', root: 'power', suf: 'ful', w: 'powerful', ipa: '/ˈpaʊ.ər.fəl/', role: 'Cualidad (Adjetivo)', es: 'Poderoso / Potente', note: '-ful = lleno de poder.', ex: 'English unlocks powerful career opportunities.' },
+      'power_adj_less': { pre: '', root: 'power', suf: 'less', w: 'powerless', ipa: '/ˈpaʊ.ər.ləs/', role: 'Cualidad (Carencia)', es: 'Impotente / Sin poder', note: '-less = sin poder.', ex: 'Without a plan, we feel powerless.' },
+      'power_adv_none': { pre: '', root: 'power', suf: 'fully', w: 'powerfully', ipa: '/ˈpaʊ.ər.fəl.i/', role: 'Estilo / Modo (Adverbio)', es: 'Poderosamente', note: 'powerful + -ly.', ex: 'She spoke powerfully to the board.' },
+      'power_none_spell_en': { pre: 'em', root: 'power', suf: '', w: 'empower', ipa: '/ɪmˈpaʊ.ər/', role: '✨ Transformador EM- → Verbo', es: 'Empoderar / Dar poder a', note: 'Usa EM- (en lugar de EN-) porque "power" empieza con P (regla antes de B o P).', ex: 'Live practice will empower your voice.' },
+      'power_noun_spell_en': { pre: 'em', root: 'power', suf: 'ment', w: 'empowerment', ipa: '/ɪmˈpaʊ.ər.mənt/', role: '✨ Verbo + Sufijo -ment', es: 'Empoderamiento', note: 'Prefijo em- (convierte a verbo) + sufijo -ment (lo convierte en concepto) = empowerment.', ex: 'Education is the fastest path to empowerment.' },
+
+      // FRIEND
+      'friend_noun_none': { pre: '', root: 'friend', suf: 'ship (o base)', w: 'friend / friendship', ipa: '/ˈfrend.ʃɪp/', role: 'Sustantivo (Persona / Concepto)', es: 'Amigo / Amistad', note: '"Friend" no lleva -tion ni -ment porque es raíz germánica de persona; para el concepto abstracto ("amistad") usa -ship → friendship.', ex: 'A strong friendship lasts for decades.' },
+      'friend_adj_none': { pre: '', root: 'friend', suf: 'ly', w: 'friendly', ipa: '/ˈfrend.li/', role: 'Cualidad (Adjetivo)', es: 'Amigable / Simpático', note: 'Ojo: Sustantivo + -ly (friendly, lovely) crea ADJETIVO, no adverbio.', ex: 'Our coaches create a friendly space.' },
+      'friend_adj_neg': { pre: 'un', root: 'friend', suf: 'ly', w: 'unfriendly', ipa: '/ʌnˈfrend.li/', role: 'Adjetivo (Opuesto)', es: 'Poco amigable / Hostil', note: 'un- invierte friendly.', ex: 'An unfriendly interface drives users away.' },
+      'friend_none_spell_be': { pre: 'be', root: 'friend', suf: '', w: 'befriend', ipa: '/bɪˈfrend/', role: '✨ Transformador BE- → Verbo', es: 'Hacerse amigo de / Tratar como amigo', note: 'Prefijo transformador BE-: convierte el sustantivo "friend" directamente en VERBO.', ex: 'Try to befriend native speakers at meetups.' }
+    };
+
+    let rpgState = { root: 'care', suit: 'noun', buff: 'none' };
+
+    function renderRpgControls() {
+      const rEl = document.getElementById('rpgRoots');
+      rEl.innerHTML = RPG_ROOTS.map(r =>
+        `<button type="button" class="chip ${rpgState.root === r.id ? 'active-cyan' : ''}" onclick="setRpg('root','${r.id}')">${r.label}</button>`
+      ).join('');
+
+      const sEl = document.getElementById('rpgSuits');
+      sEl.innerHTML = RPG_SUITS.map(s =>
+        `<button type="button" class="chip ${rpgState.suit === s.id ? 'active-purple' : ''}" onclick="setRpg('suit','${s.id}')">${s.label}</button>`
+      ).join('');
+
+      const bEl = document.getElementById('rpgBuffs');
+      bEl.innerHTML = RPG_BUFFS.map(b =>
+        `<button type="button" class="chip ${rpgState.buff === b.id ? (b.kind === 'spell' ? 'active-yellow' : 'active-pink') : ''}" onclick="setRpg('buff','${b.id}')">${b.label}</button>`
+      ).join('');
+
+      updateRpgStage();
+    }
+
+    function setRpg(key, val) {
+      rpgState[key] = val;
+      if (key === 'buff' && val.startsWith('spell_')) {
+        const testKey = `${rpgState.root}_${rpgState.suit}_${val}`;
+        if (!RPG_COMBOS[testKey]) rpgState.suit = 'none';
+      }
+      renderRpgControls();
+    }
+
+    let currentRpgSpeech = 'care. Handle glass with care.';
+    function updateRpgStage() {
+      const rootObj = RPG_ROOTS.find(r => r.id === rpgState.root);
+      document.getElementById('legoCoreDisplay').textContent = rootObj.base.w.toUpperCase();
+      document.getElementById('legoCoreSub').textContent = rootObj.base.es;
+      const comboKey = `${rpgState.root}_${rpgState.suit}_${rpgState.buff}`;
+      const badge = document.getElementById('rpgRoleTag');
+
+      if (rpgState.suit === 'none' && rpgState.buff === 'none') {
+        const b = rootObj.base;
+        badge.textContent = b.pos;
+        badge.classList.remove('spell-glow');
+        document.getElementById('rpgFormula').innerHTML = `<span class="m-block m-root">${b.w} (Raíz base)</span>`;
+        document.getElementById('rpgResultWord').textContent = b.w.toUpperCase();
+        document.getElementById('rpgIpa').textContent = b.ipa;
+        document.getElementById('rpgMeaning').textContent = b.es;
+        document.getElementById('rpgNote').textContent = `${b.whyNoTion} Prueba combinar esta raíz con una función o prefijo.`;
+        document.getElementById('rpgExample').innerHTML = `<strong>Ejemplo:</strong> &ldquo;${b.ex}&rdquo;`;
+        currentRpgSpeech = `${b.w}. ${b.ex}`;
+        return;
+      }
+
+      const hit = RPG_COMBOS[comboKey];
+      if (hit) {
+        const isSpell = rpgState.buff.startsWith('spell_');
+        badge.textContent = hit.role;
+        badge.classList.toggle('spell-glow', isSpell);
+        const pieces = [];
+        if (hit.pre) pieces.push(`<span class="m-block ${isSpell ? 'm-spell' : 'm-prefix'}">${hit.pre}-</span>`);
+        pieces.push(`<span class="m-block m-root">${hit.root}</span>`);
+        if (hit.suf) pieces.push(`<span class="m-block m-suffix">${hit.suf.startsWith('(') ? hit.suf : '-' + hit.suf}</span>`);
+        document.getElementById('rpgFormula').innerHTML = pieces.join(' + ');
+        document.getElementById('rpgResultWord').textContent = hit.w.toUpperCase();
+        document.getElementById('rpgIpa').textContent = hit.ipa;
+        document.getElementById('rpgMeaning').textContent = hit.es;
+        document.getElementById('rpgNote').textContent = hit.note;
+        document.getElementById('rpgExample').innerHTML = `<strong>Ejemplo real:</strong> &ldquo;${hit.ex}&rdquo;`;
+        currentRpgSpeech = `${hit.w.split('/')[0].trim()}. ${hit.ex}`;
+      } else {
+        badge.textContent = 'Combinación no usada en inglés';
+        badge.classList.remove('spell-glow');
+        document.getElementById('rpgFormula').innerHTML = `<span class="m-block m-root">${rootObj.label}</span>`;
+        document.getElementById('rpgResultWord').textContent = 'No existe esa forma';
+        document.getElementById('rpgIpa').textContent = '¿Por qué no funciona?';
+        document.getElementById('rpgMeaning').textContent = 'Esta raíz sigue un patrón diferente.';
+        const validHints = Object.keys(RPG_COMBOS)
+          .filter(k => k.startsWith(rpgState.root + '_'))
+          .map(k => RPG_COMBOS[k].w)
+          .slice(0, 6)
+          .join(', ');
+        let specificReason = rootObj.base.whyNoTion;
+        if (rpgState.buff === 'spell_en' || rpgState.buff === 'spell_be' || rpgState.buff === 'spell_a') {
+          specificReason = `El club de prefijos transformadores (en-/be-/a-) es cerrado: solo funciona con palabras concretas como danger → endanger, power → empower, friend → befriend, sleep → asleep.`;
+        } else if (rpgState.suit === 'person') {
+          specificReason = `La raíz "${rootObj.label}" no forma una profesión humana común con -er/-or; suele derivar hacia otros roles o usar frases como "person in danger / powerful person".`;
+        }
+        document.getElementById('rpgNote').textContent = `${specificReason}`;
+        document.getElementById('rpgExample').innerHTML = `<strong>Formas reales para "${rootObj.label}":</strong> ${validHints}.`;
+        currentRpgSpeech = rootObj.base.w;
+      }
+    }
+
+    function speakCurrentRpg() { speakText(currentRpgSpeech, 0.88); }
+
+    // =========================================================================
+    // TAB 2: REGLA 80/20 + CLUB DE 3+1 HECHIZOS
+    // =========================================================================
+    const PACKS_8020 = [
+      {
+        title: '1. Para crear COSAS (Sustantivos)', color: 'var(--cyan-ink)', bg: 'rgba(26,193,231,0.12)',
+        desc: 'Convierte acciones o cualidades en conceptos, cosas o personas:',
+        items: [
+          { tag: '-tion / -sion', ex: 'information', es: 'información' },
+          { tag: '-ment', ex: 'development', es: 'desarrollo' },
+          { tag: '-ness', ex: 'happiness', es: 'felicidad' },
+          { tag: '-ity', ex: 'reality', es: 'realidad' },
+          { tag: '-er / -or', ex: 'designer', es: 'diseñador' }
+        ]
+      },
+      {
+        title: '2. Para crear CUALIDADES (Adjetivos)', color: 'var(--purple-ink)', bg: 'rgba(140,49,197,0.12)',
+        desc: 'Describe cómo es algo o alguien en la oración:',
+        items: [
+          { tag: '-ful', ex: 'helpful', es: 'útil / servicial' },
+          { tag: '-less', ex: 'careless', es: 'descuidado' },
+          { tag: '-ous', ex: 'famous', es: 'famoso' },
+          { tag: '-ive', ex: 'creative', es: 'creativo' },
+          { tag: '-al', ex: 'natural', es: 'natural' },
+          { tag: '-able', ex: 'reliable', es: 'confiable' }
+        ]
+      },
+      {
+        title: '3. Para crear ACCIONES (Verbos)', color: 'var(--pink-ink)', bg: 'rgba(255,80,118,0.12)',
+        desc: 'Transforma sustantivos o adjetivos en acciones activas:',
+        items: [
+          { tag: '-ize', ex: 'organize', es: 'organizar' },
+          { tag: '-ify', ex: 'simplify', es: 'simplificar' },
+          { tag: '-ate', ex: 'activate', es: 'activar' },
+          { tag: '-en', ex: 'strengthen', es: 'fortalecer' }
+        ]
+      },
+      {
+        title: '4. Para crear MODOS (Adverbios)', color: 'var(--mint-ink)', bg: 'rgba(16,185,129,0.12)',
+        desc: 'Casi siempre es Adjetivo + -ly para indicar cómo se hace algo:',
+        items: [
+          { tag: '-ly', ex: 'fluently', es: 'con fluidez' },
+          { tag: '-fully', ex: 'successfully', es: 'exitosamente' },
+          { tag: '-atively', ex: 'creatively', es: 'creativamente' },
+          { tag: '-ably', ex: 'comfortably', es: 'cómodamente' }
+        ]
+      }
+    ];
+
+    const SPELLS_3_PLUS_1 = [
+      {
+        badge: 'en- / em-', rule: 'Sustantivo o Adjetivo → VERBO',
+        desc: 'Significa "poner en" o "hacer que algo sea". (Usa <strong>em-</strong> antes de <strong>b</strong> o <strong>p</strong>).',
+        examples: [
+          ['large → enlarge', 'agrandar / ampliar'],
+          ['danger → endanger', 'poner en peligro'],
+          ['rich → enrich', 'enriquecer'],
+          ['power → empower', 'empoderar'],
+          ['body → embody', 'personificar / encarnar']
+        ]
+      },
+      {
+        badge: 'be-', rule: 'Sustantivo o Adjetivo → VERBO',
+        desc: 'Significa "tratar como", "convertir en" o "cubrir de".',
+        examples: [
+          ['friend → befriend', 'hacerse amigo de'],
+          ['little → belittle', 'menospreciar'],
+          ['head → behead', 'decapitar'],
+          ['calm → becalm', 'calmar / apaciguar']
+        ]
+      },
+      {
+        badge: 'a-', rule: 'Verbo o Sustantivo → ADJETIVO / ADVERBIO',
+        desc: 'Indica un estado activo o una posición física.',
+        examples: [
+          ['sleep → asleep', 'dormido (estado)'],
+          ['live → alive', 'vivo'],
+          ['float → afloat', 'a flote'],
+          ['board → aboard', 'a bordo']
+        ]
+      },
+      {
+        badge: 'de- (+1 Extra)', rule: 'Sustantivo → VERBO ("Quitar")',
+        desc: 'Aunque suele negar verbos, a veces convierte un sustantivo directamente en la acción de quitarlo.',
+        examples: [
+          ['bug → debug', 'depurar / quitar errores'],
+          ['frost → defrost', 'descongelar / quitar escarcha'],
+          ['bone → debone', 'deshuesar / quitar huesos']
+        ]
+      }
+    ];
+
+    function renderRulesTab() {
+      document.getElementById('packs8020Container').innerHTML = PACKS_8020.map(p => `
+        <div class="pack-card">
+          <div class="pack-title" style="color: ${p.color};">${p.title}</div>
+          <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 0.65rem;">${p.desc}</p>
+          <div>
+            ${p.items.map(it => `
+              <button type="button" class="suffix-pill" onclick="speakText('${it.ex}')">
+                <span style="color: ${p.color};">${it.tag}</span>
+                <span>→ ${it.ex}</span>
+                <span style="color: var(--muted); font-family: inherit; font-weight: 500;">(${it.es}) 🔊</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('spellsContainer').innerHTML = SPELLS_3_PLUS_1.map(sp => `
+        <div class="spell-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+            <span style="font-family: var(--mono); font-size: 1rem; font-weight: 800; color: var(--yellow-ink);">${sp.badge}</span>
+            <span style="font-size: 0.68rem; font-weight: 800; background: rgba(253,186,59,0.2); color: var(--yellow-ink); padding: 0.16rem 0.5rem; border-radius: 6px;">${sp.rule}</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--ink-2);">${sp.desc}</p>
+          <div style="display:flex; flex-direction:column; gap:0.35rem; margin-top:0.2rem;">
+            ${sp.examples.map(([pair, es]) => {
+              const target = pair.split('→')[1].trim();
+              return `<button type="button" class="spell-example-btn" onclick="speakText('${pair.replace('→', ' becomes ')}')">
+                <span>${pair}</span>
+                <span style="color: var(--muted); font-weight: 600; font-size: 0.76rem;">${es} 🔊</span>
+              </button>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // TAB 4: LA FAMILIA DE 4 (16 CUARTETOS + QUIZ DE MEMORIA)
+    // =========================================================================
+    const FAMILIES = [
+      { v: 'Decide', n: 'Decision', a: 'Decisive', adv: 'Decisively', es: 'Decidir / Decisión / Decisivo / Decisivamente' },
+      { v: 'Create', n: 'Creation', a: 'Creative', adv: 'Creatively', es: 'Crear / Creación / Creativo / Creativamente' },
+      { v: 'Succeed', n: 'Success', a: 'Successful', adv: 'Successfully', es: 'Triunfar / Éxito / Exitoso / Exitosamente' },
+      { v: 'Act', n: 'Action', a: 'Active', adv: 'Actively', es: 'Actuar / Acción / Activo / Activamente' },
+      { v: 'Help', n: 'Help', a: 'Helpful', adv: 'Helpfully', es: 'Ayudar / Ayuda (misma forma V/N) / Útil', note: 'Sin -tion: "help" ya es sustantivo directo (o "helpfulness").' },
+      { v: 'Care', n: 'Care', a: 'Careful', adv: 'Carefully', es: 'Cuidar / Cuidado (misma forma V/N) / Cuidadoso', note: 'Sin -tion: "care" ya es sustantivo directo (o "carefulness").' },
+      { v: 'Communicate', n: 'Communication', a: 'Communicative', adv: 'Communicatively', es: 'Comunicar / Comunicación / Comunicativo / Comunicativamente' },
+      { v: 'Differ', n: 'Difference', a: 'Different', adv: 'Differently', es: 'Diferir / Diferencia / Diferente / Diferentemente' },
+      { v: 'Attract', n: 'Attraction', a: 'Attractive', adv: 'Attractively', es: 'Atraer / Atracción / Atractivo / Atractivamente' },
+      { v: 'Respond', n: 'Response', a: 'Responsive', adv: 'Responsively', es: 'Responder / Respuesta / Receptivo / Receptivamente' },
+      { v: 'Protect', n: 'Protection', a: 'Protective', adv: 'Protectively', es: 'Proteger / Protección / Protector / Protectoramente' },
+      { v: 'Benefit', n: 'Benefit', a: 'Beneficial', adv: 'Beneficially', es: 'Beneficiar / Beneficio (misma forma V/N) / Beneficioso', note: 'Sin -tion: "benefit" funciona directo como verbo y sustantivo.' },
+      { v: 'Comfort', n: 'Comfort', a: 'Comfortable', adv: 'Comfortably', es: 'Consolar / Comodidad (misma forma V/N) / Cómodo', note: 'Sin -tion: "comfort" ya es el sustantivo base.' },
+      { v: 'Simplify', n: 'Simplicity', a: 'Simple', adv: 'Simply', es: 'Simplificar / Simplicidad / Simple / Simplemente' },
+      { v: 'Organize', n: 'Organization', a: 'Organized', adv: 'Organizationally', es: 'Organizar / Organización / Organizado / Organizadamente' },
+      { v: 'Imagine', n: 'Imagination', a: 'Imaginative', adv: 'Imaginatively', es: 'Imaginar / Imaginación / Imaginativo / Imaginativamente' }
+    ];
+
+    let familyQuizMode = false;
+    function toggleFamilyQuiz() {
+      familyQuizMode = !familyQuizMode;
+      const btn = document.getElementById('familyQuizToggle');
+      btn.textContent = familyQuizMode ? '👁️ Mostrar todas las respuestas' : '🎯 Activar Modo Quiz (Ocultar)';
+      btn.classList.toggle('btn-pink', familyQuizMode);
+      renderFamilies();
+    }
+
+    function speakAllSample() {
+      speakText('Decide. Decision. Decisive. Decisively.', 0.85);
+    }
+
+    function checkFamilyInput(inputEl, expected) {
+      const val = inputEl.value.trim().toLowerCase();
+      if (!val) {
+        inputEl.className = 'f-input';
+        return;
+      }
+      if (val === expected.toLowerCase()) {
+        inputEl.className = 'f-input ok';
+        inputEl.disabled = true;
+        addScore(true, 10);
+        speakText(expected);
+      } else {
+        inputEl.className = 'f-input bad';
+      }
+    }
+
+    function renderFamilies() {
+      const roles = [
+        { k: 'v', label: 'Acción (Verbo)', color: 'var(--cyan-ink)' },
+        { k: 'n', label: 'Cosa (Sustantivo)', color: 'var(--purple-ink)' },
+        { k: 'a', label: 'Cualidad (Adjetivo)', color: 'var(--pink-ink)' },
+        { k: 'adv', label: 'Estilo (Adverbio)', color: 'var(--mint-ink)' }
+      ];
+
+      document.getElementById('familyGrid').innerHTML = FAMILIES.map((fam, fIdx) => {
+        const hiddenKey = roles[(fIdx + 1) % 4].k;
+        return `
+          <div class="family-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <span style="font-size:0.74rem; color:var(--muted); font-weight:700;">Familia #${fIdx + 1} • ${fam.es.split('/')[0].trim()}</span>
+              <button type="button" class="btn" style="padding:0.25rem 0.55rem; font-size:0.74rem;" onclick="speakText('${fam.v}. ${fam.n}. ${fam.a}. ${fam.adv}.', 0.86)">🔊 Cuarteto</button>
+            </div>
+            ${fam.note ? `<div style="font-size:0.74rem; color:var(--cyan-ink); background:rgba(26,193,231,0.1); padding:0.3rem 0.55rem; border-radius:8px;">💡 ${fam.note}</div>` : ''}
+            <div class="family-slots">
+              ${roles.map(r => {
+                const word = fam[r.k];
+                const hide = familyQuizMode && r.k === hiddenKey;
+                return `
+                  <div class="f-slot">
+                    <span class="f-role" style="color:${r.color};">${r.label}</span>
+                    ${hide
+                      ? `<input type="text" class="f-input" placeholder="Escribe..." onblur="checkFamilyInput(this,'${word}')" onkeydown="if(event.key==='Enter') checkFamilyInput(this,'${word}')" />`
+                      : `<span class="f-word" onclick="speakText('${word}')">${word} <span style="font-size:0.74rem;opacity:0.65;">🔊</span></span>`
+                    }
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // TAB 5: RETO EXAMEN (20 B1-C1 GAPS)
+    // =========================================================================
+    const ARENA_QUESTIONS = [
+      { base: 'DECIDE', answer: 'decision', tag: 'Nivel B1 • Sustantivo (Cosa)', before: 'We have to make an important', after: 'before Friday.', es: 'Debemos tomar una decisión importante antes del viernes.', hint: 'Pide una COSA (Sustantivo) con el sufijo -sion.', explain: 'DECIDE (verbo) + -sion = decision.' },
+      { base: 'POWER', answer: 'empower', tag: 'Nivel B2 • Verbo (Hechizo ✨)', before: 'Great coaches', after: 'students to speak without fear.', es: 'Los grandes coaches empoderan a los alumnos para hablar sin miedo.', hint: 'Hechizo em- (antes de p) convierte el sustantivo en VERBO.', explain: 'em- + power = empower (dar poder / empoderar).' },
+      { base: 'CARE', answer: 'carelessly', tag: 'Nivel B2 • Adverbio Negativo', before: 'He drove', after: 'during the heavy storm.', es: 'Condujo descuidadamente durante la fuerte tormenta.', hint: 'Necesitas el MODO opuesto (-less + -ly).', explain: 'care + -less (sin cuidado) + -ly (modo) = carelessly.' },
+      { base: 'UNDERSTAND', answer: 'misunderstanding', tag: 'Nivel B1 • Sustantivo (Prefijo + Sufijo)', before: 'Thank you for clearing up that', after: 'quickly.', es: 'Gracias por aclarar ese malentendido rápidamente.', hint: 'Interruptor mis- (error) + núcleo + adaptador -ing.', explain: 'mis- + understand + -ing = misunderstanding.' },
+      { base: 'DANGER', answer: 'endanger', tag: 'Nivel B2 • Verbo (Hechizo ✨)', before: 'Never share your password; it could', after: 'your privacy.', es: 'Nunca compartas tu contraseña; podría poner en riesgo tu privacidad.', hint: 'Hechizo transformador en- convierte danger en VERBO.', explain: 'en- + danger = endanger (poner en peligro).' },
+      { base: 'COMFORT', answer: 'uncomfortable', tag: 'Nivel B1 • Adjetivo Negativo', before: 'Speaking on camera felt', after: 'at first.', es: 'Hablar frente a la cámara se sintió incómodo al principio.', hint: 'Prefijo negativo un- + comodidad + sufijo -able.', explain: 'un- + comfort + -able = uncomfortable.' },
+      { base: 'FRIEND', answer: 'befriend', tag: 'Nivel C1 • Verbo (Hechizo ✨)', before: 'It is helpful to', sentenceMid: '', after: 'colleagues from other offices.', es: 'Es útil hacerse amigo de colegas de otras oficinas.', hint: 'Hechizo be- convierte el sustantivo friend en VERBO.', explain: 'be- + friend = befriend (entablar amistad con).' },
+      { base: 'DEVELOP', answer: 'development', tag: 'Nivel B1 • Sustantivo (Cosa)', before: 'Software', after: 'requires clear communication.', es: 'El desarrollo de software requiere comunicación clara.', hint: 'Paquete de COSAS: verbo + -ment.', explain: 'develop + -ment = development.' },
+      { base: 'SIMPLE', answer: 'simplify', tag: 'Nivel B2 • Verbo (Paquete 80/20)', before: 'Our goal is to', after: 'complex English patterns.', es: 'Nuestro objetivo es simplificar patrones complejos del inglés.', hint: 'Paquete de ACCIONES: termina en -ify.', explain: 'simple → simplify.' },
+      { base: 'SUCCEED', answer: 'successful', tag: 'Nivel B1 • Adjetivo (Cualidad)', before: 'She led a very', after: 'product launch last month.', es: 'Ella lideró un lanzamiento de producto muy exitoso el mes pasado.', hint: 'Sustantivo success + sufijo -ful.', explain: 'success + -ful = successful (una sola L al final).' },
+      { base: 'BUG', answer: 'debug', tag: 'Nivel B2 • Verbo ("Quitar" ✨)', before: 'Can you help me', after: 'this function before the demo?', es: '¿Me ayudas a depurar esta función antes de la demo?', hint: 'Prefijo de- quita el sustantivo bug.', explain: 'de- + bug = debug.' },
+      { base: 'HAPPY', answer: 'happiness', tag: 'Nivel A2 • Sustantivo (Cosa)', before: 'Their faces were full of', after: 'after passing the exam.', es: 'Sus rostros estaban llenos de felicidad tras aprobar el examen.', hint: 'Adjetivo happy (cambia y → i) + -ness.', explain: 'happy + -ness = happiness.' },
+      { base: 'ACT', answer: 'inactive', tag: 'Nivel B1 • Adjetivo Negativo', before: 'The system removes', after: 'sessions after 30 days.', es: 'El sistema elimina sesiones inactivas tras 30 días.', hint: 'Opuesto con in- + sufijo de adjetivo -ive.', explain: 'in- + act + -ive = inactive.' },
+      { base: 'SLEEP', answer: 'asleep', tag: 'Nivel A2 • Estado (Hechizo ✨)', before: 'The baby fell', after: 'within five minutes.', es: 'El bebé se quedó dormido en cinco minutos.', hint: 'Hechizo a- indica estado.', explain: 'a- + sleep = asleep.' },
+      { base: 'CREATE', answer: 'creatively', tag: 'Nivel B2 • Adverbio (Estilo)', before: 'Think', after: 'when designing your pitch.', es: 'Piensa creativamente al diseñar tu presentación.', hint: 'Adjetivo creative + -ly.', explain: 'creative + -ly = creatively.' },
+      { base: 'RICH', answer: 'enrich', tag: 'Nivel B2 • Verbo (Hechizo ✨)', before: 'Reading daily will', after: 'your active vocabulary.', es: 'Leer a diario enriquecerá tu vocabulario activo.', hint: 'Hechizo en- convierte el adjetivo rich en VERBO.', explain: 'en- + rich = enrich.' },
+      { base: 'REAL', answer: 'reality', tag: 'Nivel B1 • Sustantivo (Cosa)', before: 'Virtual', after: 'makes training immersive.', es: 'La realidad virtual hace el entrenamiento inmersivo.', hint: 'Paquete de cosas: adjetivo + -ity.', explain: 'real + -ity = reality.' },
+      { base: 'LITTLE', answer: 'belittle', tag: 'Nivel C1 • Verbo (Hechizo ✨)', before: 'A good leader will never', after: 'a beginner’s effort.', es: 'Un buen líder nunca menospreciará el esfuerzo de un principiante.', hint: 'Hechizo be- ("tratar como pequeño" = menospreciar).', explain: 'be- + little = belittle.' },
+      { base: 'ORGANIZE', answer: 'organization', tag: 'Nivel B1 • Sustantivo (Cosa)', before: 'Good time', after: 'reduces daily stress.', es: 'Una buena organización del tiempo reduce el estrés diario.', hint: 'Verbo organize + -ation.', explain: 'organize → organization.' },
+      { base: 'RELY', answer: 'reliable', tag: 'Nivel B2 • Adjetivo (Cualidad)', before: 'We need a fast and', after: 'internet connection.', es: 'Necesitamos una conexión a internet rápida y confiable.', hint: 'Verbo rely (y → i) + adaptador -able.', explain: 'rely + -able = reliable.' }
+    ];
+
+    let arenaIdx = 0;
+
+    function renderArena() {
+      const q = ARENA_QUESTIONS[arenaIdx];
+      document.getElementById('arenaProgress').textContent = `Pregunta ${arenaIdx + 1} / ${ARENA_QUESTIONS.length}`;
+      document.getElementById('arenaTag').textContent = q.tag;
+      document.getElementById('arenaBaseWord').textContent = q.base;
+      document.getElementById('arenaSentence').innerHTML = `${q.before} <span class="lego-slot-inline">[ ___ ]</span> ${q.after}`;
+      document.getElementById('arenaTranslation').textContent = `Español: "${q.es}"`;
+      document.getElementById('arenaInput').value = '';
+      document.getElementById('arenaHintBox').style.display = 'none';
+      document.getElementById('arenaFeedback').className = 'feedback-banner';
+    }
+
+    function toggleArenaHint() {
+      const box = document.getElementById('arenaHintBox');
+      box.textContent = '💡 ' + ARENA_QUESTIONS[arenaIdx].hint;
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function speakArenaSentence() {
+      const q = ARENA_QUESTIONS[arenaIdx];
+      speakText(`${q.before} ${q.answer} ${q.after}`, 0.88);
+    }
+
+    function checkArena() {
+      const q = ARENA_QUESTIONS[arenaIdx];
+      const userVal = document.getElementById('arenaInput').value.trim().toLowerCase();
+      const fb = document.getElementById('arenaFeedback');
+      if (!userVal) return;
+
+      if (userVal === q.answer.toLowerCase()) {
+        addScore(true, 15);
+        fb.className = 'feedback-banner ok';
+        fb.innerHTML = `✅ <strong>¡Exacto! "${q.answer}"</strong> — ${q.explain}`;
+        speakText(`${q.before} ${q.answer} ${q.after}`, 0.9);
+      } else {
+        addScore(false);
+        fb.className = 'feedback-banner bad';
+        fb.innerHTML = `✗ Escribiste "<code>${userVal}</code>", pero la forma correcta es <strong>${q.answer}</strong>.<br>${q.explain}`;
+      }
+    }
+
+    function nextArena() {
+      arenaIdx = (arenaIdx + 1) % ARENA_QUESTIONS.length;
+      renderArena();
+      document.getElementById('arenaInput').focus();
+    }
+
+    // Boot
+    renderRpgControls();
+    renderRulesTab();
+    renderFamilies();
+    renderArena();
+  </script>
+</body>
+</html>

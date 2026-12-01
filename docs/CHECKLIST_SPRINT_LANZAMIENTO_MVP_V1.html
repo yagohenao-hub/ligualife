@@ -378,6 +378,13 @@
 
     .task-item.hidden { display: none; }
 
+    .task-item.sub-review {
+      margin-left: 1.85rem;
+      border-left: 3px solid var(--amber);
+      background: rgba(245, 158, 11, 0.05);
+      padding: 0.55rem 0.85rem;
+    }
+
     .task-item input[type="checkbox"] {
       appearance: none;
       -webkit-appearance: none;
@@ -628,10 +635,16 @@
             </div>
           </label>
           <label class="task-item">
-            <input type="checkbox" data-id="b1-4">
+            <input type="checkbox" data-id="b1-4" checked>
             <div class="task-content">
               <div class="task-text"><strong>Inventariar dependencias residuales de Airtable</strong> en <span class="code-tag">lib/database.ts</span>.</div>
               <div class="task-sub">Dejar lista exacta de qué sigue tocando Airtable para removerlo 100% en la semana del 15 Dic.</div>
+            </div>
+          </label>
+          <label class="task-item sub-review">
+            <input type="checkbox" data-id="b1-4-rev">
+            <div class="task-content">
+              <div class="task-text"><strong>👁️ Revisión:</strong> Verificar rutas migradas a <span class="code-tag">lib/database.ts</span> y confirmar que no quede nada apuntando a Airtable real.</div>
             </div>
           </label>
           <label class="task-item">
@@ -665,9 +678,15 @@
             </div>
           </label>
           <label class="task-item">
-            <input type="checkbox" data-id="b1-9">
+            <input type="checkbox" data-id="b1-9" checked>
             <div class="task-content">
               <div class="task-text"><strong>Validar banco de Short Readings</strong> (<span class="code-tag">short-reading-seed.ts</span>) y fallback para los 60 temas.</div>
+            </div>
+          </label>
+          <label class="task-item sub-review">
+            <input type="checkbox" data-id="b1-9-rev">
+            <div class="task-content">
+              <div class="task-text"><strong>👁️ Revisión:</strong> Revisar las lecturas y preguntas sembradas para Temas 10–20 en <span class="code-tag">short-reading-seed.ts</span> y <span class="code-tag">trivia-seed.ts</span>.</div>
             </div>
           </label>
         </div>
@@ -707,9 +726,15 @@
         <div class="subgroup-title">2.1 Landing Page, Login &amp; Páginas Legales</div>
         <div class="task-list">
           <label class="task-item">
-            <input type="checkbox" data-id="b2-1">
+            <input type="checkbox" data-id="b2-1" checked>
             <div class="task-content">
               <div class="task-text"><strong>Auditar Landing Page (<span class="code-tag">/</span>)</strong>: precios de diciembre, propuesta clara y botón directo a WhatsApp.</div>
+            </div>
+          </label>
+          <label class="task-item sub-review">
+            <input type="checkbox" data-id="b2-1-rev">
+            <div class="task-content">
+              <div class="task-text"><strong>👁️ Revisión:</strong> Revisar diseño, textos, precios y configurar tu <span class="code-tag">NEXT_PUBLIC_WHATSAPP_NUMBER</span> en la Landing Page (<span class="code-tag">/</span>).</div>
             </div>
           </label>
           <label class="task-item">
@@ -825,15 +850,27 @@
             </div>
           </label>
           <label class="task-item">
-            <input type="checkbox" data-id="b3-4">
+            <input type="checkbox" data-id="b3-4" checked>
             <div class="task-content">
               <div class="task-text"><strong>Configurar UptimeRobot / BetterStack (gratis)</strong> monitoreando <span class="code-tag">/api/health</span> y Evolution API en Railway.</div>
             </div>
           </label>
+          <label class="task-item sub-review">
+            <input type="checkbox" data-id="b3-4-rev">
+            <div class="task-content">
+              <div class="task-text"><strong>👁️ Revisión:</strong> Conectar tu cuenta de UptimeRobot/BetterStack a <span class="code-tag">/api/health</span> (ya devuelve estado Supabase + WhatsApp).</div>
+            </div>
+          </label>
           <label class="task-item">
-            <input type="checkbox" data-id="b3-5">
+            <input type="checkbox" data-id="b3-5" checked>
             <div class="task-content">
               <div class="task-text"><strong>Crear Kit de Onboarding "Día 0" para alumno nuevo:</strong> mensaje plantilla con PIN + link Meet + video de 60s explicando los 4 botones y tokens.</div>
+            </div>
+          </label>
+          <label class="task-item sub-review">
+            <input type="checkbox" data-id="b3-5-rev">
+            <div class="task-content">
+              <div class="task-text"><strong>👁️ Revisión:</strong> Probar el generador Día 0 en <span class="code-tag">docs/PLAYBOOK_VENTAS_Y_ONBOARDING.html</span> y grabar el video corto de 60s.</div>
             </div>
           </label>
         </div>
@@ -872,27 +909,51 @@
         <div class="subgroup-title">4.2 Plan Quirúrgico Día a Día (15 al 19 de Diciembre)</div>
         <div class="task-list">
           <label class="task-item">
-            <input type="checkbox" data-id="b4-3">
+            <input type="checkbox" data-id="b4-3" checked>
             <div class="task-content">
               <div class="task-text"><strong>Lun 15 — Seguridad, Auth &amp; RLS:</strong> sesiones firmadas (JWT/cookie) en <span class="code-tag">/api/admin/*</span> y <span class="code-tag">/api/student/*</span>, RLS en Supabase y limpieza legacy Airtable.</div>
             </div>
           </label>
+          <label class="task-item sub-review">
+            <input type="checkbox" data-id="b4-3-rev">
+            <div class="task-content">
+              <div class="task-text"><strong>👁️ Revisión:</strong> Revisar <span class="code-tag">lib/auth.ts</span> y ejecutar <span class="code-tag">01_indexes_and_rls.sql</span> en Supabase SQL Editor.</div>
+            </div>
+          </label>
           <label class="task-item">
-            <input type="checkbox" data-id="b4-4">
+            <input type="checkbox" data-id="b4-4" checked>
             <div class="task-content">
               <div class="task-text"><strong>Mar 16 — Blindaje DB &amp; Transacciones:</strong> migraciones SQL versionadas, índices y locks transaccionales para evitar doble reserva o saldo de tokens roto.</div>
             </div>
           </label>
+          <label class="task-item sub-review">
+            <input type="checkbox" data-id="b4-4-rev">
+            <div class="task-content">
+              <div class="task-text"><strong>👁️ Revisión:</strong> Ejecutar <span class="code-tag">03_atomic_token_rpc.sql</span> en Supabase y validar RPC con tu programador senior.</div>
+            </div>
+          </label>
           <label class="task-item">
-            <input type="checkbox" data-id="b4-5">
+            <input type="checkbox" data-id="b4-5" checked>
             <div class="task-content">
               <div class="task-text"><strong>Mié 17 — Caché Compartido IA &amp; Pocket Coach:</strong> guardar preguntas IA en tabla Supabase (baja &gt;80% costo Gemini), Rate Limiting y cola de reintentos Evolution API.</div>
             </div>
           </label>
+          <label class="task-item sub-review">
+            <input type="checkbox" data-id="b4-5-rev">
+            <div class="task-content">
+              <div class="task-text"><strong>👁️ Revisión:</strong> Ejecutar <span class="code-tag">02_ai_cache_table.sql</span> y probar <span class="code-tag">lib/ai-cache.ts</span> + <span class="code-tag">lib/rate-limit.ts</span>.</div>
+            </div>
+          </label>
           <label class="task-item">
-            <input type="checkbox" data-id="b4-6">
+            <input type="checkbox" data-id="b4-6" checked>
             <div class="task-content">
               <div class="task-text"><strong>Jue 18 — Webhooks de Pago &amp; Observabilidad:</strong> integración Wompi/Stripe → activación automática de plan en Supabase + instalar Sentry.</div>
+            </div>
+          </label>
+          <label class="task-item sub-review">
+            <input type="checkbox" data-id="b4-6-rev">
+            <div class="task-content">
+              <div class="task-text"><strong>👁️ Revisión:</strong> Probar <span class="code-tag">/api/webhooks/wompi</span> con <span class="code-tag">WOMPI_EVENT_SECRET</span> real e instalar Sentry si aplica.</div>
             </div>
           </label>
           <label class="task-item">
@@ -935,9 +996,15 @@
             </div>
           </label>
           <label class="task-item">
-            <input type="checkbox" data-id="b5-2">
+            <input type="checkbox" data-id="b5-2" checked>
             <div class="task-content">
               <div class="task-text"><strong>Finalizar 3 assets de cierre WhatsApp:</strong> Infografía PDF 1 pág., carrusel de 4–5 pantallas reales y 2–3 testimonios cortos.</div>
+            </div>
+          </label>
+          <label class="task-item sub-review">
+            <input type="checkbox" data-id="b5-2-rev">
+            <div class="task-content">
+              <div class="task-text"><strong>👁️ Revisión:</strong> Exportar PDF de <span class="code-tag">INFOGRAFIA_COMERCIAL_LINGUALIFE.html</span>, capturar el carrusel y sumar testimonios reales.</div>
             </div>
           </label>
           <label class="task-item">
@@ -973,15 +1040,27 @@
         <div class="subgroup-title">5.3 Embudo de Ventas WhatsApp, Pagos &amp; Legal Lean</div>
         <div class="task-list">
           <label class="task-item">
-            <input type="checkbox" data-id="b5-7">
+            <input type="checkbox" data-id="b5-7" checked>
             <div class="task-content">
               <div class="task-text"><strong>Guion de cierre consultivo por WhatsApp (cero Zoom gratis):</strong> 3 preguntas filtro + Hoja de Ruta + nota de voz 45s + seguimiento D+1/D+3/D+7.</div>
             </div>
           </label>
+          <label class="task-item sub-review">
+            <input type="checkbox" data-id="b5-7-rev">
+            <div class="task-content">
+              <div class="task-text"><strong>👁️ Revisión:</strong> Revisar el tono de los guiones en <span class="code-tag">docs/PLAYBOOK_VENTAS_Y_ONBOARDING.html</span>.</div>
+            </div>
+          </label>
           <label class="task-item">
-            <input type="checkbox" data-id="b5-8">
+            <input type="checkbox" data-id="b5-8" checked>
             <div class="task-content">
               <div class="task-text"><strong>Montar CRM ligero (Notion/Sheets)</strong> para trackear cada lead, costo por chat (meta &lt; $2.000 COP) y tasa de cierre (meta 7–8%).</div>
+            </div>
+          </label>
+          <label class="task-item sub-review">
+            <input type="checkbox" data-id="b5-8-rev">
+            <div class="task-content">
+              <div class="task-text"><strong>👁️ Revisión:</strong> Importar <span class="code-tag">CRM_LEADS_DICIEMBRE.csv</span> y <span class="code-tag">HOJA_CAJA_DICIEMBRE.csv</span> a Notion o Google Sheets.</div>
             </div>
           </label>
           <label class="task-item">
@@ -991,9 +1070,15 @@
             </div>
           </label>
           <label class="task-item">
-            <input type="checkbox" data-id="b5-10">
+            <input type="checkbox" data-id="b5-10" checked>
             <div class="task-content">
               <div class="task-text"><strong>Publicar textos legales definitivos en <span class="code-tag">/terms</span> y <span class="code-tag">/privacy</span></strong> (Habeas Data WhatsApp, política 24h tokens y no reembolso).</div>
+            </div>
+          </label>
+          <label class="task-item sub-review">
+            <input type="checkbox" data-id="b5-10-rev">
+            <div class="task-content">
+              <div class="task-text"><strong>👁️ Revisión:</strong> Verificar correo de soporte (<span class="code-tag">NEXT_PUBLIC_SUPPORT_EMAIL</span>) y cláusulas en <span class="code-tag">/terms</span> y <span class="code-tag">/privacy</span>.</div>
             </div>
           </label>
           <label class="task-item">
@@ -1197,7 +1282,7 @@
     const saved = loadState();
     document.querySelectorAll('input[type="checkbox"][data-id]').forEach(cb => {
       const id = cb.getAttribute('data-id');
-      if (saved[id]) cb.checked = true;
+      if (saved[id] !== undefined) cb.checked = Boolean(saved[id]);
       cb.addEventListener('change', () => {
         const current = loadState();
         current[id] = cb.checked;

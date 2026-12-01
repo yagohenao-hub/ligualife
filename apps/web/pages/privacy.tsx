@@ -1,31 +1,43 @@
 import Head from 'next/head'
+import Link from 'next/link'
+import { LinguaLifeLogo } from '@/components/LinguaLifeLogo'
 import styles from '@/styles/Legal.module.css'
+
+const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'soporte@lingualife.co'
 
 export default function Privacy() {
   return (
     <div className={styles.container}>
       <Head>
-        <title>Política de Privacidad | LinguaLife</title>
+        <title>Política de Privacidad y Hábeas Data | LinguaLife</title>
       </Head>
-      <div className={styles.content}>
-        <h1>Política de Privacidad y Tratamiento de Datos</h1>
-        <p>Última actualización: Agosto 2026</p>
-        
-        <h2>1. Recopilación de Información</h2>
-        <p>Recopilamos información personal (nombre, correo, teléfono, intereses, objetivos de aprendizaje) proporcionada directamente por el usuario al registrarse en LinguaLife, en cumplimiento con la Ley Estatutaria 1581 de 2012 (Ley de Protección de Datos Personales o Hábeas Data en Colombia).</p>
 
-        <h2>2. Uso de la Información y WhatsApp</h2>
-        <p>Utilizamos tu número de teléfono para enviar notificaciones de clases, alertas de saldo y proporcionar asistencia pedagógica automatizada mediante nuestro bot interactivo "Pocket Coach" operado a través de WhatsApp (Evolution API). Al registrarte, autorizas el envío de mensajes a tu línea móvil por parte de LinguaLife.</p>
-
-        <h2>3. Procesamiento de Inteligencia Artificial (Gemini)</h2>
-        <p>Las interacciones de texto y audio realizadas con el Pocket Coach por WhatsApp son procesadas a través de la API de Google Gemini para evaluar tu progreso, detectar patrones de error ("Filtro Colombiano") y generar ejercicios adaptados a ti. Ninguna información sensible o financiera es enviada a la IA.</p>
-
-        <h2>4. Seguridad y Almacenamiento</h2>
-        <p>Los datos curriculares, historiales de clase y saldos son almacenados de forma segura en Airtable y nuestra base de datos PostgreSQL, sin ser compartidos con terceros ajenos a la prestación directa del servicio.</p>
-
-        <h2>5. Tus Derechos (Hábeas Data)</h2>
-        <p>Tienes el derecho a conocer, actualizar y rectificar tus datos personales, así como a solicitar la supresión de tu registro de nuestras bases de datos comunicándote con nuestro soporte administrativo.</p>
+      <div className={styles.topbar}>
+        <Link href="/" style={{ textDecoration: 'none' }}>
+          <LinguaLifeLogo size="sm" />
+        </Link>
+        <Link href="/" className={styles.backLink}>← Volver al inicio</Link>
       </div>
+
+      <article className={styles.content}>
+        <h1>Política de Privacidad y Tratamiento de Datos</h1>
+        <p className={styles.updated}>Última actualización: Noviembre 2026 · Cumplimiento Ley 1581 de 2012 (Colombia)</p>
+
+        <h2>1. Responsable y Finalidad de la Información</h2>
+        <p>LinguaLife recopila datos personales básicos (nombre, correo electrónico, número de WhatsApp, zona horaria, nivel e intereses de aprendizaje) suministrados voluntariamente al registrarte o solicitar tu Hoja de Ruta, en estricto cumplimiento de la <strong>Ley Estatutaria 1581 de 2012</strong> (Hábeas Data).</p>
+
+        <h2>2. Uso de WhatsApp (Pocket Coach) y Notificaciones</h2>
+        <p>Al registrarte o iniciar conversación por WhatsApp, autorizas a LinguaLife a enviarte recordatorios de clase, alertas de saldo/tokens y micro-retos diarios de práctica mediante nuestro asistente automatizado <strong>Pocket Coach</strong> (operado sobre Evolution API). Puedes solicitar pausar o desactivar los mensajes en cualquier momento.</p>
+
+        <h2>3. Procesamiento con Inteligencia Artificial</h2>
+        <p>Los textos y notas de voz enviados durante tus ejercicios en plataforma o Pocket Coach son procesados mediante la API de <strong>Google Gemini</strong> únicamente para corregir errores, adaptar vocabulario y generar retroalimentación pedagógica. No enviamos datos financieros ni contraseñas a modelos de IA.</p>
+
+        <h2>4. Almacenamiento y Seguridad</h2>
+        <p>Tu historial académico, sesiones, progreso y credenciales de acceso se almacenan de forma segura en infraestructura gestionada sobre <strong>PostgreSQL (Supabase)</strong> y despliegue web en <strong>Vercel</strong>. Nunca vendemos ni cedemos tus datos a terceros para fines publicitarios.</p>
+
+        <h2>5. Derechos del Titular (Hábeas Data)</h2>
+        <p>Puedes ejercer en cualquier momento tus derechos a conocer, actualizar, rectificar o solicitar la eliminación definitiva de tus datos escribiendo a <strong>{SUPPORT_EMAIL}</strong>.</p>
+      </article>
     </div>
   )
 }

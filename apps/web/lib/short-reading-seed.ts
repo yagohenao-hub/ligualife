@@ -234,6 +234,270 @@ export const SEEDED_SHORT_READINGS: Record<number, ShortReadingItem> = {
       correctIndex: 1,
       explanationEs: 'En el modo subjuntivo, los verbos que siguen a cláusulas de recomendación o mandato ("recommend that...", "essential that...") no se conjugan con -s en tercera persona y van en su forma base pura.'
     }
+  },
+  10: {
+    id: 'sr-topic-10',
+    topicOrder: 10,
+    topicName: 'Continuous Logic (-ing base)',
+    title: 'Before Launching the App',
+    readingText: 'Building a useful product requires patience. Before launching our update, we spent weeks testing every button. Speaking clearly in meetings matters, yet listening carefully matters even more. Right now, our team is improving the dashboard while collecting real feedback from early users.',
+    wordCount: 44,
+    focusGrammar: 'Continuous Logic & Gerunds (-ing as noun, after prepositions, and active progress)',
+    highlightedVocab: [
+      { word: 'launching', meaningEs: 'lanzar (después de preposición "before")' },
+      { word: 'matters', meaningEs: 'importa / cuenta' },
+      { word: 'feedback', meaningEs: 'retroalimentación' }
+    ],
+    quickQuestion: {
+      question: '¿Por qué "launching" termina en -ing después de "before"?',
+      options: [
+        'Porque es una acción en pasado.',
+        'Porque después de una preposición como "before", el verbo actúa como sustantivo (-ing).',
+        'Porque siempre va después de "we".'
+      ],
+      correctIndex: 1,
+      explanationEs: 'En inglés, todo verbo que sigue a una preposición (before, after, without, by) adopta la forma -ing.'
+    }
+  },
+  11: {
+    id: 'sr-topic-11',
+    topicOrder: 11,
+    topicName: 'Zero Conditional (Universal Truths)',
+    title: 'The Coffee Rule',
+    readingText: 'In software teams, habits shape results. If you skip clear documentation, new teammates get confused. Whenever our server detects high traffic, it scales automatically. Water boils if you heat it to 100 degrees, and code breaks when nobody tests edge cases.',
+    wordCount: 44,
+    focusGrammar: 'Zero Conditional (If / When + Present Simple, Present Simple)',
+    highlightedVocab: [
+      { word: 'shape', meaningEs: 'moldean / dan forma' },
+      { word: 'scales', meaningEs: 'escala / se amplía' },
+      { word: 'edge cases', meaningEs: 'casos límite o extremos' }
+    ],
+    quickQuestion: {
+      question: '¿Qué expresa el Zero Conditional en este texto?',
+      options: [
+        'Deseos imposibles del pasado.',
+        'Reglas generales y hechos que siempre ocurren bajo cierta condición.',
+        'Planes para las próximas vacaciones.'
+      ],
+      correctIndex: 1,
+      explanationEs: 'El Zero Conditional usa Presente Simple en ambas partes para expresar verdades universales o reglas constantes.'
+    }
+  },
+  12: {
+    id: 'sr-topic-12',
+    topicOrder: 12,
+    topicName: 'First Conditional (Real Predictions)',
+    title: 'Friday Deadline',
+    readingText: 'If we finish the landing page tonight, we will launch the campaign tomorrow morning. Unless the client requests extra changes, the team will deploy before noon. If you practice ten minutes daily, your speaking confidence will grow noticeably within three weeks.',
+    wordCount: 43,
+    focusGrammar: 'First Conditional (If / Unless + Present Simple, will + Base Verb)',
+    highlightedVocab: [
+      { word: 'unless', meaningEs: 'a menos que (if not)' },
+      { word: 'deploy', meaningEs: 'desplegar / publicar' },
+      { word: 'noticeably', meaningEs: 'notablemente' }
+    ],
+    quickQuestion: {
+      question: '¿Qué significa "unless" en la segunda oración?',
+      options: [
+        'Siempre y cuando.',
+        'A menos que / si no.',
+        'Porque sí.'
+      ],
+      correctIndex: 1,
+      explanationEs: '"Unless" equivale a "if not": "A menos que el cliente pida cambios extra...".'
+    }
+  },
+  13: {
+    id: 'sr-topic-13',
+    topicOrder: 13,
+    topicName: 'Second Conditional (Hypothetical Dreams)',
+    title: 'Remote Freedom',
+    readingText: 'If I lived near the ocean, I would work from a quiet balcony every morning. Many developers say they would relocate if their companies offered full remote flexibility. If she spoke fluent English, she would apply for that senior role without hesitation.',
+    wordCount: 43,
+    focusGrammar: 'Second Conditional (If + Past Simple, would + Base Verb)',
+    highlightedVocab: [
+      { word: 'relocate', meaningEs: 'mudarse / reubicarse' },
+      { word: 'senior role', meaningEs: 'cargo avanzado / senior' },
+      { word: 'without hesitation', meaningEs: 'sin dudarlo' }
+    ],
+    quickQuestion: {
+      question: '¿Por qué el texto usa "lived" y "spoke" si habla del presente o futuro?',
+      options: [
+        'Porque son situaciones hipotéticas o imaginarias (Second Conditional).',
+        'Porque ocurrieron hace diez años.',
+        'Porque es un error de conjugación.'
+      ],
+      correctIndex: 0,
+      explanationEs: 'El Second Conditional usa el pasado simple en la condición para marcar distancia de la realidad (hipótesis) junto con "would".'
+    }
+  },
+  14: {
+    id: 'sr-topic-14',
+    topicOrder: 14,
+    topicName: 'Third Conditional (Forensic Past)',
+    title: 'The Missed Flight',
+    readingText: 'If Marco had checked his email earlier, he would have seen the gate change. Because he arrived late, he missed the morning flight to Madrid. If he had taken a taxi instead of the bus, he would have boarded on time.',
+    wordCount: 42,
+    focusGrammar: 'Third Conditional (If + had + Past Participle, would have + Past Participle)',
+    highlightedVocab: [
+      { word: 'gate change', meaningEs: 'cambio de puerta de embarque' },
+      { word: 'instead of', meaningEs: 'en lugar de' },
+      { word: 'boarded', meaningEs: 'abordado' }
+    ],
+    quickQuestion: {
+      question: '¿Se puede cambiar lo que le pasó a Marco?',
+      options: [
+        'Sí, todavía está a tiempo de tomar ese vuelo.',
+        'No, el Third Conditional analiza un pasado cerrado que ya no se puede cambiar.',
+        'Sí, si toma el autobús mañana.'
+      ],
+      correctIndex: 1,
+      explanationEs: 'El Third Conditional sirve para reflexionar sobre hechos pasados que ocurrieron de otra forma.'
+    }
+  },
+  15: {
+    id: 'sr-topic-15',
+    topicOrder: 15,
+    topicName: 'Mixed Conditionals',
+    title: 'The Choice Five Years Ago',
+    readingText: 'If Sofia had accepted that scholarship five years ago, she would be living in Berlin today. Past decisions often shape our present reality. Similarly, if I were more organized, I would have finished yesterday’s report before dinner.',
+    wordCount: 38,
+    focusGrammar: 'Mixed Conditionals (Past Condition → Present Result & General Trait → Past Result)',
+    highlightedVocab: [
+      { word: 'scholarship', meaningEs: 'beca de estudios' },
+      { word: 'similarly', meaningEs: 'de manera similar' },
+      { word: 'trait', meaningEs: 'rasgo / característica' }
+    ],
+    quickQuestion: {
+      question: '¿Qué conecta la primera oración ("had accepted... would be living today")?',
+      options: [
+        'Una decisión del pasado con una consecuencia en el presente.',
+        'Dos eventos futuros.',
+        'Dos rutinas diarias.'
+      ],
+      correctIndex: 0,
+      explanationEs: 'El Mixed Conditional cruza tiempos: una condición pasada ("had accepted") con un resultado actual ("would be living today").'
+    }
+  },
+  16: {
+    id: 'sr-topic-16',
+    topicOrder: 16,
+    topicName: 'The Subjunctive Mode',
+    title: 'Boardroom Standards',
+    readingText: 'The director insisted that every applicant submit a portfolio before Tuesday. It is vital that each candidate arrive ten minutes early for the interview. Our policy requires that a mentor review all notes promptly.',
+    wordCount: 35,
+    focusGrammar: 'Subjunctive (insist/require/vital that + Subject + Base Verb)',
+    highlightedVocab: [
+      { word: 'applicant', meaningEs: 'postulante / candidato' },
+      { word: 'vital', meaningEs: 'fundamental / indispensable' },
+      { word: 'promptly', meaningEs: 'prontamente / sin demora' }
+    ],
+    quickQuestion: {
+      question: '¿Por qué dice "applicant submit" y no "submits"?',
+      options: [
+        'Porque "applicant" es plural.',
+        'Porque tras "insisted that" se usa el modo subjuntivo (verbo en forma base pura).',
+        'Porque está en pasado simple.'
+      ],
+      correctIndex: 1,
+      explanationEs: 'En inglés formal, tras verbos o adjetivos de exigencia/importancia ("insist that", "vital that"), el verbo queda en forma base.'
+    }
+  },
+  17: {
+    id: 'sr-topic-17',
+    topicOrder: 17,
+    topicName: 'The 4 Verbal Modes Map (Full Anatomy)',
+    title: 'Four Ways to Express One Idea',
+    readingText: 'Speakers shift modes constantly. You state a fact: "She leads the team." You give a command: "Lead with clarity." You express a condition: "If she led today, we would win." Understanding all four modes turns rigid grammar into natural instinct.',
+    wordCount: 41,
+    focusGrammar: 'Indicative, Imperative, Conditional & Subjunctive Modes',
+    highlightedVocab: [
+      { word: 'shift', meaningEs: 'cambian / alternan' },
+      { word: 'clarity', meaningEs: 'claridad' },
+      { word: 'rigid', meaningEs: 'rígida' }
+    ],
+    quickQuestion: {
+      question: '¿Qué modo verbal aparece en "Lead with clarity"?',
+      options: [
+        'Modo Imperativo (orden o instrucción directa).',
+        'Modo Condicional.',
+        'Modo Pasado.'
+      ],
+      correctIndex: 0,
+      explanationEs: 'El imperativo arranca directamente con el verbo en forma base sin sujeto explícito.'
+    }
+  },
+  18: {
+    id: 'sr-topic-18',
+    topicOrder: 18,
+    topicName: 'The Actors (Subject vs Object Pronouns)',
+    title: 'Who Helps Whom?',
+    readingText: 'Carlos called Elena because he needed her advice. She sent him the updated contract and told us to review it carefully. When a pronoun performs the action, use subject form; when it receives the action, switch to object form.',
+    wordCount: 40,
+    focusGrammar: 'Subject Pronouns (he, she, we) vs Object Pronouns (him, her, us, it)',
+    highlightedVocab: [
+      { word: 'advice', meaningEs: 'consejo (incontable en inglés)' },
+      { word: 'updated', meaningEs: 'actualizado' },
+      { word: 'performs', meaningEs: 'ejecuta / realiza' }
+    ],
+    quickQuestion: {
+      question: 'En "She sent him the contract", ¿qué función cumple "him"?',
+      options: [
+        'Es quien realiza la acción.',
+        'Es el pronombre objeto que recibe la acción.',
+        'Es un adjetivo posesivo.'
+      ],
+      correctIndex: 1,
+      explanationEs: '"She" realiza la acción (sujeto) y "him" la recibe (objeto).'
+    }
+  },
+  19: {
+    id: 'sr-topic-19',
+    topicOrder: 19,
+    topicName: 'Possession Architecture',
+    title: 'Whose Laptop Is This?',
+    readingText: 'This sleek laptop is mine, while the notebook on the desk is Ana’s. Our team’s goal is simple: deliver clean work on time. Remember that "its" shows possession, whereas "it’s" always stands for "it is" or "it has".',
+    wordCount: 40,
+    focusGrammar: 'Possessive Adjectives, Possessive Pronouns, Saxon Genitive (\'s) & its vs it\'s',
+    highlightedVocab: [
+      { word: 'sleek', meaningEs: 'elegante / estilizado' },
+      { word: 'whereas', meaningEs: 'mientras que' },
+      { word: 'stands for', meaningEs: 'significa / equivale a' }
+    ],
+    quickQuestion: {
+      question: '¿Cuál es la diferencia clave entre "its" e "it’s"?',
+      options: [
+        'No hay diferencia.',
+        '"its" indica posesión (su) y "it’s" es la contracción de "it is" o "it has".',
+        '"its" es plural y "it’s" es singular.'
+      ],
+      correctIndex: 1,
+      explanationEs: 'Nunca lleva apóstrofo el posesivo "its"; el apóstrofo en "it’s" siempre indica contracción.'
+    }
+  },
+  20: {
+    id: 'sr-topic-20',
+    topicOrder: 20,
+    topicName: 'Checkpoint 1: The B2 Core Review',
+    title: 'Ready for Real Conversations',
+    readingText: 'Over the past month, you have connected time words, conditionals, pronouns, and natural rhythms. If you keep practicing daily, you will notice fewer pauses when speaking. Consistency beats perfection every single time.',
+    wordCount: 34,
+    focusGrammar: 'Core Integration: Present Perfect + First Conditional + Gerunds',
+    highlightedVocab: [
+      { word: 'consistency', meaningEs: 'constancia' },
+      { word: 'beats', meaningEs: 'supera / vence' },
+      { word: 'pauses', meaningEs: 'pausas / bloqueos' }
+    ],
+    quickQuestion: {
+      question: '¿Qué mensaje resume el Checkpoint 1?',
+      options: [
+        'Solo hablar cuando la gramática sea perfecta.',
+        'La constancia diaria supera a la perfección.',
+        'Evitar practicar hasta terminar los 60 temas.'
+      ],
+      correctIndex: 1,
+      explanationEs: '"Consistency beats perfection every single time."'
+    }
   }
 }
 

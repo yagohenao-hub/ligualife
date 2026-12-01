@@ -419,6 +419,34 @@ class SoundEngine {
   public isAmbientActive(): boolean {
     return this.isAmbientPlaying;
   }
+
+  /**
+   * Unlocks Web Audio API on iOS Safari / mobile browsers on the first user gesture.
+   */
+  public unlock(): void {
+    const ctx = this.getContext();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    try {
+      const buffer = ctx.createBuffer(1, 1, 22050);
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(ctx.destination);
+      source.start(0);
+    } catch {}
+  }
 }
 
 export const soundEngine = new SoundEngine();
+
+if (typeof window !== 'undefined') {
+  const handleFirstGesture = () => {
+    soundEngine.unlock();
+    window.removeEventListener('pointerdown', handleFirstGesture);
+    window.removeEventListener('touchstart', handleFirstGesture);
+  };
+  window.addEventListener('pointerdown', handleFirstGesture, { once: true, passive: true });
+  window.addEventListener('touchstart', handleFirstGesture, { once: true, passive: true });
+}

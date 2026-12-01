@@ -505,6 +505,194 @@ export const CURATED_TOPIC_SEEDS: Record<number, TriviaQuestion[]> = {
       archetype: 'spot_trap',
       difficulty: 'advanced'
     }
+  ],
+  5: [
+    {
+      id: 't5-s1',
+      topicOrder: 5,
+      topicName: 'Past Perfect (Before Past)',
+      question: '¿Cuál es la forma natural de describir una acción completada antes de otro evento pasado?',
+      options: [
+        'When I arrived, the meeting had already started.',
+        'When I arrived, the meeting has already started.',
+        'When I arrive, the meeting had already started.',
+        'When I arrived, the meeting was already start.'
+      ],
+      correctIndex: 0,
+      explanation: '"had already started" (Past Perfect) marca el evento anterior a "arrived" (Past Simple).',
+      trapExplanation: 'Usar "has" en lugar de "had" mezcla presente con pasado.',
+      archetype: 'situation',
+      difficulty: 'intermediate'
+    }
+  ],
+  10: [
+    {
+      id: 't10-s1',
+      topicOrder: 10,
+      topicName: 'Continuous Logic (-ing base)',
+      question: 'Completa con la forma natural después de preposición: "Thank you for ___ so quickly."',
+      options: ['reply', 'replying', 'to reply', 'replied'],
+      correctIndex: 1,
+      explanation: 'Después de cualquier preposición (for, before, after, without) el verbo va en -ing.',
+      trapExplanation: 'Nunca uses infinitivo con "to" justo después de "for" en este contexto.',
+      archetype: 'cloze',
+      difficulty: 'basic'
+    }
+  ],
+  11: [
+    {
+      id: 't11-s1',
+      topicOrder: 11,
+      topicName: 'Zero Conditional (Universal Truths)',
+      question: 'Zero Conditional (hecho universal): "If you ___ ice, it melts."',
+      options: ['heat', 'will heat', 'heated', 'would heat'],
+      correctIndex: 0,
+      explanation: 'El Zero Conditional usa Present Simple en ambas cláusulas para leyes o verdades generales.',
+      trapExplanation: 'No agregues "will" en hechos universales.',
+      archetype: 'cloze',
+      difficulty: 'basic'
+    }
+  ],
+  12: [
+    {
+      id: 't12-s1',
+      topicOrder: 12,
+      topicName: 'First Conditional (Real Predictions)',
+      question: 'Predicción real (First Conditional): "If we launch today, we ___ results by Friday."',
+      options: ['see', 'will see', 'would see', 'saw'],
+      correctIndex: 1,
+      explanation: 'Condición real en presente + resultado futuro con "will".',
+      trapExplanation: 'Evita usar "would" cuando la condición es real y probable.',
+      archetype: 'cloze',
+      difficulty: 'basic'
+    }
+  ],
+  13: [
+    {
+      id: 't13-s1',
+      topicOrder: 13,
+      topicName: 'Second Conditional (Hypothetical Dreams)',
+      question: 'Situación hipotética (Second Conditional): "If I ___ fluent English, I would apply for remote roles."',
+      options: ['speak', 'spoke', 'will speak', 'had spoken'],
+      correctIndex: 1,
+      explanation: 'En el Second Conditional la condición usa Past Simple ("spoke") para expresar hipótesis presente.',
+      trapExplanation: 'No uses "will" ni presente simple cuando el resultado lleva "would".',
+      archetype: 'cloze',
+      difficulty: 'intermediate'
+    }
+  ],
+  14: [
+    {
+      id: 't14-s1',
+      topicOrder: 14,
+      topicName: 'Third Conditional (Forensic Past)',
+      question: 'Detecta la frase correcta en Third Conditional (pasado imposible de cambiar):',
+      options: [
+        'If she had studied, she would have passed.',
+        'If she would have studied, she passed.',
+        'If she studied, she would have passed.',
+        'If she has studied, she would pass.'
+      ],
+      correctIndex: 0,
+      explanation: 'Nunca se usa "would" dentro de la cláusula "if". La fórmula es: If + had + participio, would have + participio.',
+      trapExplanation: 'El error clásico es meter "would have" justo después de "if".',
+      archetype: 'spot_trap',
+      difficulty: 'intermediate'
+    }
+  ],
+  15: [
+    {
+      id: 't15-s1',
+      topicOrder: 15,
+      topicName: 'Mixed Conditionals',
+      question: 'Mixed Conditional (decisión pasada → presente): "If he had taken the job, he ___ in Toronto now."',
+      options: ['would live', 'would be living', 'will live', 'lived'],
+      correctIndex: 1,
+      explanation: 'Resultado continuo en el presente ("now") conectado con condición pasada ("had taken").',
+      trapExplanation: 'Observa la palabra "now" que exige resultado presente continuo hipotético.',
+      archetype: 'cloze',
+      difficulty: 'advanced'
+    }
+  ],
+  16: [
+    {
+      id: 't16-s1',
+      topicOrder: 16,
+      topicName: 'The Subjunctive Mode',
+      question: 'Subjuntivo formal: "It is essential that every student ___ on time."',
+      options: ['arrives', 'arrive', 'arrived', 'will arrive'],
+      correctIndex: 1,
+      explanation: 'Tras "essential that" se mantiene el verbo en forma base pura sin -s.',
+      trapExplanation: 'Aunque "every student" es singular, el subjuntivo no lleva -s.',
+      archetype: 'cloze',
+      difficulty: 'advanced'
+    }
+  ],
+  17: [
+    {
+      id: 't17-s1',
+      topicOrder: 17,
+      topicName: 'The 4 Verbal Modes Map (Full Anatomy)',
+      question: '¿Cuál frase está en modo Imperativo directo?',
+      options: [
+        'Review the summary before class.',
+        'You review the summary before class.',
+        'If you reviewed the summary, it would help.',
+        'I suggest that you review it.'
+      ],
+      correctIndex: 0,
+      explanation: 'El modo imperativo arranca directamente con el verbo base sin sujeto.',
+      trapExplanation: 'Si lleva "You" delante, pasa a ser indicativo declarativo.',
+      archetype: 'detective',
+      difficulty: 'basic'
+    }
+  ],
+  18: [
+    {
+      id: 't18-s1',
+      topicOrder: 18,
+      topicName: 'The Actors (Subject vs Object Pronouns)',
+      question: 'Elige el pronombre objeto correcto: "Please send the slides to ___."',
+      options: ['I', 'me', 'my', 'mine'],
+      correctIndex: 1,
+      explanation: 'Después de una preposición ("to") o verbo, quien recibe la acción usa pronombre objeto ("me").',
+      trapExplanation: 'Nunca digas "to I" al final de una oración.',
+      archetype: 'cloze',
+      difficulty: 'basic'
+    }
+  ],
+  19: [
+    {
+      id: 't19-s1',
+      topicOrder: 19,
+      topicName: 'Possession Architecture',
+      question: 'Elige la opción correcta para posesión de un objeto:',
+      options: [
+        'The company updated its policy.',
+        'The company updated it\'s policy.',
+        'The company updated hers policy.',
+        'The company updated it policy.'
+      ],
+      correctIndex: 0,
+      explanation: '"its" (sin apóstrofo) indica posesión; "it\'s" significa "it is" o "it has".',
+      trapExplanation: 'Confundir "its" con "it\'s" es la trampa ortográfica más frecuente.',
+      archetype: 'spot_trap',
+      difficulty: 'basic'
+    }
+  ],
+  20: [
+    {
+      id: 't20-s1',
+      topicOrder: 20,
+      topicName: 'Checkpoint 1: The B2 Core Review',
+      question: 'Integración B2: "Unless we ___ today, we will miss the launch window."',
+      options: ['ship', 'will ship', 'shipped', 'would ship'],
+      correctIndex: 0,
+      explanation: '"Unless" equivale a "if not" y en First Conditional va seguido de Present Simple.',
+      trapExplanation: 'Después de "unless" nunca se coloca "will".',
+      archetype: 'cloze',
+      difficulty: 'intermediate'
+    }
   ]
 }
 

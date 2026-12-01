@@ -933,7 +933,7 @@ export const CURRICULUM_SUMMARY_CATALOG: Record<number, TopicSummaryData> = {
     "phase": "Builder",
     "level": "B1 - Intermediate",
     "concept": "Eleva tu nivel conversacional: aprende a contrastar ideas complejas utilizando conectores formales y elegantes.",
-    "correctMethod": "Although / Even though + Cláusula | However, + S+T+A | Despite / In spite of + Noun/-ing — Contrastar ideas con fluidez ejecutiva sin depender exclusivamente del monosílabo \"but\".",
+    "correctMethod": "Although / Even though + Cláusula | However, + Sujeto + Verbo | Despite / In spite of + Noun/-ing — Contrastar ideas con fluidez ejecutiva sin depender exclusivamente del monosílabo \"but\".",
     "structureBlocks": [
       "Although / Even though",
       "Cláusula | However,",
@@ -964,7 +964,7 @@ export const CURRICULUM_SUMMARY_CATALOG: Record<number, TopicSummaryData> = {
     "phase": "Builder",
     "level": "B1 - Intermediate",
     "concept": "Explica el propósito y las consecuencias de tus acciones sin caer en la trampa del español al expresar el para qué.",
-    "correctMethod": "In order to / To + Verbo Base | So that + S+T+A | Therefore / As a result — Explicar el propósito (\"para qué\") y el resultado de las acciones de manera estructurada.",
+    "correctMethod": "In order to / To + Verbo Base | So that + Sujeto + Verbo | Therefore / As a result — Explicar el propósito (\"para qué\") y el resultado de las acciones de manera estructurada.",
     "structureBlocks": [
       "In order to / To",
       "Verbo Base | So that",
@@ -1324,7 +1324,7 @@ export const CURRICULUM_SUMMARY_CATALOG: Record<number, TopicSummaryData> = {
     "phase": "Negotiator",
     "level": "B2 - Upper Intermediate",
     "concept": "Ahorra palabras y gana sofisticación: cómo condensar oraciones largas y explicativas usando cláusulas de participio.",
-    "correctMethod": "Having + Participio, S+T+A | Verbo-ing al inicio conectando causas inmediatas — Economía del lenguaje: Condensar oraciones subordinadas complejas en frases de participio fluidas.",
+    "correctMethod": "Having + Participio, Sujeto + Verbo | Verbo-ing al inicio conectando causas inmediatas — Economía del lenguaje: Condensar oraciones subordinadas complejas en frases de participio fluidas.",
     "structureBlocks": [
       "Having",
       "Participio, S",

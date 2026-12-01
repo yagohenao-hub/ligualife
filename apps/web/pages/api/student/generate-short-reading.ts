@@ -1,10 +1,17 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 import { getSeededShortReading, ShortReadingItem } from '@/lib/short-reading-seed'
+import { checkRateLimit } from '@/lib/rate-limit'
+import { getAiCache, setAiCache } from '@/lib/ai-cache'
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
+
+  const rl = checkRateLimit(req, 'short-reading', 20, 60_000)
+  if (!rl.allowed) {
+    return res.status(429).json({ error: 'Demasiadas solicitudes. Espera un minuto.' })
+  }
 
   const { topicOrder, topicName, level, studentName, targetVocabulary, forceNew } = req.body as {
     topicOrder?: number
@@ -27,6 +34,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const seeded = getSeededShortReading(orderNum, cleanTitle)
     if (seeded) {
       return res.status(200).json({ reading: seeded, fromInventory: true })
+    }
+  }
+
+  const cacheKey = `sr:${orderNum}:${level || 'B1'}`
+  if (!forceNew) {
+    const cached = await getAiCache<ShortReadingItem>(cacheKey)
+    if (cached) {
+      return res.status(200).json({ reading: cached, fromCache: true })
     }
   }
 

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaLife — Infografía Comercial (A4 PDF)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#090C10; --surface:#121722; --ink:#F2F5FA; --muted:#94A3B8; --cyan:#1AC1E7; --purple:#A855F7; --mint:#10B981; --border:rgba(255,255,255,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:#05070B; color:var(--ink); font-family:'Plus Jakarta Sans',sans-serif; padding:2rem 1rem; }
+    .toolbar { max-width:210mm; margin:0 auto 1rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    .btn { background:linear-gradient(135deg,#1AC1E7,#10B981); color:#041218; border:none; padding:0.6rem 1.1rem; border-radius:10px; font-weight:800; cursor:pointer; }
+    .page { width:210mm; min-height:297mm; margin:0 auto; background:var(--bg); border:1px solid var(--border); border-radius:18px; padding:16mm; display:flex; flex-direction:column; gap:14px; }
+    .head { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px; }
+    .brand { font-size:1.5rem; font-weight:900; letter-spacing:-0.03em; }
+    .brand span { color:var(--cyan); }
+    .badge { font-size:0.75rem; font-weight:800; padding:0.3rem 0.7rem; border-radius:999px; background:rgba(26,193,231,0.14); color:var(--cyan); border:1px solid rgba(26,193,231,0.35); }
+    h1 { font-size:1.85rem; font-weight:900; line-height:1.15; }
+    .sub { color:var(--muted); font-size:0.92rem; line-height:1.5; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .box { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:12px 14px; }
+    .box h3 { font-size:0.95rem; font-weight:800; margin-bottom:5px; }
+    .box p, .box li { font-size:0.8rem; color:#CBD5E1; line-height:1.45; }
+    .box ul { padding-left:1rem; }
+    .price { font-size:1.35rem; font-weight:900; color:var(--mint); margin:4px 0; }
+    .foot { margin-top:auto; border-top:1px solid var(--border); padding-top:10px; display:flex; justify-content:space-between; font-size:0.78rem; color:var(--muted); }
+    @media print {
+      body { background:#090C10; padding:0; }
+      .toolbar { display:none; }
+      .page { border:none; border-radius:0; width:100%; min-height:auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span style="font-size:0.85rem;color:#94A3B8;">Vista A4 Vertical lista para exportar a PDF</span>
+    <button class="btn" onclick="window.print()">🖨️ Guardar como PDF (Ctrl+P)</button>
+  </div>
+  <main class="page">
+    <div class="head">
+      <div class="brand">Lingua<span>Life</span></div>
+      <span class="badge">One-Pager Oficial · Diciembre</span>
+    </div>
+    <div>
+      <h1>Habla inglés con lógica real, sin memorizar reglas obsoletas</h1>
+      <p class="sub">Entrenamiento híbrido diseñado para hispanohablantes: sesiones privadas 1-a-1 en vivo + Pocket Coach IA 24/7 en WhatsApp + Portal Interactivo con 4 motores de práctica.</p>
+    </div>
+    <div class="grid2">
+      <div class="box" style="border-left:4px solid #F43F5E;">
+        <h3 style="color:#FDA4AF;">❌ Por qué falla el método tradicional</h3>
+        <ul>
+          <li>Listas infinitas de gramática que te bloquean al hablar.</li>
+          <li>Clases grupales donde hablas menos de 5 minutos por hora.</li>
+          <li>Cero práctica entre semana hasta la siguiente clase.</li>
+        </ul>
+      </div>
+      <div class="box" style="border-left:4px solid var(--mint);">
+        <h3 style="color:var(--mint);">✅ El Ecosistema LinguaLife</h3>
+        <ul>
+          <li><strong>Profesor 1-a-1:</strong> 100% enfocado en tu habla y errores reales.</li>
+          <li><strong>Pocket Coach IA:</strong> micro-retos diarios de 2 min en WhatsApp.</li>
+          <li><strong>4 Botones Core:</strong> Resumen, Repaso (15), Trivia Infinita y Short Reading.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box">
+      <h3 style="color:var(--cyan);">🗺️ Tu Hoja de Ruta en 3 Fases</h3>
+      <div class="grid3" style="margin-top:6px;">
+        <div><strong>1. Decodificación</strong><p>Entiendes la estructura del inglés sin traducir palabra por palabra.</p></div>
+        <div><strong>2. Automatización</strong><p>Reflejos rápidos con Trivia Infinita, Repaso y Pocket Coach diario.</p></div>
+        <div><strong>3. Fluidez Real</strong><p>Reuniones, entrevistas y conversaciones naturales sin congelarte.</p></div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:0.95rem;font-weight:800;margin-bottom:8px;">💰 Planes Congelados de Lanzamiento</h3>
+      <div class="grid3">
+        <div class="box">
+          <strong>Plan Regular Mensual</strong>
+          <div class="price">$450.000 COP</div>
+          <p>8 clases 1-a-1 (2h/sem) + Pocket Coach 24/7 + Portal completo.</p>
+        </div>
+        <div class="box" style="border-color:var(--cyan);">
+          <strong style="color:var(--cyan);">⭐ Intensivo Receso</strong>
+          <div class="price">$790.000 COP</div>
+          <p>16 clases 1-a-1 (4h/sem) + Pocket Coach 24/7 · Ahorras $110k.</p>
+        </div>
+        <div class="box">
+          <strong>Fast-Track / Trimestral</strong>
+          <div class="price">$1.150.000 COP</div>
+          <p>24 clases 1-a-1 (6 o 12 sem) + Simulación de entrevistas.</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot">
+      <span>Reagendamiento flexible con Tokens (&gt;24h) · Sin matrícula oculta</span>
+      <span>Escríbenos por WhatsApp para activar tu cupo hoy</span>
+    </div>
+  </main>
+</body>
+</html>
