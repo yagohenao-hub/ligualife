@@ -1,6 +1,16 @@
 import { useState } from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
+import {
+  ArrowUpRight,
+  BookOpen,
+  Check,
+  ChevronDown,
+  Headphones,
+  MessageSquare,
+  Repeat,
+  SlidersHorizontal,
+} from 'lucide-react'
 import { LinguaLifeLogo } from '@/components/LinguaLifeLogo'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import styles from '@/styles/Landing.module.css'
@@ -10,418 +20,550 @@ const buildWaUrl = (msg: string) =>
   `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`
 
 const DEFAULT_WA_URL = buildWaUrl(
-  '¡Hola LinguaLife! Vi su página y quiero recibir mi Hoja de Ruta Personalizada para dominar el inglés.'
+  'Hola, quiero recibir mi Hoja de Ruta para clases de inglés.'
 )
 
-const CHAT_DEMOS = [
+const TRAP_EXAMPLES = [
   {
-    id: 'filter',
-    label: 'Filtro Hispano',
-    studentMsg: 'Teacher, I am agree with the proposal for tomorrow.',
-    coachTitle: 'Ajuste rápido en 10 segundos:',
-    coachBody: (
-      <>
-        En inglés <code>agree</code> ya funciona como acción directa, así que nunca va con <code>am/is/are</code>. Di directo: <strong>&ldquo;I agree with the proposal.&rdquo;</strong>
-      </>
-    ),
+    id: 'agree',
+    tab: 'I am agree',
+    wrong: 'I am agree with the deadline.',
+    right: 'I agree with the deadline.',
+    explain:
+      'En español decimos "estoy de acuerdo" (verbo ser/estar + adjetivo). En inglés "agree" ya es una acción directa y nunca lleva "am/is/are" delante.',
+    flashWord: 'actually',
+    flashTitle: 'Flashcard real · False Friends',
+    flashCaption: 'Actually (/ˈæktʃuəli/) significa "de hecho / en realidad", nunca "actualmente".',
+    flashImg: '/flashcards/actually.png',
   },
   {
-    id: 'audio',
-    label: 'Nota de Voz',
-    studentMsg: '🎙️ Nota de voz (0:14): "Yesterday I explain my boss the problem..."',
-    coachTitle: 'Buen ritmo. Un ajuste clave:',
-    coachBody: (
-      <>
-        Recuerda dos detalles: pasado de acción puntual (<code>explained</code>) y siempre <code>explain TO + persona</code>. Prueba decir: <strong>&ldquo;Yesterday I explained the problem to my boss.&rdquo;</strong>
-      </>
-    ),
+    id: 'explain',
+    tab: 'Explain me',
+    wrong: 'Can you explain me this report?',
+    right: 'Can you explain this report to me?',
+    explain:
+      'Con "explain" primero va qué explicas y luego a quién ("to me"). Es el tropiezo número uno en reuniones remotas cuando intentas traducir directo.',
+    flashWord: 'realize',
+    flashTitle: 'Flashcard real · Cognado Falso',
+    flashCaption: 'Realize (/ˈrɪəlaɪz/) significa "darse cuenta", mientras que realizar un plan es "carry out".',
+    flashImg: '/flashcards/realize.png',
   },
   {
-    id: 'vocab',
-    label: 'Polisemia',
-    studentMsg: '¿Cómo uso "run" en una reunión de trabajo sin sonar básico?',
-    coachTitle: 'Significado ejecutivo:',
-    coachBody: (
-      <>
-        En negocios, <code>run</code> significa <strong>dirigir u operar</strong>. Ejemplo real: <strong>&ldquo;Who is running the weekly stand-up today?&rdquo;</strong>
-      </>
-    ),
+    id: 'depend',
+    tab: 'Depend of',
+    wrong: 'It depends of the client.',
+    right: 'It depends on the client.',
+    explain:
+      'La preposición natural después de "depend" siempre es "on". Automatizar estas combinaciones en clase evita micro-pausas al responder.',
+    flashWord: 'compromise',
+    flashTitle: 'Flashcard real · Uso Ejecutivo',
+    flashCaption: 'Compromise (/ˈkɑːmprəmaɪz/) significa llegar a un punto medio cediendo ambos, no un "compromiso".',
+    flashImg: '/flashcards/compromise.png',
   },
 ] as const
 
-const PERSONAS = [
+const WORKBENCH_ITEMS = [
   {
-    id: 'tech',
-    tab: '💻 Tech & Trabajo Remoto',
-    pain: 'Entiendes el 80% de las reuniones y documentación, pero cuando te piden tu opinión en inglés te bloqueas traduciendo mentalmente.',
-    solution: 'Entrenamos respuestas directas de stand-ups, entrevistas y dailies 1-a-1 con tu profesor, más simulaciones rápidas por WhatsApp antes de tus llamadas.',
-    plan: 'Recomendado: Plan Regular ($450k) o Fast-Track ($1.15M).',
+    id: 'resumen',
+    label: 'Resumen de clase',
+    sub: 'Regla visual + trampa hispana',
+    title: 'La nota exacta que necesitas antes de tu próxima llamada',
+    desc: 'Al finalizar cada clase 1-a-1 queda desbloqueado un resumen sin paja: la estructura exacta, cuatro ejemplos reales y el contraste directo entre el error típico y la forma natural.',
+    image: '/interactive_office_scene.png',
+    caption: 'Escena real de práctica situacional incluida en el portal de estudiantes.',
+    bullets: ['Cero teoría académica aburrida', 'Ejemplos bilingües listos para usar en trabajo o viajes'],
   },
   {
-    id: 'receso',
-    tab: '⚡ Intensivo Receso / Carrera',
-    pain: 'Llevas años en academias tradicionales estudiando tiempos verbales sin poder sostener una conversación real de 5 minutos.',
-    solution: 'Reemplazamos las listas infinitas por lógica estructural del idioma: 4 horas en vivo a la semana + práctica gamificada diaria en tu portal.',
-    plan: 'Recomendado: Plan Intensivo ($790k · Ahorras $110k).',
+    id: 'repaso',
+    label: 'Repaso escrito (15)',
+    sub: 'Completar, corregir y traducir sin pistas regaladas',
+    title: 'Quince retos cortos para fijar el patrón en ocho minutos',
+    desc: 'Nada de selección múltiple obvia. Escribes tus propias respuestas en tres bloques (completar huecos, detectar traducción literal y pasar ideas cotidianas al inglés).',
+    image: '/flashcards/draw_conclusion.png',
+    caption: 'Tarjeta conceptual real para distinguir significados múltiples en contexto.',
+    bullets: ['Pistas progresivas si te atascas', 'Corrección inmediata frase por frase'],
   },
   {
-    id: 'parents',
-    tab: '🎓 Jóvenes y Adolescentes (14+)',
-    pain: 'Las clases del colegio aburren y no preparan para entrevistas universitarias ni entornos bilingües reales.',
-    solution: 'Profesor privado 1-a-1 que adapta lecturas e intereses reales (tech, series, deporte) + Pocket Coach seguro en su WhatsApp sin relleno.',
-    plan: 'Recomendado: Plan Regular ($450k) con control de progreso.',
+    id: 'trivia',
+    label: 'Trivia por rachas',
+    sub: 'Sube de dificultad según tus aciertos',
+    title: 'Entrena reflejos bajo presión cuando tengas cinco minutos libres',
+    desc: 'Cuando encadenas respuestas correctas, el sistema aumenta la sutileza de los distractores y guarda tu progreso por tema sin repetir la misma pregunta.',
+    image: '/interactive_gym_scene.png',
+    caption: 'Escenas cotidianas interactivas para conectar vocabulario con acciones reales.',
+    bullets: ['Preguntas situacionales y trampas comunes', 'Audio de pronunciación tras cada acierto'],
+  },
+  {
+    id: 'reading',
+    label: 'Short Reading + Audio',
+    sub: 'Textos menores de 100 palabras a 0.5x / 0.75x / 1.0x',
+    title: 'Oído afinado sin leer novelas interminables',
+    desc: 'Lecturas cortas diseñadas alrededor del tema gramatical visto esa semana, con vocabulario resaltado y control real de velocidad de voz.',
+    image: '/flashcards/realize.png',
+    caption: 'Glosario visual integrado para evitar falsos amigos en lectura real.',
+    bullets: ['Menos de 100 palabras por historia', 'Pregunta rápida de comprensión al cierre'],
   },
 ] as const
 
 export default function Home() {
-  const [chatIdx, setChatIdx] = useState(0)
-  const [personaIdx, setPersonaIdx] = useState(0)
+  const [trapIdx, setTrapIdx] = useState(0)
+  const [wbIdx, setWbIdx] = useState(0)
 
-  const activeChat = CHAT_DEMOS[chatIdx]
-  const activePersona = PERSONAS[personaIdx]
+  const trap = TRAP_EXAMPLES[trapIdx]
+  const wb = WORKBENCH_ITEMS[wbIdx]
 
   return (
     <div className={styles.page}>
       <Head>
-        <title>LinguaLife — Clases 1-a-1 + Pocket Coach IA 24/7 en WhatsApp</title>
+        <title>LinguaLife — Clases 1-a-1 y práctica diaria en WhatsApp</title>
         <meta
           name="description"
-          content="Deja de memorizar listas. Aprende inglés con profesor 1-a-1 en vivo, Pocket Coach IA 24/7 en WhatsApp y portal interactivo de 4 motores."
+          content="Aprende inglés dejando atrás la traducción literal: clases privadas 1-a-1 en vivo, seguimiento diario en WhatsApp y portal de entrenamiento práctico."
         />
         <link rel="icon" href="/favicon.svg" />
       </Head>
 
-      {/* Sticky Glass Topbar */}
+      {/* Header limpio respetando área libre "L" del logotipo */}
       <header className={styles.topbar}>
         <div className={styles.topbarInner}>
-          <LinguaLifeLogo size="md" />
+          <Link href="/" className={styles.logoWrap} aria-label="Inicio LinguaLife">
+            <LinguaLifeLogo size="md" variant="accent-cyan" />
+          </Link>
+
+          <nav className={styles.navLinks} aria-label="Navegación principal">
+            <a href="#metodo" className={styles.navLink}>Cómo funciona</a>
+            <a href="#plataforma" className={styles.navLink}>Portal</a>
+            <a href="#planes" className={styles.navLink}>Planes</a>
+          </nav>
+
           <div className={styles.navActions}>
-            <a href="#planes" className={styles.btnGhost}>Planes</a>
-            <Link href="/login" className={styles.btnGhost}>Ingresar</Link>
             <ThemeToggle />
-            <a href={DEFAULT_WA_URL} target="_blank" rel="noopener noreferrer" className={styles.btnPrimary}>
-              📲 Pedir Hoja de Ruta
-            </a>
+            <Link href="/login" className={styles.btnSecondary}>
+              Entrar
+            </Link>
           </div>
         </div>
       </header>
 
       <main className={styles.wrap}>
-        {/* 1. HERO (F-PATTERN + LIVE INTERACTIVE POCKET COACH PREVIEW) */}
+        {/* 1. HERO EDITORIAL ASIMÉTRICO */}
         <section className={styles.hero}>
           <div>
-            <div className={styles.heroPill}>
-              <span className={styles.pulseDot} />
-              <span>Entrenamiento Híbrido 1-a-1 + IA 24/7</span>
+            <div className={styles.heroMeta}>
+              <span className={styles.heroRuleDot} />
+              <span>Clases privadas 1-a-1 + Seguimiento diario en WhatsApp</span>
             </div>
 
             <h1 className={styles.heroTitle}>
-              Deja de traducir en tu cabeza y <span className={styles.gradText}>habla inglés con lógica</span>
+              Habla inglés <span className={styles.serifItalic}>sin traducir palabra por palabra</span> en tu cabeza.
             </h1>
 
-            <p className={styles.heroSub}>
-              Combina sesiones privadas <strong>1-a-1 en vivo</strong> enfocadas en tu habla con un <strong>Pocket Coach en tu WhatsApp</strong> y 4 motores interactivos diseñados para hispanohablantes.
+            <p className={styles.heroLead}>
+              Combinas sesiones privadas en vivo con un profesor enfocado en destrabar tu habla, y dos minutos diarios de práctica directa en tu WhatsApp sobre los errores reales que cometes al conversar.
             </p>
 
-            <div className={styles.heroCtas}>
+            <div className={styles.heroActions}>
               <a
                 href={DEFAULT_WA_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`${styles.btnPrimary} ${styles.btnPrimaryLg}`}
               >
-                💬 Recibir mi Hoja de Ruta por WhatsApp
+                <span>Recibir mi Hoja de Ruta por WhatsApp</span>
+                <ArrowUpRight size={18} strokeWidth={2.2} />
               </a>
-              <Link href="/register/student" className={styles.btnGhost}>
-                Registrarme →
+              <Link href="/register/student" className={styles.textLink}>
+                Ya tengo cupo, quiero registrarme
               </Link>
             </div>
 
-            <div className={styles.trustStrip}>
-              <span>✓ Cero clases diagnósticas en Zoom</span>
-              <span>✓ Tokens flexibles (&gt;24h)</span>
-              <span>✓ Modo Oscuro y Claro</span>
+            <div className={styles.heroFacts}>
+              <div>
+                <span className={styles.factLabel}>Diagnóstico inicial</span>
+                <span className={styles.factVal}>Directo por chat (cero Zoom)</span>
+              </div>
+              <div>
+                <span className={styles.factLabel}>Flexibilidad real</span>
+                <span className={styles.factVal}>Reagendas hasta 24h antes</span>
+              </div>
+              <div>
+                <span className={styles.factLabel}>Enfoque práctico</span>
+                <span className={styles.factVal}>Desde la primera sesión hablas</span>
+              </div>
             </div>
           </div>
 
-          {/* Interactive Product Preview */}
-          <aside className={styles.showcaseCard} aria-label="Vista previa interactiva de Pocket Coach">
-            <div className={styles.showcaseTop}>
-              <div className={styles.waHeader}>
-                <div className={styles.waAvatar}>L</div>
-                <div>
-                  <strong style={{ display: 'block', fontSize: '0.92rem' }}>Pocket Coach · WhatsApp</strong>
-                  <span className={styles.waStatus}>● En línea 24/7 (Texto y Notas de Voz)</span>
-                </div>
-              </div>
-              <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>Demo en vivo</span>
+          {/* Muestra interactiva real del método y de las flashcards */}
+          <aside className={styles.specimenCard} aria-label="Ejemplo real de corrección hispana">
+            <div className={styles.specimenHeader}>
+              <span>Así corregimos bloqueos de hispanohablantes</span>
+              <MessageSquare size={16} strokeWidth={1.75} style={{ color: 'var(--brand-cyan)' }} />
             </div>
 
-            <div className={styles.chatStream}>
-              <div className={styles.bubbleStudent}>{activeChat.studentMsg}</div>
-              <div className={styles.bubbleCoach}>
-                <strong style={{ display: 'block', marginBottom: '0.25rem', color: 'var(--accent-primary)' }}>
-                  {activeChat.coachTitle}
-                </strong>
-                {activeChat.coachBody}
-              </div>
-            </div>
-
-            <div className={styles.showcaseTabs}>
-              {CHAT_DEMOS.map((item, idx) => (
+            <div className={styles.specimenTabs}>
+              {TRAP_EXAMPLES.map((item, idx) => (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setChatIdx(idx)}
-                  className={`${styles.showcaseTab} ${chatIdx === idx ? styles.showcaseTabActive : ''}`}
+                  onClick={() => setTrapIdx(idx)}
+                  className={`${styles.specimenTab} ${trapIdx === idx ? styles.specimenTabActive : ''}`}
                 >
-                  {item.label}
+                  {item.tab}
                 </button>
               ))}
+            </div>
+
+            <div className={styles.specimenBody}>
+              <div className={styles.correctionRow}>
+                <div className={styles.wrongBox}>
+                  <span className={styles.boxTag} style={{ color: 'var(--brand-pink)' }}>Trampa común</span>
+                  <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>{trap.wrong}</span>
+                </div>
+                <div className={styles.rightBox}>
+                  <span className={styles.boxTag} style={{ color: 'var(--accent-emerald)' }}>Inglés natural</span>
+                  <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>{trap.right}</span>
+                </div>
+              </div>
+
+              <p className={styles.specimenExplain}>{trap.explain}</p>
+
+              <div className={styles.specimenVisualStrip}>
+                <img
+                  src={trap.flashImg}
+                  alt={`Flashcard conceptual de ${trap.flashWord}`}
+                  className={styles.flashThumb}
+                />
+                <div>
+                  <strong style={{ fontSize: '0.84rem', display: 'block', marginBottom: '0.18rem' }}>
+                    {trap.flashTitle}
+                  </strong>
+                  <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.45, display: 'block' }}>
+                    {trap.flashCaption}
+                  </span>
+                </div>
+              </div>
             </div>
           </aside>
         </section>
 
-        {/* 2. ASYMMETRIC BENTO GRID: ECOSISTEMA & 4 BOTONES CORE */}
-        <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionEyebrow}>Arquitectura del Sistema</span>
-            <h2 className={styles.sectionTitle}>Todo tu inglés en un ecosistema táctil de 4 motores</h2>
-            <p className={styles.sectionDesc}>
-              Nada de rellenar PDFs eternos. Cada tema visto con tu profesor se desbloquea en tu portal para consolidarlo en menos de 10 minutos al día.
-            </p>
-          </div>
+        {/* 2. FILAS NUMERADAS (ROMPE LA RETÍCULA DE CAJAS SIMÉTRICAS) */}
+        <section className={styles.section} id="metodo">
+          <div className={styles.splitEditorial}>
+            <div className={styles.stickyCol}>
+              <span className={styles.sectionIndex}>01 / EL MÉTODO</span>
+              <h2 className={styles.sectionHeading}>
+                Por qué memorizar reglas no te suelta al hablar
+              </h2>
+              <p>
+                Casi todo estudiante adulto ya entiende bastante inglés cuando lee despacio, pero se congela al responder porque traduce en tiempo real. Nuestro sistema ataca ese cuello de botella en tres pasos concretos.
+              </p>
+            </div>
 
-          <div className={styles.bentoGrid}>
-            <article className={`${styles.bentoCard} ${styles.bentoHero}`}>
+            <div className={styles.numberedRows}>
+              <div className={styles.numberedRow}>
+                <span className={styles.rowNum}>01</span>
+                <div>
+                  <h3>Sesión privada 1-a-1 enfocada en hablar</h3>
+                  <p>
+                    No compartes la hora con diez personas ni pasas cuarenta minutos llenando fotocopias. Tu profesor detecta tus muletillas en español y practica contigo las estructuras útiles para tu trabajo o vida diaria.
+                  </p>
+                </div>
+              </div>
+              <div className={styles.numberedRow}>
+                <span className={styles.rowNum}>02</span>
+                <div>
+                  <h3>Seguimiento de dos minutos en tu WhatsApp</h3>
+                  <p>
+                    Entre clases recibes micro-retos breves por texto o nota de voz sobre los temas y errores puntuales que trabajaste con tu docente, para que el idioma no se enfríe de una semana a otra.
+                  </p>
+                </div>
+              </div>
+              <div className={styles.numberedRow}>
+                <span className={styles.rowNum}>03</span>
+                <div>
+                  <h3>Consolidación en tu portal sin teoría pesada</h3>
+                  <p>
+                    Cada tema visto queda abierto con cuatro modos de práctica corta —resumen visual, repaso escrito, trivia y lectura con audio graduado— además de tarjetas conceptuales y formación de palabras.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. EXPLORADOR REAL DEL PORTAL (ASSETS PROPIOS EN LUGAR DE BENTO GENÉRICO) */}
+        <section className={styles.section} id="plataforma">
+          <span className={styles.sectionIndex}>02 / LA PLATAFORMA</span>
+          <h2 className={styles.sectionHeading}>
+            Qué encuentras dentro de tu cuenta de estudiante
+          </h2>
+
+          <div className={styles.workbench}>
+            <div className={styles.workbenchMenu} role="tablist" aria-label="Herramientas del portal">
+              {WORKBENCH_ITEMS.map((item, idx) => {
+                const icons = [BookOpen, SlidersHorizontal, Repeat, Headphones]
+                const Icon = icons[idx]
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={wbIdx === idx}
+                    onClick={() => setWbIdx(idx)}
+                    className={`${styles.wbBtn} ${wbIdx === idx ? styles.wbBtnActive : ''}`}
+                  >
+                    <Icon size={18} strokeWidth={1.75} style={{ marginTop: '2px', flexShrink: 0 }} />
+                    <div>
+                      <strong style={{ display: 'block', fontSize: '0.92rem' }}>{item.label}</strong>
+                      <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{item.sub}</span>
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className={styles.wbPreview}>
+              <div className={styles.wbMediaFrame}>
+                <img src={wb.image} alt={wb.title} />
+              </div>
               <div>
-                <span className={styles.bentoTag} style={{ background: 'rgba(26, 193, 231, 0.16)', color: 'var(--brand-cyan)' }}>
-                  Núcleo del Método
-                </span>
-                <h3 style={{ marginTop: '0.75rem', fontSize: '1.5rem' }}>
-                  Sesiones 1-a-1 en vivo + Entrenador en WhatsApp
+                <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', marginBottom: '0.4rem' }}>
+                  {wb.title}
                 </h3>
-                <p style={{ marginTop: '0.5rem' }}>
-                  Tu profesor corrige en tiempo real cómo armas ideas bajo presión; entre semana tu Pocket Coach te envía micro-retos de 2 minutos basados justo en los errores que cometiste en clase.
+                <p style={{ fontSize: '0.9rem', lineHeight: 1.58, color: 'var(--text-secondary)', marginBottom: '0.75rem' }}>
+                  {wb.desc}
+                </p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem 1.5rem', fontSize: '0.82rem', color: 'var(--text-primary)' }}>
+                  {wb.bullets.map((b) => (
+                    <span key={b} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                      <Check size={14} strokeWidth={2.2} style={{ color: 'var(--accent-emerald)' }} />
+                      {b}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. COLUMNAS DE PERFIL (DIVISORES VERTICALES LIMPIOS) */}
+        <section className={styles.section}>
+          <span className={styles.sectionIndex}>03 / PARA QUIÉN ES</span>
+          <h2 className={styles.sectionHeading}>
+            Tres escenarios donde ves resultados en semanas
+          </h2>
+
+          <div className={styles.audienceColumns}>
+            <article className={styles.audienceCol}>
+              <div>
+                <h3>Trabajo remoto e industria tech</h3>
+                <p>
+                  Entiendes documentación y chats escritos, pero en videollamadas o entrevistas en inglés terminas respondiendo corto por miedo a equivocarte. Trabajamos fluidez directa en tu contexto laboral.
                 </p>
               </div>
-              <div className={styles.miniFormula}>
-                <span className={styles.miniChip}>🟡 Persona</span>
-                <span className={styles.miniChip} style={{ borderColor: 'var(--brand-cyan)' }}>🔵 Palabra de Tiempo</span>
-                <span className={styles.miniChip} style={{ borderColor: 'var(--brand-pink)' }}>🔴 Acción Base</span>
-              </div>
+              <span className={styles.audienceFit}>Enfoque: Regular o Fast-Track</span>
             </article>
 
-            <article className={styles.bentoCard}>
+            <article className={styles.audienceCol}>
               <div>
-                <span className={styles.bentoTag} style={{ background: 'rgba(26, 193, 231, 0.14)', color: 'var(--brand-cyan)' }}>
-                  Botón 1
-                </span>
-                <h3 style={{ marginTop: '0.6rem' }}>Resumen Visual</h3>
-                <p>Fórmula directa, ejemplos reales EN/ES y el error hispano exacto que debes evitar.</p>
+                <h3>Años estudiando sin soltar el habla</h3>
+                <p>
+                  Ya pasaste por cursos tradicionales de libros y niveles interminables. Quitamos el exceso de nombres gramaticales y convertimos lo que ya conoces en reflejo hablado de conversación.
+                </p>
               </div>
+              <span className={styles.audienceFit}>Enfoque: Intensivo Receso (4h/sem)</span>
             </article>
 
-            <article className={styles.bentoCard}>
+            <article className={styles.audienceCol}>
               <div>
-                <span className={styles.bentoTag} style={{ background: 'rgba(140, 49, 197, 0.16)', color: '#C084FC' }}>
-                  Botón 2
-                </span>
-                <h3 style={{ marginTop: '0.6rem' }}>Repaso (15)</h3>
-                <p>15 retos escritos por tema con pistas progresivas y validación instantánea sin trampas.</p>
+                <h3>Jóvenes desde 14 años</h3>
+                <p>
+                  En lugar de repetir planas aburridas del colegio, combinan tutoría 1-a-1 sobre temas de su interés con práctica corta en el celular, sin perder tiempo en traslados.
+                </p>
               </div>
-            </article>
-
-            <article className={styles.bentoCard}>
-              <div>
-                <span className={styles.bentoTag} style={{ background: 'rgba(253, 186, 59, 0.18)', color: 'var(--brand-yellow)' }}>
-                  Botón 3
-                </span>
-                <h3 style={{ marginTop: '0.6rem' }}>Trivia Infinita</h3>
-                <p>Práctica por rachas que sube la dificultad automáticamente cuando encadenas aciertos.</p>
-              </div>
-            </article>
-
-            <article className={styles.bentoCard}>
-              <div>
-                <span className={styles.bentoTag} style={{ background: 'rgba(16, 185, 129, 0.16)', color: 'var(--accent-mint)' }}>
-                  Botón 4
-                </span>
-                <h3 style={{ marginTop: '0.6rem' }}>Short Reading</h3>
-                <p>Micro-lecturas (&lt;100 palabras) con audio nativo graduado a 0.5x, 0.75x y 1.0x.</p>
-              </div>
+              <span className={styles.audienceFit}>Enfoque: Plan Regular con seguimiento</span>
             </article>
           </div>
         </section>
 
-        {/* 3. PERSONA SELECTOR (CONEXIÓN DIRECTA CON DOLORES REALES) */}
-        <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionEyebrow}>Ruta Personalizada</span>
-            <h2 className={styles.sectionTitle}>Diseñado para tu meta real</h2>
-            <p className={styles.sectionDesc}>Selecciona tu perfil para ver cómo adaptamos las clases y el vocabulario desde la semana 1:</p>
-          </div>
-
-          <div className={styles.personaTabs}>
-            {PERSONAS.map((p, idx) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setPersonaIdx(idx)}
-                className={`${styles.personaBtn} ${personaIdx === idx ? styles.personaBtnActive : ''}`}
-              >
-                {p.tab}
-              </button>
-            ))}
-          </div>
-
-          <div className={styles.personaPanel}>
-            <div className={styles.compareBox} style={{ borderLeft: '4px solid var(--brand-pink)' }}>
-              <strong style={{ color: 'var(--brand-pink)' }}>❌ El bloqueo actual</strong>
-              <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{activePersona.pain}</p>
-            </div>
-            <div className={styles.compareBox} style={{ borderLeft: '4px solid var(--accent-mint)' }}>
-              <strong style={{ color: 'var(--accent-mint)' }}>✅ Cómo lo destrabamos en LinguaLife</strong>
-              <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{activePersona.solution}</p>
-              <div className="font-mono" style={{ marginTop: '0.65rem', fontSize: '0.78rem', color: 'var(--accent-primary)', fontWeight: 700 }}>
-                {activePersona.plan}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. PLANES DE LANZAMIENTO (CON ANCLA VISUAL EN INTENSIVO) */}
+        {/* 5. PLANES Y TARIFAS TRANSPARENTES */}
         <section className={styles.section} id="planes">
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionEyebrow}>Inversión Transparente</span>
-            <h2 className={styles.sectionTitle}>Planes Oficiales de Lanzamiento</h2>
-            <p className={styles.sectionDesc}>
-              Sin matrículas escondidas. Escríbenos por WhatsApp, te armamos tu Hoja de Ruta y reservas tu horario esta misma semana.
-            </p>
-          </div>
+          <span className={styles.sectionIndex}>04 / PLANES</span>
+          <h2 className={styles.sectionHeading}>
+            Tarifas claras, sin cláusulas escondidas
+          </h2>
 
           <div className={styles.pricingGrid}>
-            <article className={styles.priceCard}>
-              <span className={styles.sectionEyebrow}>Plan Regular Mensual</span>
-              <div className={styles.priceValue}>$450.000 <span className={styles.priceSub}>COP / mes</span></div>
-              <p className={styles.priceSub}>Ritmo balanceado para profesionales ocupados.</p>
-              <ul className={styles.featureList}>
-                <li>✓ 8 clases 1-a-1 en vivo (2 hrs/sem)</li>
-                <li>✓ Pocket Coach IA 24/7 en WhatsApp</li>
-                <li>✓ Portal completo (4 Botones + Vocabulario)</li>
-                <li>✓ Tokens de reposición (&gt;24h)</li>
+            <article className={styles.planCard}>
+              <strong style={{ fontFamily: 'var(--font-heading)', fontSize: '1.05rem' }}>
+                Plan Regular Mensual
+              </strong>
+              <div className={styles.planPrice}>
+                $450.000 <span className={styles.planPriceUnit}>COP / mes</span>
+              </div>
+              <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
+                Dos sesiones privadas por semana para avanzar con ritmo constante.
+              </p>
+              <ul className={styles.planList}>
+                <li><Check size={15} style={{ color: 'var(--accent-emerald)', flexShrink: 0, marginTop: 2 }} /> 8 clases 1-a-1 en vivo al mes (60 min c/u)</li>
+                <li><Check size={15} style={{ color: 'var(--accent-emerald)', flexShrink: 0, marginTop: 2 }} /> Práctica diaria en WhatsApp con el Pocket Coach</li>
+                <li><Check size={15} style={{ color: 'var(--accent-emerald)', flexShrink: 0, marginTop: 2 }} /> Acceso completo al portal web y vocabulario</li>
+                <li><Check size={15} style={{ color: 'var(--accent-emerald)', flexShrink: 0, marginTop: 2 }} /> Tokens de reagendamiento cancelando &gt;24h</li>
               </ul>
               <a
-                href={buildWaUrl('¡Hola LinguaLife! Me interesa el Plan Regular Mensual ($450.000 COP).')}
+                href={buildWaUrl('Hola, quiero información para iniciar el Plan Regular Mensual ($450.000 COP).')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.btnGhost}
+                className={styles.btnSecondary}
                 style={{ justifyContent: 'center' }}
               >
-                Elegir Plan Regular →
+                Consultar cupo en WhatsApp
               </a>
             </article>
 
-            <article className={`${styles.priceCard} ${styles.priceCardFeatured}`}>
-              <span className={styles.sectionEyebrow} style={{ color: 'var(--brand-yellow)' }}>
-                ⭐ Más Popular · Ahorras $110.000
-              </span>
-              <div className={styles.priceValue}>$790.000 <span className={styles.priceSub}>COP / mes</span></div>
-              <p className={styles.priceSub}>Intensivo Acelerado · Doble velocidad en receso.</p>
-              <ul className={styles.featureList}>
-                <li>✓ 16 clases 1-a-1 en vivo (4 hrs/sem)</li>
-                <li>✓ Pocket Coach IA 24/7 en WhatsApp</li>
-                <li>✓ Portal completo + Simulaciones reales</li>
-                <li>✓ Prioridad de horarios y Tokens (&gt;24h)</li>
+            <article className={`${styles.planCard} ${styles.planCardRecommended}`}>
+              <span className={styles.planBadgeCream}>Recomendado · Ahorras $110.000</span>
+              <strong style={{ fontFamily: 'var(--font-heading)', fontSize: '1.05rem' }}>
+                Plan Intensivo Acelerado
+              </strong>
+              <div className={styles.planPrice}>
+                $790.000 <span className={styles.planPriceUnit}>COP / mes</span>
+              </div>
+              <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
+                Cuatro horas semanales en vivo para aprovechar recesos o cambiar de empleo.
+              </p>
+              <ul className={styles.planList}>
+                <li><Check size={15} style={{ color: 'var(--accent-emerald)', flexShrink: 0, marginTop: 2 }} /> 16 clases 1-a-1 en vivo al mes (4 hrs/sem)</li>
+                <li><Check size={15} style={{ color: 'var(--accent-emerald)', flexShrink: 0, marginTop: 2 }} /> Práctica diaria en WhatsApp adaptada a tus notas</li>
+                <li><Check size={15} style={{ color: 'var(--accent-emerald)', flexShrink: 0, marginTop: 2 }} /> Acceso completo al portal + lecturas por nivel</li>
+                <li><Check size={15} style={{ color: 'var(--accent-emerald)', flexShrink: 0, marginTop: 2 }} /> Prioridad de agenda y Tokens (&gt;24h)</li>
               </ul>
               <a
-                href={buildWaUrl('¡Hola LinguaLife! Quiero el Plan Intensivo Acelerado ($790.000 COP).')}
+                href={buildWaUrl('Hola, me interesa iniciar el Plan Intensivo Acelerado ($790.000 COP).')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.btnPrimary}
               >
-                Elegir Plan Intensivo →
+                Reservar Plan Intensivo
               </a>
             </article>
 
-            <article className={styles.priceCard}>
-              <span className={styles.sectionEyebrow} style={{ color: '#C084FC' }}>Super Intensivo Fast-Track</span>
-              <div className={styles.priceValue}>$1.150.000 <span className={styles.priceSub}>COP / paquete</span></div>
-              <p className={styles.priceSub}>Para entrevistas, viajes o metas urgentes.</p>
-              <ul className={styles.featureList}>
-                <li>✓ 24 clases 1-a-1 (en 6 o 12 semanas)</li>
-                <li>✓ Pocket Coach IA 24/7 en WhatsApp</li>
-                <li>✓ Preparación directa de entrevistas tech/corp</li>
-                <li>✓ Precio congelado y cupo prioritario</li>
+            <article className={styles.planCard}>
+              <strong style={{ fontFamily: 'var(--font-heading)', fontSize: '1.05rem' }}>
+                Fast-Track / Trimestral
+              </strong>
+              <div className={styles.planPrice}>
+                $1.150.000 <span className={styles.planPriceUnit}>COP / paquete</span>
+              </div>
+              <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
+                Veinticuatro sesiones distribuidas en 6 o 12 semanas para metas concretas.
+              </p>
+              <ul className={styles.planList}>
+                <li><Check size={15} style={{ color: 'var(--accent-emerald)', flexShrink: 0, marginTop: 2 }} /> 24 clases 1-a-1 en vivo (en 6 o 12 semanas)</li>
+                <li><Check size={15} style={{ color: 'var(--accent-emerald)', flexShrink: 0, marginTop: 2 }} /> Preparación directa de entrevistas o viajes</li>
+                <li><Check size={15} style={{ color: 'var(--accent-emerald)', flexShrink: 0, marginTop: 2 }} /> Pocket Coach en WhatsApp + portal completo</li>
+                <li><Check size={15} style={{ color: 'var(--accent-emerald)', flexShrink: 0, marginTop: 2 }} /> Tarifa congelada durante todo el paquete</li>
               </ul>
               <a
-                href={buildWaUrl('¡Hola LinguaLife! Me interesa el Plan Fast-Track ($1.150.000 COP).')}
+                href={buildWaUrl('Hola, quiero consultar por el paquete Fast-Track ($1.150.000 COP).')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.btnGhost}
+                className={styles.btnSecondary}
                 style={{ justifyContent: 'center' }}
               >
-                Elegir Fast-Track →
+                Consultar paquete Fast-Track
               </a>
             </article>
           </div>
+
+          <p className={styles.pricingFootnote}>
+            Sin cobros de inscripción ni cláusulas de permanencia. Puedes revisar nuestras reglas claras en{' '}
+            <Link href="/terms" style={{ color: 'var(--text-primary)' }}>Términos de Servicio</Link>.
+          </p>
         </section>
 
-        {/* 5. FAQ (ELIMINACIÓN DE FRICCIÓN) */}
+        {/* 6. FAQ EN 2 COLUMNAS */}
         <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.sectionEyebrow}>Preguntas Frecuentes</span>
-            <h2 className={styles.sectionTitle}>Resolvemos tus dudas antes de arrancar</h2>
+          <div className={styles.faqLayout}>
+            <div>
+              <span className={styles.sectionIndex}>05 / DUDAS HABITUALES</span>
+              <h2 className={styles.sectionHeading}>
+                Respuestas directas antes de escribirnos
+              </h2>
+            </div>
+
+            <div className={styles.faqList}>
+              <details className={styles.faqItem} open>
+                <summary>
+                  <span>¿Por qué no hacen clase diagnóstica gratis en Zoom?</span>
+                  <ChevronDown size={17} />
+                </summary>
+                <p>
+                  Para no hacerte perder 45 minutos en una videollamada de ventas. Por WhatsApp evaluamos tu objetivo y escuchamos una nota de voz de 30 segundos para ubicarte en el punto exacto del programa y pasarte tu Hoja de Ruta el mismo día.
+                </p>
+              </details>
+              <details className={styles.faqItem}>
+                <summary>
+                  <span>¿Qué pasa si se me cruza una reunión y debo mover mi clase?</span>
+                  <ChevronDown size={17} />
+                </summary>
+                <p>
+                  Mientras canceles desde tu portal con más de 24 horas de anticipación, recuperas automáticamente 1 Token de Reposición para agendar esa hora en otro espacio disponible de tu profesor dentro del ciclo.
+                </p>
+              </details>
+              <details className={styles.faqItem}>
+                <summary>
+                  <span>¿Cómo funciona la práctica diaria por WhatsApp?</span>
+                  <ChevronDown size={17} />
+                </summary>
+                <p>
+                  No es un grupo masivo. Recibes un reto corto individual acorde al tema que acabas de ver en clase y puedes responder por texto o audio en menos de dos minutos cuando tengas tiempo.
+                </p>
+              </details>
+              <details className={styles.faqItem}>
+                <summary>
+                  <span>¿Puedo tomar clases si vivo fuera de Colombia?</span>
+                  <ChevronDown size={17} />
+                </summary>
+                <p>
+                  Sí. Todas las sesiones son en vivo por videollamada y el portal ajusta tus horarios programados según tu zona horaria.
+                </p>
+              </details>
+            </div>
           </div>
 
-          <div className={styles.faqList}>
-            <details className={styles.faqItem} open>
-              <summary>¿Cómo empiezo si no hacen clase diagnóstica en Zoom? <span>+</span></summary>
-              <p>Al escribirnos por WhatsApp te hacemos 2 preguntas cortas sobre tu objetivo y traba principal, evaluamos tu nivel en vivo en el mismo chat (con texto o nota de voz) y te entregamos tu Hoja de Ruta Personalizada sin hacerte perder 45 minutos en videollamada de ventas.</p>
-            </details>
-            <details className={styles.faqItem}>
-              <summary>¿Qué pasa si un día no puedo asistir a mi clase? <span>+</span></summary>
-              <p>Si cancelas desde tu portal con más de 24 horas de anticipación, recibes automáticamente +1 Token de Reposición para reagendar esa hora en otro bloque disponible de tu profesor dentro del ciclo.</p>
-            </details>
-            <details className={styles.faqItem}>
-              <summary>¿Sirve si ya entiendo algo pero me congelo al hablar? <span>+</span></summary>
-              <p>Es exactamente el perfil para el que fue diseñado LinguaLife: quitamos la traducción mental y practicamos estructuras frecuentes hasta volverlas reflejo automático entre tu clase 1-a-1 y el Pocket Coach en WhatsApp.</p>
-            </details>
+          <div className={styles.closingBand}>
+            <div>
+              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', marginBottom: '0.3rem' }}>
+                ¿Revisamos tu nivel y disponibilidad por chat?
+              </h3>
+              <p style={{ fontSize: '0.94rem', color: 'var(--text-secondary)' }}>
+                Escríbenos qué necesitas lograr con el inglés y te respondemos directo con tu Hoja de Ruta.
+              </p>
+            </div>
+            <a
+              href={DEFAULT_WA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles.btnPrimary} ${styles.btnPrimaryLg}`}
+            >
+              <span>Escribir por WhatsApp</span>
+              <ArrowUpRight size={18} strokeWidth={2.2} />
+            </a>
           </div>
-        </section>
-
-        {/* 6. CTA FINAL */}
-        <section className={styles.ctaBanner}>
-          <div>
-            <h2 className={styles.sectionTitle} style={{ marginBottom: '0.35rem' }}>
-              ¿Listo para destrabar tu inglés este mes?
-            </h2>
-            <p className={styles.sectionDesc} style={{ marginBottom: 0 }}>
-              Pide tu Hoja de Ruta sin costo por WhatsApp y asegura tu horario antes de que se llenen los cupos de diciembre.
-            </p>
-          </div>
-          <a
-            href={DEFAULT_WA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${styles.btnPrimary} ${styles.btnPrimaryLg}`}
-          >
-            📲 Escribir a WhatsApp ahora
-          </a>
         </section>
       </main>
 
       <footer className={styles.footer}>
-        <div>LinguaLife &copy; {new Date().getFullYear()} — Don&apos;t memorize rules. Decode the language.</div>
+        <span>LinguaLife &copy; {new Date().getFullYear()} — Don&apos;t memorize rules. Decode the language.</span>
         <div className={styles.footerLinks}>
-          <Link href="/terms">Términos de Servicio</Link>
-          <Link href="/privacy">Política de Privacidad y Hábeas Data</Link>
-          <Link href="/login">Acceso Estudiantes y Profesores</Link>
+          <Link href="/terms">Términos</Link>
+          <Link href="/privacy">Privacidad y Hábeas Data</Link>
+          <Link href="/login">Acceso Plataforma</Link>
         </div>
       </footer>
 
-      {/* Sticky Thumb-Zone CTA on Mobile */}
-      <div className={styles.mobileStickyBar}>
+      <div className={styles.mobileBar}>
         <a
           href={DEFAULT_WA_URL}
           target="_blank"
@@ -429,7 +571,8 @@ export default function Home() {
           className={styles.btnPrimary}
           style={{ width: '100%' }}
         >
-          💬 Pedir Hoja de Ruta por WhatsApp
+          <span>Pedir Hoja de Ruta por WhatsApp</span>
+          <ArrowUpRight size={17} strokeWidth={2.2} />
         </a>
       </div>
     </div>
