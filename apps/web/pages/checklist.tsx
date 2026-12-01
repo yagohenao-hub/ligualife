@@ -5,6 +5,23 @@ interface ChecklistItem {
   id: string
   title: string
   detail?: string
+  isSubReview?: boolean
+}
+
+const DEFAULT_CHECKED_ITEMS: Record<string, boolean> = {
+  'b1-4': true,
+  'b1-9': true,
+  'b2-1': true,
+  'b3-4': true,
+  'b3-5': true,
+  'b4-3': true,
+  'b4-4': true,
+  'b4-5': true,
+  'b4-6': true,
+  'b5-2': true,
+  'b5-7': true,
+  'b5-8': true,
+  'b5-10': true,
 }
 
 interface ChecklistSubgroup {
@@ -55,6 +72,11 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
             detail: 'Dejar lista exacta de qué sigue tocando Airtable para removerlo 100% en la semana del 15 Dic.'
           },
           {
+            id: 'b1-4-rev',
+            title: '👁️ Revisión: Verificar rutas migradas a lib/database.ts y confirmar que no quede nada apuntando a Airtable real.',
+            isSubReview: true
+          },
+          {
             id: 'b1-5',
             title: 'Activar backups diarios en Supabase y exportar un dump SQL manual de respaldo.'
           }
@@ -80,6 +102,11 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
           {
             id: 'b1-9',
             title: 'Validar banco de Short Readings (short-reading-seed.ts) y fallback para los 60 temas.'
+          },
+          {
+            id: 'b1-9-rev',
+            title: '👁️ Revisión: Revisar las lecturas y preguntas sembradas para Temas 10–20 en short-reading-seed.ts y trivia-seed.ts.',
+            isSubReview: true
           }
         ]
       },
@@ -113,6 +140,11 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
           {
             id: 'b2-1',
             title: 'Auditar Landing Page (/): precios de diciembre, propuesta clara y botón directo a WhatsApp.'
+          },
+          {
+            id: 'b2-1-rev',
+            title: '👁️ Revisión: Revisar diseño, textos, precios y configurar NEXT_PUBLIC_WHATSAPP_NUMBER en la Landing Page (/).',
+            isSubReview: true
           },
           {
             id: 'b2-2',
@@ -204,8 +236,18 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
             title: 'Configurar UptimeRobot / BetterStack (gratis) monitoreando /api/health y Evolution API en Railway.'
           },
           {
+            id: 'b3-4-rev',
+            title: '👁️ Revisión: Conectar tu cuenta de UptimeRobot/BetterStack a /api/health (ya devuelve estado Supabase + WhatsApp).',
+            isSubReview: true
+          },
+          {
             id: 'b3-5',
             title: 'Crear Kit de Onboarding "Día 0" para alumno nuevo: mensaje plantilla con PIN + link Meet + video de 60s explicando los 4 botones y tokens.'
+          },
+          {
+            id: 'b3-5-rev',
+            title: '👁️ Revisión: Probar el generador Día 0 en docs/PLAYBOOK_VENTAS_Y_ONBOARDING.html y grabar el video corto de 60s.',
+            isSubReview: true
           },
           {
             id: 'b3-6',
@@ -284,6 +326,11 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
             title: 'Finalizar 3 assets de cierre WhatsApp: Infografía PDF 1 pág., carrusel de 4–5 pantallas reales y 2–3 testimonios cortos.'
           },
           {
+            id: 'b5-2-rev',
+            title: '👁️ Revisión: Exportar PDF de INFOGRAFIA_COMERCIAL_LINGUALIFE.html, capturar el carrusel y sumar testimonios reales.',
+            isSubReview: true
+          },
+          {
             id: 'b5-3',
             title: 'Contactar base de alumnos antiguos con oferta de relanzamiento (objetivo: primeros 5 cierres rápidos).'
           }
@@ -314,8 +361,18 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
             title: 'Guion de cierre consultivo por WhatsApp (cero Zoom gratis): 3 preguntas filtro + Hoja de Ruta + nota de voz 45s + seguimiento D+1/D+3/D+7.'
           },
           {
+            id: 'b5-7-rev',
+            title: '👁️ Revisión: Revisar el tono de los guiones en docs/PLAYBOOK_VENTAS_Y_ONBOARDING.html.',
+            isSubReview: true
+          },
+          {
             id: 'b5-8',
             title: 'Montar CRM ligero (Notion/Sheets) para trackear cada lead, costo por chat (meta < $2.000 COP) y tasa de cierre (meta 7–8%).'
+          },
+          {
+            id: 'b5-8-rev',
+            title: '👁️ Revisión: Importar CRM_LEADS_DICIEMBRE.csv y HOJA_CAJA_DICIEMBRE.csv a Notion o Google Sheets.',
+            isSubReview: true
           },
           {
             id: 'b5-9',
@@ -324,6 +381,11 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
           {
             id: 'b5-10',
             title: 'Publicar textos legales definitivos en /terms y /privacy (Habeas Data WhatsApp, política 24h tokens y no reembolso).'
+          },
+          {
+            id: 'b5-10-rev',
+            title: '👁️ Revisión: Verificar correo de soporte (NEXT_PUBLIC_SUPPORT_EMAIL) y cláusulas en /terms y /privacy.',
+            isSubReview: true
           },
           {
             id: 'b5-11',
@@ -382,7 +444,7 @@ const ROADMAP_WEEKS = [
 const LOCAL_STORAGE_KEY = 'll_sprint_checklist_live_v1'
 
 export default function LaunchChecklistPage() {
-  const [checked, setChecked] = useState<Record<string, boolean>>({})
+  const [checked, setChecked] = useState<Record<string, boolean>>(DEFAULT_CHECKED_ITEMS)
   const [notes, setNotes] = useState<Record<string, string>>({})
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null)
   const [noteDraft, setNoteDraft] = useState('')
@@ -404,7 +466,7 @@ export default function LaunchChecklistPage() {
       const data = await res.json()
       if (data.ok && data.synced) {
         setIsCloudSynced(true)
-        setChecked(data.checked || {})
+        setChecked({ ...DEFAULT_CHECKED_ITEMS, ...(data.checked || {}) })
         setNotes(data.notes || {})
         try {
           localStorage.setItem(
@@ -425,7 +487,7 @@ export default function LaunchChecklistPage() {
       const raw = localStorage.getItem(LOCAL_STORAGE_KEY)
       if (raw) {
         const parsed = JSON.parse(raw)
-        if (parsed.checked) setChecked(parsed.checked)
+        if (parsed.checked) setChecked({ ...DEFAULT_CHECKED_ITEMS, ...parsed.checked })
         if (parsed.notes) setNotes(parsed.notes)
       }
     } catch {}
@@ -724,7 +786,11 @@ export default function LaunchChecklistPage() {
                               const isEditing = editingNoteId === item.id
 
                               return (
-                                <div key={item.id} className={`task-item ${isDone ? 'done' : ''}`}>
+                                <div
+                                  key={item.id}
+                                  className={`task-item ${isDone ? 'done' : ''}`}
+                                  style={item.isSubReview ? { marginLeft: '1.85rem', borderLeft: '3px solid #f59e0b', background: 'rgba(245, 158, 11, 0.05)' } : undefined}
+                                >
                                   <input
                                     type="checkbox"
                                     checked={isDone}
