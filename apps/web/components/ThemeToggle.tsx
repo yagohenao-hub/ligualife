@@ -1,9 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
 
-export function ThemeToggle({ className = '' }: { className?: string }) {
+export function ThemeToggle({ className = '', compact = false }: { className?: string; compact?: boolean }) {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
   const [mounted, setMounted] = useState(false)
+
+  const syncThemeMeta = (mode: 'dark' | 'light') => {
+    try {
+      const meta = document.querySelector('meta[name="theme-color"]')
+      if (meta) meta.setAttribute('content', mode === 'dark' ? '#090C10' : '#E8EDF7')
+    } catch {}
+  }
 
   useEffect(() => {
     setMounted(true)
@@ -16,6 +23,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       document.documentElement.setAttribute('data-theme', initial)
       if (initial === 'dark') document.documentElement.classList.add('dark')
       else document.documentElement.classList.remove('dark')
+      syncThemeMeta(initial)
     } catch {}
   }, [])
 
@@ -25,6 +33,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
     document.documentElement.setAttribute('data-theme', next)
     if (next === 'dark') document.documentElement.classList.add('dark')
     else document.documentElement.classList.remove('dark')
+    syncThemeMeta(next)
     try {
       localStorage.setItem('lingua_theme', next)
     } catch {}
@@ -37,16 +46,17 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       className={`cel-theme-toggle ${className}`}
       aria-label={theme === 'dark' ? 'Cambiar a modo claro Celadon' : 'Cambiar a modo oscuro Obsidian'}
       title={theme === 'dark' ? 'Modo Claro Celadon' : 'Modo Oscuro Obsidian'}
+      style={compact ? { padding: '0.45rem', minWidth: '38px', justifyContent: 'center' } : undefined}
     >
       {mounted && theme === 'light' ? (
         <>
-          <Moon size={15} style={{ color: 'var(--brand-purple, #8C31C5)' }} />
-          <span>Obsidian</span>
+          <Moon size={16} style={{ color: 'var(--brand-purple, #8C31C5)' }} />
+          {!compact && <span>Obsidian</span>}
         </>
       ) : (
         <>
-          <Sun size={15} style={{ color: 'var(--brand-yellow, #FDBA3B)' }} />
-          <span>Celadon</span>
+          <Sun size={16} style={{ color: 'var(--brand-yellow, #FDBA3B)' }} />
+          {!compact && <span>Celadon</span>}
         </>
       )}
     </button>

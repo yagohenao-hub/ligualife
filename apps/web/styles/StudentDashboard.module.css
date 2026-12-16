@@ -3340,3 +3340,581 @@
   box-shadow: 0 18px 40px -12px rgba(35, 45, 70, 0.15);
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   PWA SUMMARY: UNIFIED COCKPIT + DESKTOP ICON LAUNCHER + DEDICATED SUBPAGES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.35rem;
+}
+
+.pageTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.contextMetaLine {
+  margin-top: 0.35rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  line-height: 1.4;
+}
+
+.metaDot {
+  opacity: 0.45;
+}
+
+.metaPillStrong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ── Unified Cockpit Card (Progress + Next Class + Tokens) ── */
+.unifiedCockpitCard {
+  background: var(--surface-1);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent-primary);
+  box-shadow: var(--bevel-top), 0 16px 42px rgba(0, 0, 0, 0.42);
+  border-radius: 22px;
+  padding: 1.45rem 1.6rem;
+  margin-bottom: 1.35rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cockpitHeroBarRow {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  margin: 0.85rem 0 0.75rem;
+}
+
+.cockpitPctInline {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  text-shadow: 0 0 28px rgba(16, 185, 129, 0.32);
+  display: inline-flex;
+  align-items: baseline;
+  flex-shrink: 0;
+}
+
+.cockpitPctSignInline {
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  color: var(--accent-primary);
+  margin-left: 3px;
+}
+
+.cockpitBarCol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.progressTrackStatic {
+  height: 22px;
+  background: rgba(11, 15, 25, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+  border-radius: 99px;
+  overflow: hidden;
+  padding: 3px;
+  position: relative;
+}
+
+.cockpitMetricsStrip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.cockpitMetricItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cockpitMetricItem strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* Integrated Lower Deck: Next Class + Tokens */
+.cockpitLowerDeck {
+  margin-top: 1.15rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border-glass);
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 1.15rem;
+}
+
+.deckSection {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 0.95rem 1.1rem;
+}
+
+.deckHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.deckLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.urgencyBadge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+
+.urgencyToday {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.urgencyTomorrow {
+  background: rgba(26, 193, 231, 0.16);
+  color: var(--brand-cyan, #1AC1E7);
+  border: 1px solid rgba(26, 193, 231, 0.4);
+}
+
+.urgencyScheduled {
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+.urgencyHoliday {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.nextClassBody {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.nextClassDate {
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: capitalize;
+}
+
+.nextClassTopic {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.15rem;
+}
+
+.deckLinkInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand-cyan, #1AC1E7);
+  text-decoration: none;
+  margin-top: 0.15rem;
+  width: fit-content;
+}
+
+.deckLinkInline:hover {
+  text-decoration: underline;
+}
+
+.tokenDeckRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tokenInlineValue {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.tokenInlineNum {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent-primary);
+}
+
+.tokenInlineLabel {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.tokenCompactCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 12px rgba(16, 185, 129, 0.32);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.5rem 0.95rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-spring);
+  white-space: nowrap;
+}
+
+.tokenCompactCta:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 16px rgba(16, 185, 129, 0.45);
+}
+
+/* ── Desktop-Only Icon Quick Actions (Hidden on Mobile < 900px) ── */
+.desktopQuickActionsSection {
+  margin-bottom: 1.45rem;
+}
+
+.desktopQuickActionsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.95rem;
+}
+
+.quickIconTile {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 18px;
+  background: var(--surface-1);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--bevel-top), var(--clay-sm);
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.24s var(--ease-spring);
+}
+
+.quickIconTile:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-highlight);
+  box-shadow: var(--bevel-top), 0 12px 26px rgba(0, 0, 0, 0.32), 0 0 18px rgba(26, 193, 231, 0.14);
+}
+
+.quickIconSquircle {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+
+.quickIconClasses {
+  background: rgba(26, 193, 231, 0.14);
+  border-color: rgba(26, 193, 231, 0.32);
+  color: var(--brand-cyan, #1AC1E7);
+}
+
+.quickIconTopics {
+  background: rgba(140, 49, 197, 0.16);
+  border-color: rgba(140, 49, 197, 0.36);
+  color: #c084fc;
+}
+
+.quickIconVocab {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+
+.quickIconText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.quickIconTitle {
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.quickIconMeta {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 0.12rem;
+}
+
+.quickIconArrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 0.2s var(--ease-spring), color 0.2s;
+}
+
+.quickIconTile:hover .quickIconArrow {
+  color: var(--brand-cyan, #1AC1E7);
+  transform: translateX(3px);
+}
+
+/* ── Secondary CTA (Rate Teacher & Utilities — never competes with primary green CTA) ── */
+.secondaryActionBtn {
+  background: var(--surface-2);
+  border: 1px solid rgba(253, 186, 59, 0.4);
+  color: var(--brand-yellow, #FDBA3B);
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.72rem 1.2rem;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.22s var(--ease-spring);
+}
+
+.secondaryActionBtn:hover {
+  background: rgba(253, 186, 59, 0.14);
+  border-color: var(--brand-yellow, #FDBA3B);
+  transform: translateY(-1px);
+}
+
+/* ── Topics Search & Filter Bar (/student/topics) ── */
+.topicsFilterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.topicsSearchWrap {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+  max-width: 340px;
+}
+
+.topicsSearchIcon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.topicsSearchInput {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 0.58rem 0.9rem 0.58rem 2.35rem;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.topicsSearchInput:focus {
+  border-color: var(--brand-cyan, #1AC1E7);
+  box-shadow: 0 0 0 3px rgba(26, 193, 231, 0.16);
+}
+
+.filterChipsRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filterChip {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 0.42rem 0.85rem;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-spring);
+}
+
+.filterChip:hover {
+  color: var(--text-primary);
+  border-color: var(--border-highlight);
+}
+
+.filterChipActive {
+  background: linear-gradient(135deg, rgba(26, 193, 231, 0.2), rgba(140, 49, 197, 0.16));
+  border-color: var(--brand-cyan, #1AC1E7);
+  color: var(--text-primary);
+}
+
+.viewAllTopicsLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-cyan, #1AC1E7);
+  text-decoration: none;
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(26, 193, 231, 0.1);
+  border: 1px solid rgba(26, 193, 231, 0.3);
+  transition: all 0.2s var(--ease-spring);
+  white-space: nowrap;
+}
+
+.viewAllTopicsLink:hover {
+  background: rgba(26, 193, 231, 0.2);
+  transform: translateY(-1px);
+}
+
+/* ── Light Mode Support for New Summary & Subpage Classes ── */
+:global([data-theme="light"]) .unifiedCockpitCard {
+  box-shadow: var(--bevel-top), 0 16px 36px -12px rgba(35, 45, 70, 0.15);
+}
+
+:global([data-theme="light"]) .progressTrackStatic {
+  background: var(--sunk, #DDE5F3);
+  border-color: rgba(20, 32, 56, 0.12);
+  box-shadow: var(--well);
+}
+
+:global([data-theme="light"]) .cockpitPctInline {
+  text-shadow: none;
+}
+
+:global([data-theme="light"]) .secondaryActionBtn {
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.38);
+}
+
+:global([data-theme="light"]) .regularScheduleCard {
+  background: linear-gradient(145deg, rgba(26, 193, 231, 0.08), rgba(255, 255, 255, 0.92));
+}
+
+:global([data-theme="light"]) .scheduleDetailGroup {
+  color: var(--text-primary);
+}
+
+:global([data-theme="light"]) .tierStatusBanner {
+  background: var(--surface-2);
+  border-color: var(--border-subtle);
+}
+
+:global([data-theme="light"]) .tierStatusItem {
+  background: var(--surface-1);
+  border-color: var(--border-subtle);
+}
+
+/* ── Responsive Breakpoints (< 900px: Hide Desktop-Only Quick Actions) ── */
+@media (max-width: 899px) {
+  .desktopQuickActionsSection {
+    display: none !important;
+  }
+
+  .unifiedCockpitCard {
+    padding: 1.15rem 1.05rem;
+    border-radius: 18px;
+  }
+
+  .cockpitHeroBarRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+  }
+
+  .cockpitLowerDeck {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .topicsSearchWrap {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+/* ── Mobile Safe-Area Polish for Full-Screen Modals ── */
+@media (max-width: 768px) {
+  .modalNavHeader {
+    padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
+  }
+
+  .slidesContainer {
+    padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+

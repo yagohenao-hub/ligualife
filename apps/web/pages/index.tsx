@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { LinguaLifeLogo } from '@/components/LinguaLifeLogo'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { InteractiveMinimalBg } from '@/components/InteractiveMinimalBg'
 import styles from '@/styles/Landing.module.css'
 
 const WA_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '573000000000'
@@ -113,22 +114,24 @@ export default function Home() {
   const wb = WORKBENCH_ITEMS[wbIdx]
 
   return (
-    <div className={styles.page}>
-      <Head>
-        <title>LinguaLife — Clases 1-a-1 y práctica diaria en WhatsApp</title>
-        <meta
-          name="description"
-          content="Aprende inglés dejando atrás la traducción literal: clases privadas 1-a-1 en vivo, seguimiento diario en WhatsApp y portal de entrenamiento práctico."
-        />
-        <link rel="icon" href="/favicon.svg" />
-      </Head>
+    <>
+      <InteractiveMinimalBg />
+      <div className={styles.page}>
+        <Head>
+          <title>LinguaLife — Clases 1-a-1 y práctica diaria en WhatsApp</title>
+          <meta
+            name="description"
+            content="Aprende inglés dejando atrás la traducción literal: clases privadas 1-a-1 en vivo, seguimiento diario en WhatsApp y portal de entrenamiento práctico."
+          />
+          <link rel="icon" href="/favicon.svg" />
+        </Head>
 
-      {/* Header limpio respetando área libre "L" del logotipo */}
-      <header className={styles.topbar}>
-        <div className={styles.topbarInner}>
-          <Link href="/" className={styles.logoWrap} aria-label="Inicio LinguaLife">
-            <LinguaLifeLogo size="md" variant="accent-cyan" />
-          </Link>
+        {/* Header limpio respetando área libre "L" del logotipo */}
+        <header className={styles.topbar}>
+          <div className={styles.topbarInner}>
+            <Link href="/" className={styles.logoWrap} aria-label="Inicio LinguaLife">
+              <LinguaLifeLogo size="md" />
+            </Link>
 
           <nav className={styles.navLinks} aria-label="Navegación principal">
             <a href="#metodo" className={styles.navLink}>Cómo funciona</a>
@@ -576,5 +579,6 @@ export default function Home() {
         </a>
       </div>
     </div>
+    </>
   )
 }

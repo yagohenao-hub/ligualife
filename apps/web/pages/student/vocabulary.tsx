@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Head from 'next/head';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 import {
   CefrLevel,
@@ -17,8 +16,7 @@ import { SpeedLinker } from '@/components/vocabulary/SpeedLinker';
 import { VocabResumenModal } from '@/components/vocabulary/VocabResumenModal';
 import { VocabRepasoModal } from '@/components/vocabulary/VocabRepasoModal';
 import { VocabReadingModal } from '@/components/vocabulary/VocabReadingModal';
-import { LinguaLifeLogo } from '@/components/LinguaLifeLogo';
-import { ThemeToggle } from '@/components/ThemeToggle';
+import { StudentAppShell } from '@/components/student/StudentAppShell';
 import { BookOpen, Zap, Flame, Volume2, Layers, Link2 } from 'lucide-react';
 import styles from '@/styles/Vocabulary.module.css';
 
@@ -119,7 +117,7 @@ export default function VocabularyHubPage() {
   const currentCategoryConfig = CATEGORIES.find(c => c.id === activeCategory) || CATEGORIES[0];
 
   return (
-    <>
+    <StudentAppShell activeNav="vocabulary" requireAuth={false}>
       <Head>
         <title>Vocabulario Conceptual &amp; Red Semántica | LinguaLife</title>
         <meta
@@ -128,53 +126,39 @@ export default function VocabularyHubPage() {
         />
       </Head>
 
-      <div className={styles.container}>
-        {/* ── BARRA SUPERIOR DE MARCA ── */}
-        <header className={styles.topBrandBar}>
-          <div className={styles.topLeftGroup}>
-            <Link href="/student" style={{ textDecoration: 'none' }}>
-              <LinguaLifeLogo size="sm" />
-            </Link>
-            <Link href="/student" className={styles.backLink}>
-              ← Portal del Alumno
-            </Link>
-          </div>
-
-          <div className={styles.topRightGroup}>
-            <span
+      <div className={styles.container} style={{ padding: 0, minHeight: 'auto', maxWidth: 'none' }}>
+        {/* ── ENCABEZADO COMPACTO ── */}
+        <div style={{ marginBottom: '1rem', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <div>
+            <h1
               style={{
-                fontSize: '0.78rem',
-                color: 'var(--accent-green, #34D399)',
-                background: 'rgba(52, 211, 153, 0.12)',
-                padding: '0.35rem 0.8rem',
-                borderRadius: '999px',
-                fontWeight: 800,
-                border: '1px solid rgba(52, 211, 153, 0.3)'
+                fontSize: 'clamp(1.45rem, 3vw, 1.95rem)',
+                fontWeight: 900,
+                margin: '0 0 0.25rem 0',
+                letterSpacing: '-0.025em',
+                fontFamily: 'var(--font-display)',
+                color: 'var(--text-primary)'
               }}
             >
-              ✨ Banco Semántico Activo
-            </span>
-            <ThemeToggle />
+              Gimnasio de Vocabulario
+            </h1>
+            <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: '0.9rem', lineHeight: 1.45 }}>
+              Elige un banco temático o nivel CEFR y entrena directamente; la dificultad escala automáticamente según tu racha.
+            </p>
           </div>
-        </header>
-
-        {/* ── ENCABEZADO COMPACTO ── */}
-        <div style={{ marginBottom: '1rem' }}>
-          <h1
+          <span
             style={{
-              fontSize: 'clamp(1.45rem, 3vw, 1.95rem)',
-              fontWeight: 900,
-              margin: '0 0 0.25rem 0',
-              letterSpacing: '-0.025em',
-              fontFamily: 'var(--font-display)',
-              color: 'var(--text-primary)'
+              fontSize: '0.78rem',
+              color: 'var(--accent-green, #34D399)',
+              background: 'rgba(52, 211, 153, 0.12)',
+              padding: '0.35rem 0.8rem',
+              borderRadius: '999px',
+              fontWeight: 800,
+              border: '1px solid rgba(52, 211, 153, 0.3)'
             }}
           >
-            Gimnasio de Vocabulario
-          </h1>
-          <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: '0.9rem', lineHeight: 1.45 }}>
-            Elige un banco temático o nivel CEFR y entrena directamente; la dificultad escala automáticamente según tu racha.
-          </p>
+            ✨ Banco Semántico Activo
+          </span>
         </div>
 
         {/* ── ETAPA ÚNICA DE CONTEXTO: CATEGORÍA + NIVEL + RESUMEN RÁPIDO ── */}
@@ -403,6 +387,6 @@ export default function VocabularyHubPage() {
           level={selectedLevel}
         />
       </div>
-    </>
+    </StudentAppShell>
   );
 }

@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
+import Head from 'next/head'
 import { useRouter } from 'next/router'
 import type { AppProps } from 'next/app'
 import { AppProvider } from '@/context/AppContext'
+import { StudentPortalProvider } from '@/context/StudentPortalContext'
 import '@/styles/globals.css'
 import '@/styles/celadon.css'
 
@@ -22,10 +24,25 @@ export default function App({ Component, pageProps }: AppProps) {
     }
   }, [router])
 
+  // Registro del Service Worker PWA en producción
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      'serviceWorker' in navigator &&
+      process.env.NODE_ENV === 'production'
+    ) {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {})
+    }
+  }, [])
+
   return (
     <AppProvider>
-      <Component {...pageProps} />
+      <StudentPortalProvider>
+        <Head>
+          <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        </Head>
+        <Component {...pageProps} />
+      </StudentPortalProvider>
     </AppProvider>
   )
 }
-

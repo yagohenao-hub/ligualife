@@ -1,15 +1,15 @@
 .page {
   --font-serif-editorial: 'Instrument Serif', Georgia, serif;
   --hairline: rgba(255, 255, 255, 0.11);
-  --surface-matte: #111620;
-  --surface-raised: #171D2A;
-  --canvas-tint: rgba(9, 12, 16, 0.94);
+  --surface-matte: rgba(17, 22, 32, 0.88);
+  --surface-raised: rgba(23, 29, 42, 0.92);
+  --canvas-tint: rgba(9, 12, 16, 0.82);
   --btn-ink: #04151A;
 
   min-height: 100vh;
   position: relative;
   z-index: 1;
-  background: var(--canvas-tint);
+  background: transparent;
   color: var(--text-primary);
   font-family: var(--font-body);
   overflow-x: hidden;
@@ -17,9 +17,9 @@
 
 :global([data-theme="light"]) .page {
   --hairline: rgba(15, 23, 42, 0.12);
-  --surface-matte: #FFFFFF;
-  --surface-raised: #F3F6FD;
-  --canvas-tint: rgba(232, 237, 247, 0.95);
+  --surface-matte: rgba(255, 255, 255, 0.90);
+  --surface-raised: rgba(243, 246, 253, 0.92);
+  --canvas-tint: rgba(232, 237, 247, 0.84);
   --btn-ink: #04151A;
 }
 

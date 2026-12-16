@@ -40,7 +40,9 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
         setAppState({ teacher: { id: data.teacherId, name: data.name } })
         router.push('/dashboard')
       } else if (data.role === 'student') {
-        sessionStorage.setItem('ll_student', JSON.stringify(data))
+        const serialized = JSON.stringify(data)
+        sessionStorage.setItem('ll_student', serialized)
+        try { localStorage.setItem('ll_student', serialized) } catch {}
         router.push('/student')
       }
     } catch {
