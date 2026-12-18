@@ -435,6 +435,19 @@
   box-shadow: var(--sink);
 }
 
+@media (max-width: 520px) {
+  .cel-theme-toggle {
+    padding: 7px 9px;
+    gap: 0;
+    min-width: 36px;
+    min-height: 36px;
+    justify-content: center;
+  }
+  .cel-theme-toggle-label {
+    display: none;
+  }
+}
+
 /* ── Celadon FAQ Accordion ── */
 .cel-faq {
   max-width: 800px;

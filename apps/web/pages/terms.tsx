@@ -1,6 +1,7 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import { LinguaLifeLogo } from '@/components/LinguaLifeLogo'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import styles from '@/styles/Legal.module.css'
 
 const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'soporte@lingualife.co'
@@ -16,7 +17,10 @@ export default function Terms() {
         <Link href="/" style={{ textDecoration: 'none' }}>
           <LinguaLifeLogo size="sm" />
         </Link>
-        <Link href="/" className={styles.backLink}>← Volver al inicio</Link>
+        <div className={styles.topbarRight}>
+          <ThemeToggle />
+          <Link href="/" className={styles.backLink}>← Volver al inicio</Link>
+        </div>
       </div>
 
       <article className={styles.content}>
@@ -51,7 +55,12 @@ export default function Terms() {
         <p>El estudiante se compromete a mantener trato respetuoso con su docente y a utilizar el Pocket Coach de WhatsApp exclusivamente para su práctica personal del idioma, sin automatizaciones externas ni abuso del sistema.</p>
 
         <h2>6. Contacto</h2>
-        <p>Para soporte administrativo o solicitudes sobre tu cuenta, escríbenos a <strong>{SUPPORT_EMAIL}</strong>.</p>
+        <p>Para soporte administrativo o solicitudes sobre tu cuenta, escríbenos a <a href={`mailto:${SUPPORT_EMAIL}`} className={styles.emailLink}>{SUPPORT_EMAIL}</a>.</p>
+
+        <div className={styles.legalFooter}>
+          <Link href="/privacy" className={styles.backLink}>Ver Política de Privacidad →</Link>
+          <Link href="/" className={styles.backLink}>← Volver al inicio</Link>
+        </div>
       </article>
     </div>
   )

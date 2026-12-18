@@ -48,25 +48,43 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(148, 163, 184, 0.35);
+  border: 1px solid var(--surface-border);
   transition: all 0.3s ease;
 }
 
 .dotActive {
-  background: var(--accent);
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
   transform: scale(1.2);
 }
 
 .dotCompleted {
-  background: var(--accent);
-  opacity: 0.5;
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  opacity: 0.55;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 1rem;
+  min-width: 0;
+}
+
+.ageGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  min-width: 0;
 }
 
 .formGroup {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.35rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  min-width: 0;
 }
 
 .label {
@@ -76,6 +94,8 @@
 }
 
 .input {
+  width: 100%;
+  min-width: 0;
   background: var(--surface-2);
   border: 1px solid var(--surface-border);
   padding: 0.8rem 1rem;
@@ -87,33 +107,43 @@
 
 .input:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--accent-primary);
 }
 
 .selectInput {
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%238888aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 1rem center;
-  background-size: 1.2rem;
-  padding-right: 3rem;
+  background-position: right 0.85rem center;
+  background-size: 1.15rem;
+  padding-right: 2.6rem;
   color: var(--text-primary);
 }
 
 .selectInput option {
-  background: #1a1a2e;
-  color: #e8e8f0;
+  background: #131822;
+  color: #f8fafc;
+}
+
+:global([data-theme="light"]) .selectInput option {
+  background: #ffffff;
+  color: #0f172a;
 }
 
 .phoneWrapper {
   display: flex;
   gap: 0.5rem;
+  min-width: 0;
+  width: 100%;
 }
 
 .codeTyped {
-  width: 75px;
+  width: 74px;
+  flex-shrink: 0;
   text-align: center;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
 }
 
 
@@ -140,28 +170,29 @@
 }
 
 .radioLabelActive {
-  border-color: var(--accent);
-  background: rgba(245, 158, 11, 0.1) !important;
+  border-color: var(--accent-primary);
+  background: rgba(26, 193, 231, 0.12) !important;
 }
 
 .radioInput {
-  accent-color: var(--accent);
+  accent-color: var(--accent-primary);
   width: 18px;
   height: 18px;
+  flex-shrink: 0;
 }
 
 .interestsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 0.7rem;
   margin-bottom: 1rem;
 }
 
 .interestBtn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-glass);
-  padding: 0.8rem;
-  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--surface-border);
+  padding: 0.78rem;
+  border-radius: 10px;
   color: var(--text-secondary);
   font-size: 0.85rem;
   cursor: pointer;
@@ -170,52 +201,65 @@
 }
 
 .interestBtn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
 }
 
 .interestBtnActive {
-  background: rgba(245, 158, 11, 0.1);
-  border-color: var(--accent);
+  background: rgba(26, 193, 231, 0.14);
+  border-color: var(--accent-primary);
   color: var(--text-primary);
   font-weight: 600;
+}
+
+:global([data-theme="light"]) .interestBtnActive,
+:global([data-theme="light"]) .radioLabelActive {
+  background: rgba(14, 116, 144, 0.10) !important;
+  border-color: #0E7490;
+  color: #0F172A;
 }
 
 .footer {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
   margin-top: 2rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--border-glass);
+  border-top: 1px solid var(--surface-border);
 }
 
 .btn {
-  padding: 0.8rem 1.5rem;
-  border-radius: 8px;
-  font-weight: 600;
+  padding: 0.8rem 1.35rem;
+  border-radius: 10px;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s;
   border: none;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  white-space: nowrap;
 }
 
 .btnSecondary {
-  background: transparent;
-  color: var(--text-secondary);
-  border: 1px solid var(--border-glass);
+  background: var(--surface-2);
+  color: var(--text-primary);
+  border: 1px solid var(--surface-border);
 }
 
 .btnSecondary:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-primary);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
 }
 
 .btnPrimary {
-  background: var(--accent);
-  color: var(--bg-dark);
+  background: var(--brand-cyan, #1AC1E7);
+  color: #04151A;
+  font-weight: 800;
 }
 
-.btnPrimary:hover {
-  filter: brightness(1.1);
+.btnPrimary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
 }
 
 .btnPrimary:disabled {
@@ -384,4 +428,52 @@ input:checked + .toggleSlider:before {
 .fileDropZoneActive {
   border-color: #10b981;
   background: rgba(16, 185, 129, 0.05);
+}
+
+.availCell {
+  flex: 1;
+  height: 32px;
+  min-width: 36px;
+  border-radius: 5px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: background 0.1s;
+  padding: 0;
+}
+
+.legalLink {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 1.25rem 0.85rem 2.5rem;
+    justify-content: flex-start;
+  }
+  .card {
+    padding: 1.45rem 1.1rem;
+    border-radius: 16px;
+  }
+  .title {
+    font-size: 1.45rem;
+  }
+  .formRow,
+  .ageGrid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .interestsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .footer {
+    gap: 0.65rem;
+  }
+  .btn {
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem;
+  }
 }

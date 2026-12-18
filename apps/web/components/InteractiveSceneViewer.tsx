@@ -15,25 +15,25 @@ export function InteractiveSceneViewer({ scene: customScene }: InteractiveSceneV
   const [isPlayingAudio, setIsPlayingAudio] = useState(false)
 
   useEffect(() => {
-    const list = getAllScenes()
-    setScenesList(list)
     if (customScene) {
       setScene(customScene)
       setDiscoveredIds(new Set())
       setActiveHotspot(null)
-    } else if (list.length > 0 && !scene) {
+      return
+    }
+    const list = getAllScenes()
+    setScenesList(list)
+    if (list.length > 0 && !scene) {
       setScene(list[0])
     }
 
-    // Sync scenes from server
+    // Sync scenes from server only when standalone
     fetchScenesFromServer().then(fresh => {
       if (fresh && fresh.length > 0) {
         setScenesList(fresh)
-        if (!customScene) {
-          const currentInFresh = fresh.find(s => s.id === (scene?.id || list[0]?.id))
-          if (currentInFresh) {
-            setScene(currentInFresh)
-          }
+        const currentInFresh = fresh.find(s => s.id === (scene?.id || list[0]?.id))
+        if (currentInFresh) {
+          setScene(currentInFresh)
         }
       }
     })
@@ -73,49 +73,51 @@ export function InteractiveSceneViewer({ scene: customScene }: InteractiveSceneV
   return (
     <div style={{ position: 'relative', width: '100%', maxWidth: '1000px', margin: '0 auto' }}>
       {/* Header bar with tracker */}
-      <div 
+      <div
         style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          background: 'rgba(18, 18, 24, 0.9)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-          padding: '1rem 1.5rem',
+          background: 'var(--surface-1)',
+          border: '1px solid var(--surface-border)',
+          padding: '1rem 1.25rem',
           borderRadius: '16px 16px 0 0',
           flexWrap: 'wrap',
-          gap: '1rem'
+          gap: '0.85rem'
         }}
       >
-        <div>
+        <div style={{ minWidth: 0, flex: '1 1 240px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#f4f4f5', margin: 0 }}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
               {scene.title}
             </h3>
             {scenesList.length > 1 && !customScene && (
               <select
+                aria-label="Cambiar escena"
                 value={scene.id}
                 onChange={e => handleSelectScene(e.target.value)}
                 style={{
-                  background: 'rgba(255,255,255,0.08)',
-                  border: '1px solid rgba(255,255,255,0.2)',
-                  color: '#10b981',
+                  background: 'var(--surface-2)',
+                  border: '1px solid var(--surface-border)',
+                  color: 'var(--accent-emerald)',
                   fontWeight: 700,
                   fontSize: '0.8rem',
-                  padding: '0.25rem 0.6rem',
+                  padding: '0.3rem 0.6rem',
                   borderRadius: '8px',
                   cursor: 'pointer',
-                  outline: 'none'
+                  outline: 'none',
+                  maxWidth: '100%',
                 }}
               >
                 {scenesList.map(s => (
-                  <option key={s.id} value={s.id} style={{ background: '#121218', color: '#fff' }}>
+                  <option key={s.id} value={s.id}>
                     Cambiar a: {s.title.split('—')[0]}
                   </option>
                 ))}
               </select>
             )}
           </div>
-          <p style={{ fontSize: '0.825rem', color: '#a1a1aa', margin: '0.2rem 0 0 0' }}>
+          <p style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', margin: '0.2rem 0 0 0' }}>
             {scene.subtitle}
           </p>
         </div>
@@ -123,31 +125,31 @@ export function InteractiveSceneViewer({ scene: customScene }: InteractiveSceneV
         {/* Progress tracker */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
           <div style={{ textAlign: 'right' }}>
-            <div style={{ fontSize: '0.75rem', color: '#9ca3af', fontWeight: 600, textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
               Progreso de Verbos
             </div>
-            <div style={{ fontSize: '1rem', fontWeight: 800, color: '#10b981' }}>
+            <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--accent-emerald)' }}>
               {discoveredIds.size} / {totalVerbs} Descubiertos
             </div>
           </div>
           
-          <div style={{ width: '54px', height: '54px', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <svg width="54" height="54" viewBox="0 0 36 36">
+          <div style={{ width: '52px', height: '52px', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <svg width="52" height="52" viewBox="0 0 36 36">
               <path
                 d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                 fill="none"
-                stroke="rgba(255,255,255,0.1)"
+                stroke="var(--surface-border)"
                 strokeWidth="3.8"
               />
               <path
                 d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                 fill="none"
-                stroke="#10b981"
+                stroke="var(--accent-emerald)"
                 strokeWidth="3.8"
                 strokeDasharray={`${progressPercent}, 100`}
               />
             </svg>
-            <span style={{ position: 'absolute', fontSize: '0.75rem', fontWeight: 800, color: '#fff' }}>
+            <span style={{ position: 'absolute', fontSize: '0.74rem', fontWeight: 800, color: 'var(--text-primary)' }}>
               {progressPercent}%
             </span>
           </div>
@@ -161,16 +163,17 @@ export function InteractiveSceneViewer({ scene: customScene }: InteractiveSceneV
           width: '100%',
           borderRadius: '0 0 16px 16px',
           overflow: 'hidden',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
+          border: '1px solid var(--surface-border)',
           borderTop: 'none',
-          boxShadow: '0 20px 40px rgba(0,0,0,0.6)',
-          background: '#090d12'
+          boxShadow: 'var(--clay)',
+          background: '#090d12',
+          lineHeight: 0,
         }}
       >
         <img
           src={scene.imageSrc}
           alt={scene.title}
-          style={{ width: '100%', height: 'auto', display: 'block' }}
+          style={{ width: '100%', height: 'auto', maxWidth: '100%', display: 'block', objectFit: 'contain' }}
         />
 
         {/* Hotspots overlay */}
@@ -220,94 +223,112 @@ export function InteractiveSceneViewer({ scene: customScene }: InteractiveSceneV
       {/* Floating Active Hotspot Popup Card */}
       {activeHotspot && (
         <div
+          role="dialog"
+          aria-modal="true"
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(0, 0, 0, 0.75)',
+            background: 'rgba(10, 14, 24, 0.65)',
             backdropFilter: 'blur(8px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            zIndex: 1000,
+            zIndex: 9999,
             padding: '1.25rem'
           }}
           onClick={() => setActiveHotspot(null)}
         >
           <div
             style={{
-              background: '#121218',
-              border: '1px solid rgba(124, 58, 237, 0.4)',
+              background: 'var(--bg-card)',
+              border: '1px solid var(--surface-border)',
               borderRadius: '20px',
-              padding: '2rem',
+              padding: '1.75rem',
               maxWidth: '480px',
               width: '100%',
-              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.9)',
-              position: 'relative'
+              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.45)',
+              position: 'relative',
+              color: 'var(--text-primary)',
             }}
             onClick={e => e.stopPropagation()}
           >
             <button
+              type="button"
+              aria-label="Cerrar"
               onClick={() => setActiveHotspot(null)}
               style={{
                 position: 'absolute',
-                top: '1.25rem',
-                right: '1.25rem',
-                background: 'rgba(255,255,255,0.06)',
-                border: 'none',
-                color: '#a1a1aa',
+                top: '1.1rem',
+                right: '1.1rem',
+                background: 'var(--surface-2)',
+                border: '1px solid var(--surface-border)',
+                color: 'var(--text-secondary)',
                 borderRadius: '50%',
-                width: '32px',
-                height: '32px',
+                width: '34px',
+                height: '34px',
                 cursor: 'pointer',
-                fontSize: '1rem'
+                fontSize: '0.95rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
               }}
             >
               ✕
             </button>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
-              <span style={{ background: 'rgba(124, 58, 237, 0.2)', border: '1px solid #7c3aed', color: '#c4b5fd', padding: '0.25rem 0.75rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.85rem', flexWrap: 'wrap' }}>
+              <span style={{ background: 'rgba(140, 49, 197, 0.14)', border: '1px solid rgba(140, 49, 197, 0.35)', color: 'var(--accent-purple)', padding: '0.25rem 0.75rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700 }}>
                 {activeHotspot.category}
               </span>
-              <span style={{ color: '#10b981', fontSize: '0.75rem', fontWeight: 700 }}>
+              <span style={{ color: 'var(--accent-emerald)', fontSize: '0.75rem', fontWeight: 700 }}>
                 Nivel {activeHotspot.level}
               </span>
             </div>
 
-            <h3 style={{ fontSize: '2rem', fontWeight: 800, color: '#ffffff', marginBottom: '1rem', letterSpacing: '-0.02em' }}>
+            <h3 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '1rem', letterSpacing: '-0.02em' }}>
               {activeHotspot.verb}
             </h3>
 
-            <div style={{ background: 'rgba(255,255,255,0.04)', borderLeft: '3px solid #3b82f6', padding: '1rem', borderRadius: '6px', marginBottom: '1.25rem' }}>
-              <div style={{ fontSize: '0.75rem', color: '#9ca3af', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.3rem' }}>
+            <div style={{ background: 'var(--surface-2)', borderLeft: '3px solid var(--accent-primary)', padding: '0.95rem', borderRadius: '8px', marginBottom: '1.25rem' }}>
+              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.3rem' }}>
                 FRASE EN CONTEXTO:
               </div>
-              <div style={{ fontSize: '1.05rem', fontWeight: 600, color: '#f4f4f5', lineHeight: 1.4 }}>
-                "{activeHotspot.sentence}"
+              <div style={{ fontSize: '1.02rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.45 }}>
+                &ldquo;{activeHotspot.sentence}&rdquo;
               </div>
             </div>
 
             {/* Actions: Listen Audio & Toggle Translation */}
             <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
               <button
+                type="button"
                 onClick={() => playAudio(activeHotspot.sentence)}
                 className={styles.btnPrimary}
-                style={{ fontSize: '0.85rem', padding: '0.55rem 1rem' }}
+                style={{ fontSize: '0.85rem', padding: '0.58rem 1rem' }}
               >
                 {isPlayingAudio ? '🔊 Reproduciendo Voz Nativa...' : '▶ Escuchar Pronunciación'}
               </button>
 
               <button
+                type="button"
                 onClick={() => setShowTranslation(!showTranslation)}
-                className={styles.btnSecondary}
-                style={{ fontSize: '0.85rem', padding: '0.55rem 1rem' }}
+                style={{
+                  fontSize: '0.85rem',
+                  padding: '0.58rem 1rem',
+                  borderRadius: '10px',
+                  border: '1px solid var(--surface-border)',
+                  background: 'var(--surface-2)',
+                  color: 'var(--text-primary)',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
               >
                 {showTranslation ? 'Ocultar Traducción' : 'Ver Traducción 🇪🇸'}
               </button>
             </div>
 
             {showTranslation && (
-              <div style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.3)', padding: '0.85rem 1rem', borderRadius: '8px', color: '#34d399', fontSize: '0.9rem' }}>
+              <div style={{ background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.35)', padding: '0.85rem 1rem', borderRadius: '8px', color: 'var(--accent-emerald)', fontSize: '0.9rem', lineHeight: 1.45 }}>
                 <strong>Español:</strong> {activeHotspot.translation}
               </div>
             )}

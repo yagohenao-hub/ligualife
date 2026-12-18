@@ -86,12 +86,12 @@ export function FlashcardStudioTab() {
       {/* STEP 1: LIST VIEW */}
       {step === 'list' && (
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.75rem' }}>
             <div>
-              <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f4f4f5', margin: 0 }}>
+              <h2 style={{ fontSize: '1.55rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                 Studio de Flashcards Conceptuales
               </h2>
-              <p style={{ color: '#a1a1aa', fontSize: '0.9rem', margin: '0.3rem 0 0 0' }}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: '0.3rem 0 0 0' }}>
                 Crea y edita packs de tarjetas interactivas pensados a cabalidad para enseñar familias de palabras, polisemia y colocaciones.
               </p>
             </div>
@@ -102,47 +102,55 @@ export function FlashcardStudioTab() {
                 background: 'linear-gradient(135deg, #7c3aed 0%, #2563eb 100%)',
                 color: '#fff',
                 border: 'none',
-                padding: '0.75rem 1.5rem',
+                padding: '0.75rem 1.35rem',
                 borderRadius: '10px',
                 fontWeight: 700,
                 cursor: 'pointer',
-                boxShadow: '0 4px 14px rgba(124, 58, 237, 0.4)'
+                boxShadow: '0 4px 14px rgba(124, 58, 237, 0.35)'
               }}
             >
               + Crear Pack de Flashcards con IA
             </button>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))', gap: '1.25rem' }}>
             {packs.map(p => (
               <div
                 key={p.id}
                 style={{
-                  background: 'rgba(18, 18, 24, 0.8)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  background: 'var(--surface-1)',
+                  border: '1px solid var(--surface-border)',
                   borderRadius: '16px',
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
-                  justifyContent: 'space-between'
+                  justifyContent: 'space-between',
+                  boxShadow: 'var(--clay-sm)',
                 }}
               >
-                <div style={{ height: '160px', overflow: 'hidden', position: 'relative', background: '#090d12' }}>
-                  <img
-                    src={p.cards[0]?.imageSrc || '/flashcards/draw.png'}
-                    alt={p.title}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                  />
+                <div style={{ height: '160px', overflow: 'hidden', position: 'relative', background: 'linear-gradient(135deg, #1b1f33, #0e1320)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  {p.cards[0]?.imageSrc ? (
+                    <img
+                      src={p.cards[0].imageSrc}
+                      alt={p.title}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}
+                    />
+                  ) : (
+                    <span style={{ color: '#c4b5fd', fontWeight: 800, fontSize: '1.35rem', padding: '0 1rem', textAlign: 'center' }}>
+                      🃏 {p.cards[0]?.word || p.title}
+                    </span>
+                  )}
                   <span style={{ position: 'absolute', top: '10px', right: '10px', background: '#7c3aed', color: '#fff', padding: '0.2rem 0.6rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 800 }}>
                     {p.cards.length} Tarjetas
                   </span>
                 </div>
 
                 <div style={{ padding: '1.25rem' }}>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f4f4f5', marginBottom: '0.4rem' }}>
+                  <h3 style={{ fontSize: '1.08rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
                     {p.title}
                   </h3>
-                  <p style={{ fontSize: '0.825rem', color: '#9ca3af', lineHeight: 1.4, marginBottom: '1.25rem' }}>
+                  <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.45, marginBottom: '1.25rem' }}>
                     {p.subtitle}
                   </p>
 
@@ -155,17 +163,18 @@ export function FlashcardStudioTab() {
                         }}
                         style={{
                           flex: 1,
-                          background: 'rgba(124, 58, 237, 0.15)',
-                          border: '1px solid rgba(124, 58, 237, 0.3)',
-                          color: '#c4b5fd',
-                          padding: '0.5rem',
+                          background: 'rgba(140, 49, 197, 0.12)',
+                          border: '1px solid rgba(140, 49, 197, 0.35)',
+                          color: 'var(--accent-purple)',
+                          padding: '0.5rem 0.6rem',
                           borderRadius: '8px',
-                          fontSize: '0.85rem',
-                          fontWeight: 600,
-                          cursor: 'pointer'
+                          fontSize: '0.82rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          whiteSpace: 'nowrap',
                         }}
                       >
-                        🃏 Probador de Tarjetas
+                        🃏 Probar
                       </button>
 
                       <button
@@ -175,9 +184,9 @@ export function FlashcardStudioTab() {
                         }}
                         style={{
                           flex: 1,
-                          background: 'rgba(255, 255, 255, 0.08)',
-                          border: '1px solid rgba(255, 255, 255, 0.15)',
-                          color: '#fff',
+                          background: 'var(--surface-2)',
+                          border: '1px solid var(--surface-border)',
+                          color: 'var(--text-primary)',
                           padding: '0.5rem',
                           borderRadius: '8px',
                           fontSize: '0.85rem',

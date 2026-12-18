@@ -70,7 +70,8 @@ export default function DashboardPage() {
   async function loadSessions() {
     setLoading(true)
     setError(null)
-    const today = new Date().toISOString().slice(0, 10)
+    const now = new Date()
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
     try {
       const res = await fetch(`/api/sessions?teacherId=${session!.teacherId}&teacherName=${encodeURIComponent(session!.name)}&date=${today}`)
       const data = await res.json()
@@ -241,11 +242,15 @@ export default function DashboardPage() {
   function getRelativeDateLabel(dateStr: string) {
     const today = new Date()
     today.setHours(0, 0, 0, 0)
-    const target = new Date(dateStr)
+    const datePart = String(dateStr || '').slice(0, 10)
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(datePart)
+    const target = match
+      ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+      : new Date(dateStr)
     target.setHours(0, 0, 0, 0)
     
     const diffTime = target.getTime() - today.getTime()
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
+    const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24))
 
     if (diffDays === 0) return 'Hoy'
     if (diffDays === 1) return 'Mañana'
@@ -468,7 +473,11 @@ export default function DashboardPage() {
                     MIS ALUMNOS
                   </div>
                   <div className={styles.studentList}>
-                    {studioData.students.map((s: StudioStudent) => (
+                    {studioData.students.length === 0 ? (
+                      <div className={styles.emptyTokens} style={{ color: 'var(--text-secondary)' }}>
+                        Aún no hay alumnos vinculados en el resumen de este mes.
+                      </div>
+                    ) : studioData.students.map((s: StudioStudent) => (
                       <div key={s.id} className={styles.studentRow}>
                         <div className={styles.studentAvatar}>{getInitials(s.name)}</div>
                         <div>
@@ -608,41 +617,46 @@ export default function DashboardPage() {
 
           {/* === SS Update Modal === */}
           {showSSModal && (
-            <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: '1rem' }} onClick={() => setShowSSModal(false)}>
-              <div style={{ background: '#13131a', border: '1px solid var(--border-glass)', borderRadius: '16px', maxWidth: '480px', width: '100%', padding: '1.75rem', boxShadow: '0 20px 60px rgba(0,0,0,0.5)' }} onClick={e => e.stopPropagation()}>
+            <div role="dialog" aria-modal="true" style={{ position: 'fixed', inset: 0, background: 'rgba(10, 14, 24, 0.6)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: '1rem' }} onClick={() => setShowSSModal(false)}>
+              <div style={{ background: 'var(--bg-card)', border: '1px solid var(--surface-border)', borderRadius: '16px', maxWidth: '480px', width: '100%', padding: '1.75rem', boxShadow: '0 20px 60px rgba(0,0,0,0.35)', color: 'var(--text-primary)' }} onClick={e => e.stopPropagation()}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
                   <div>
-                    <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700 }}>📄 Seguridad Social</h2>
+                    <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)' }}>📄 Seguridad Social</h2>
                     <p style={{ margin: '0.25rem 0 0', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>Actualiza tu documentación mensual</p>
                   </div>
-                  <button onClick={() => setShowSSModal(false)} style={{ background: 'transparent', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', fontSize: '1.1rem', padding: '0.25rem 0.5rem', borderRadius: '6px' }}>✕</button>
+                  <button type="button" aria-label="Cerrar" onClick={() => setShowSSModal(false)} style={{ background: 'var(--surface-2)', border: '1px solid var(--surface-border)', color: 'var(--text-primary)', cursor: 'pointer', fontSize: '1rem', width: '32px', height: '32px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
                 </div>
 
                 <div style={{ marginBottom: '1.25rem' }}>
-                  <label style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.5rem' }}>URL del Documento (Google Drive, etc.)</label>
+                  <label htmlFor="ss-doc-url" style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.5rem' }}>URL del Documento (Google Drive, etc.)</label>
                   <input
+                    id="ss-doc-url"
+                    name="ssDocUrl"
                     type="url"
                     value={ssDocUrl}
                     onChange={e => setSsDocUrl(e.target.value)}
                     placeholder="https://drive.google.com/file/d/..."
-                    style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid var(--border-glass)', borderRadius: '8px', padding: '0.7rem 0.9rem', color: 'var(--text-primary)', fontSize: '0.88rem', boxSizing: 'border-box', outline: 'none' }}
+                    style={{ width: '100%', background: 'var(--surface-2)', border: '1px solid var(--surface-border)', borderRadius: '8px', padding: '0.7rem 0.9rem', color: 'var(--text-primary)', fontSize: '0.88rem', boxSizing: 'border-box', outline: 'none' }}
                   />
                 </div>
 
                 <div style={{ marginBottom: '1.5rem' }}>
-                  <label style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.5rem' }}>Fecha de Vencimiento</label>
+                  <label htmlFor="ss-expiry-date" style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-secondary)', display: 'block', marginBottom: '0.5rem' }}>Fecha de Vencimiento</label>
                   <input
+                    id="ss-expiry-date"
+                    name="ssExpiryDate"
                     type="date"
                     value={ssExpiryDate}
                     onChange={e => setSsExpiryDate(e.target.value)}
-                    style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid var(--border-glass)', borderRadius: '8px', padding: '0.7rem 0.9rem', color: 'var(--text-primary)', fontSize: '0.88rem', boxSizing: 'border-box', outline: 'none' }}
+                    style={{ width: '100%', background: 'var(--surface-2)', border: '1px solid var(--surface-border)', borderRadius: '8px', padding: '0.7rem 0.9rem', color: 'var(--text-primary)', fontSize: '0.88rem', boxSizing: 'border-box', outline: 'none' }}
                   />
                   <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.4rem', marginBottom: 0 }}>📅 Recibirás una alerta 3 días antes de que venza.</p>
                 </div>
 
                 <div style={{ display: 'flex', gap: '0.75rem' }}>
-                  <button onClick={() => setShowSSModal(false)} style={{ flex: 1, background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border-glass)', borderRadius: '8px', color: 'var(--text-secondary)', padding: '0.7rem', cursor: 'pointer', fontWeight: 600 }}>Cancelar</button>
+                  <button type="button" onClick={() => setShowSSModal(false)} style={{ flex: 1, background: 'var(--surface-2)', border: '1px solid var(--surface-border)', borderRadius: '8px', color: 'var(--text-primary)', padding: '0.7rem', cursor: 'pointer', fontWeight: 600 }}>Cancelar</button>
                   <button
+                    type="button"
                     onClick={saveSSDocument}
                     disabled={ssLoading === 'saving' || (!ssDocUrl && !ssExpiryDate)}
                     style={{ flex: 2, background: ssLoading === 'saved' ? '#22c55e' : ssLoading === 'error' ? '#ef4444' : 'var(--accent-purple)', border: 'none', borderRadius: '8px', color: 'white', padding: '0.7rem', cursor: 'pointer', fontWeight: 700, fontSize: '0.9rem', transition: 'all 0.2s', opacity: (ssLoading === 'saving' || (!ssDocUrl && !ssExpiryDate)) ? 0.6 : 1 }}

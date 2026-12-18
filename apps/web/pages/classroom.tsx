@@ -337,7 +337,7 @@ export default function ClassroomPage() {
 
   if (!mounted || !session) return null
 
-  const studentName = student?.name?.split(' ')[0] ?? 'el alumno'
+  const studentName = student?.name?.split(' ')[0] ?? 'tu alumno'
   const vertical = student?.vertical ?? 'General'
   const doneTopic = curriculumNav?.prev?.title ?? 'el tema anterior'
   async function handleFinalizeClass() {
@@ -877,21 +877,23 @@ export default function ClassroomPage() {
             value={notes}
             onChange={e => setNotes(e.target.value)}
           />
-          <div style={{ marginTop: '0.5rem', marginBottom: '0.5rem' }}>
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Etiquetas de Error (Filtro Colombiano):</span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.4rem' }}>
+          <div style={{ padding: '0.5rem 1rem 0.75rem' }}>
+            <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Etiquetas de Error (Filtro Colombiano):</span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.45rem' }}>
               {['Pronunciación (TH/R/Vocales)', 'Gramática (Tiempos/Preposiciones)', 'Traducción Literal', 'Vocabulario (Falsos amigos)'].map(tag => (
                 <button
+                  type="button"
                   key={tag}
                   onClick={() => setSelectedTags(prev => prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag])}
                   style={{
-                    fontSize: '0.7rem',
-                    padding: '0.2rem 0.5rem',
+                    fontSize: '0.72rem',
+                    padding: '0.28rem 0.6rem',
                     borderRadius: '12px',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    background: selectedTags.includes(tag) ? '#3b82f6' : 'transparent',
-                    color: selectedTags.includes(tag) ? '#fff' : 'var(--text-secondary)',
-                    cursor: 'pointer'
+                    border: '1px solid var(--surface-border)',
+                    background: selectedTags.includes(tag) ? '#3b82f6' : 'var(--surface-2)',
+                    color: selectedTags.includes(tag) ? '#fff' : 'var(--text-primary)',
+                    cursor: 'pointer',
+                    fontWeight: 500,
                   }}
                 >
                   {tag}

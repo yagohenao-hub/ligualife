@@ -16,6 +16,13 @@ export interface ToastMessage {
   type: 'success' | 'error'
 }
 
+export interface StudentTeacherNote {
+  id: string
+  date: string | null
+  sessionName: string
+  notes: string
+}
+
 interface PracticeLimitInfo {
   allowed: boolean
   remainingText?: string
@@ -60,6 +67,12 @@ interface StudentPortalContextValue {
   showRateModal: boolean
   setShowRateModal: React.Dispatch<React.SetStateAction<boolean>>
   openRateModal: () => void
+
+  showTeacherNotesModal: boolean
+  setShowTeacherNotesModal: React.Dispatch<React.SetStateAction<boolean>>
+  teacherNotes: StudentTeacherNote[]
+  teacherNotesLoading: boolean
+  openTeacherNotesModal: () => Promise<void>
 
   showIosInstallModal: boolean
   setShowIosInstallModal: React.Dispatch<React.SetStateAction<boolean>>
@@ -111,7 +124,27 @@ export function StudentPortalProvider({ children }: { children: React.ReactNode 
   const [redeemMsg, setRedeemMsg] = useState<string | null>(null)
   const [showScheduleModal, setShowScheduleModal] = useState(false)
   const [showRateModal, setShowRateModal] = useState(false)
+  const [showTeacherNotesModal, setShowTeacherNotesModal] = useState(false)
+  const [teacherNotes, setTeacherNotes] = useState<StudentTeacherNote[]>([])
+  const [teacherNotesLoading, setTeacherNotesLoading] = useState(false)
   const [showIosInstallModal, setShowIosInstallModal] = useState(false)
+
+  const openTeacherNotesModal = useCallback(async () => {
+    setShowTeacherNotesModal(true)
+    if (!profile?.id) return
+    setTeacherNotesLoading(true)
+    try {
+      const res = await fetch(`/api/student/teacher-notes?studentId=${encodeURIComponent(profile.id)}`)
+      const data = await res.json()
+      if (res.ok && Array.isArray(data.notes)) {
+        setTeacherNotes(data.notes)
+      }
+    } catch {
+      // keep existing state
+    } finally {
+      setTeacherNotesLoading(false)
+    }
+  }, [profile?.id])
 
   // Study Modals
   const [selectedTopic, setSelectedTopic] = useState<StudentSession | null>(null)
@@ -247,6 +280,7 @@ export function StudentPortalProvider({ children }: { children: React.ReactNode 
       showTokenModal ||
       showScheduleModal ||
       showRateModal ||
+      showTeacherNotesModal ||
       showTriviaModal ||
       activeReadingTopic ||
       showIosInstallModal
@@ -316,10 +350,20 @@ export function StudentPortalProvider({ children }: { children: React.ReactNode 
         })
         const data = await res.json()
         if (data.ok && data.masteryMap) {
-          setMasteryMap(data.masteryMap)
-          try {
-            localStorage.setItem(`ll_mastery_${profile.id}`, JSON.stringify(data.masteryMap))
-          } catch {}
+          setMasteryMap((prev) => {
+            const merged = { ...prev }
+            for (const [key, val] of Object.entries(data.masteryMap as MasteryMap)) {
+              const k = Number(key)
+              const prevTier = merged[k]?.tier ?? 0
+              if ((val?.tier ?? 0) >= prevTier) {
+                merged[k] = val
+              }
+            }
+            try {
+              localStorage.setItem(`ll_mastery_${profile.id}`, JSON.stringify(merged))
+            } catch {}
+            return merged
+          })
         }
       } catch {}
     },
@@ -710,6 +754,11 @@ export function StudentPortalProvider({ children }: { children: React.ReactNode 
         showRateModal,
         setShowRateModal,
         openRateModal,
+        showTeacherNotesModal,
+        setShowTeacherNotesModal,
+        teacherNotes,
+        teacherNotesLoading,
+        openTeacherNotesModal,
         showIosInstallModal,
         setShowIosInstallModal,
         selectedTopic,

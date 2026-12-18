@@ -812,10 +812,129 @@
 }
 
 .cancelBtn {
-    background: transparent;
-    color: rgba(255,255,255,0.5);
-    border: 1px solid rgba(255,255,255,0.1);
-    padding: 0.8rem 1.5rem;
+    background: var(--surface-2);
+    color: var(--text-primary);
+    border: 1px solid var(--surface-border);
+    padding: 0.75rem 1.35rem;
     border-radius: 12px;
     cursor: pointer;
+    font-weight: 600;
+}
+
+/* ── Light Mode (Celadon) & Mobile Responsive Fixes ── */
+:global([data-theme="light"]) .container {
+  background: transparent;
+  color: #0F172A;
+}
+
+:global([data-theme="light"]) .backBtn,
+:global([data-theme="light"]) .toolBtn {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #0F172A;
+}
+
+:global([data-theme="light"]) .searchBar,
+:global([data-theme="light"]) .storyCard {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0F172A;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+:global([data-theme="light"]) .searchInput {
+  color: #0F172A;
+}
+
+:global([data-theme="light"]) .searchIcon,
+:global([data-theme="light"]) .author,
+:global([data-theme="light"]) .modalSub,
+:global([data-theme="light"]) .filterGroup label,
+:global([data-theme="light"]) .bankHeader p {
+  color: #334155;
+}
+
+:global([data-theme="light"]) .filterGroup strong {
+  color: #0F172A;
+}
+
+:global([data-theme="light"]) .tag {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+:global([data-theme="light"]) .langTabs {
+  background: #F1F5F9;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+:global([data-theme="light"]) .langTabs button {
+  color: #475569;
+}
+
+:global([data-theme="light"]) .langTabs .activeLangTab {
+  color: #FFFFFF;
+}
+
+:global([data-theme="light"]) .closeModalBtn {
+  color: #0F172A;
+  opacity: 0.8;
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding: 1.1rem 0.9rem 2.5rem;
+  }
+
+  .header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .searchBar {
+    padding: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .searchForm {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .searchInput {
+    min-width: 0;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+
+  .searchBtn {
+    width: 100%;
+    padding: 0.7rem 1.25rem;
+  }
+
+  .filterGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .langTabs {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 0.35rem;
+  }
+
+  .langTabs button {
+    flex: 1 1 auto;
+    font-size: 0.76rem;
+    padding: 7px 10px;
+  }
+
+  .confirmProcessBtn {
+    padding: 0.7rem 1.1rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
 }

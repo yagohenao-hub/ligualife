@@ -1,5 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import Head from 'next/head'
+import Link from 'next/link'
+import { LinguaLifeLogo } from '@/components/LinguaLifeLogo'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import styles from '@/styles/Register.module.css'
 import { COUNTRIES } from '@/lib/countries'
 
@@ -70,8 +73,12 @@ export default function TeacherRegistration() {
   useEffect(() => {
     if (step === 3 && !communityAvail) {
       fetch('/api/register/community-availability')
-        .then(res => res.json())
-        .then(setCommunityAvail)
+        .then(res => (res.ok ? res.json() : null))
+        .then(data => {
+          if (data && Array.isArray(data.teachersCover) && Array.isArray(data.studentDemand)) {
+            setCommunityAvail(data)
+          }
+        })
         .catch(console.error)
     }
   }, [step, communityAvail])
@@ -170,7 +177,12 @@ export default function TeacherRegistration() {
 
       setStep(6)
     } catch (err: any) {
-      setError(err.message)
+      const msg = String(err?.message || '')
+      if (!msg || /fetch failed|network|failed to fetch/i.test(msg)) {
+        setError('No pudimos conectar con el servidor. Verifica tu conexión e intenta de nuevo.')
+      } else {
+        setError(msg)
+      }
     } finally {
       setLoading(false)
     }
@@ -185,6 +197,47 @@ export default function TeacherRegistration() {
       <Head>
         <title>Registro Profesor | LinguaLife</title>
       </Head>
+
+      <div style={{ width: '100%', maxWidth: '600px', marginBottom: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', padding: '0 0.25rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
+          <Link href="/" style={{ textDecoration: 'none' }}>
+            <LinguaLifeLogo size="sm" />
+          </Link>
+          <Link
+            href="/"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              color: 'var(--text-secondary)',
+              textDecoration: 'none',
+              fontSize: '0.82rem',
+              fontWeight: 600,
+              padding: '0.38rem 0.75rem',
+              borderRadius: '8px',
+              background: 'var(--surface-1)',
+              border: '1px solid var(--surface-border)',
+            }}
+          >
+            ← Landing
+          </Link>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <Link
+            href="/login"
+            style={{
+              color: 'var(--accent-primary)',
+              textDecoration: 'none',
+              fontSize: '0.84rem',
+              fontWeight: 700
+            }}
+          >
+            ¿Ya tienes PIN? Ingresar
+          </Link>
+          <ThemeToggle />
+        </div>
+      </div>
 
       <div className={styles.card}>
         <div className={styles.stepIndicator}>
@@ -202,8 +255,10 @@ export default function TeacherRegistration() {
             <p className={styles.subtitle}>Cuéntanos sobre ti para iniciar tu proceso de onboarding.</p>
 
             <div className={styles.formGroup}>
-              <label className={styles.label}>Nombre completo</label>
+              <label htmlFor="teacher-name" className={styles.label}>Nombre completo</label>
               <input
+                id="teacher-name"
+                name="name"
                 className={styles.input}
                 value={formData.name}
                 onChange={e => setFormData({...formData, name: e.target.value})}
@@ -211,13 +266,15 @@ export default function TeacherRegistration() {
                 required
               />
               {formData.name && formData.name.trim().split(/\s+/).length < 2 && (
-                <p style={{ color: '#ef4444', fontSize: '0.7rem', marginTop: '0.25rem' }}>Ingresa al menos dos nombres</p>
+                <p style={{ color: 'var(--accent-red)', fontSize: '0.75rem', marginTop: '0.25rem' }}>Ingresa al menos nombre y apellido</p>
               )}
             </div>
 
             <div className={styles.formGroup}>
-              <label className={styles.label}>Correo Electrónico</label>
+              <label htmlFor="teacher-email" className={styles.label}>Correo Electrónico</label>
               <input
+                id="teacher-email"
+                name="email"
                 className={styles.input}
                 type="email"
                 value={formData.email}
@@ -226,10 +283,12 @@ export default function TeacherRegistration() {
               />
             </div>
 
-            <div style={{ display: 'flex', gap: '1rem' }}>
-              <div className={styles.formGroup} style={{ flex: 1 }}>
-                <label className={styles.label}>País de Residencia</label>
+            <div className={styles.formRow}>
+              <div className={styles.formGroup}>
+                <label htmlFor="teacher-country" className={styles.label}>País de Residencia</label>
                 <select
+                  id="teacher-country"
+                  name="country"
                   className={`${styles.input} ${styles.selectInput}`}
                   value={formData.country}
                   onChange={e => {
@@ -246,15 +305,20 @@ export default function TeacherRegistration() {
                   ))}
                 </select>
               </div>
-              <div className={styles.formGroup} style={{ flex: 1.5 }}>
-                <label className={styles.label}>WhatsApp</label>
+              <div className={styles.formGroup}>
+                <label htmlFor="teacher-phone" className={styles.label}>WhatsApp</label>
                 <div className={styles.phoneWrapper}>
                   <input
+                    id="teacher-phone-code"
+                    name="phoneCode"
+                    aria-label="Código de país"
                     className={`${styles.input} ${styles.codeTyped}`}
                     value={formData.phoneCode}
                     onChange={e => setFormData({...formData, phoneCode: e.target.value})}
                   />
                   <input
+                    id="teacher-phone"
+                    name="phoneNumber"
                     className={styles.input}
                     style={{ flex: 1 }}
                     type="tel"
@@ -350,22 +414,31 @@ export default function TeacherRegistration() {
               {HOURS.map((hour, row) => (
                 <div key={hour} className={styles.availDayRow}>
                   <div className={styles.availHourLabel}>{hour}</div>
-                  {DAYS.map((_, col) => {
-                    const isSelected = availability[row]?.[col]
-                    const teacherCount = communityAvail?.teachersCover[row]?.[col] || 0
-                    const studentWaiting = communityAvail?.studentDemand[row]?.[col] || 0
+                  {DAYS.map((dayName, col) => {
+                    const isSelected = Boolean(availability[row]?.[col])
+                    const teacherCount = communityAvail?.teachersCover?.[row]?.[col] || 0
+                    const studentWaiting = communityAvail?.studentDemand?.[row]?.[col] || 0
 
                     let hintClass = ''
                     if (studentWaiting > 0) hintClass = styles.availCellDemand
                     else if (teacherCount > 0) hintClass = styles.availCellGlobal
 
                     return (
-                      <div
+                      <button
+                        type="button"
                         key={col}
                         className={`${styles.availCell} ${isSelected ? styles.availCellSelected : ''} ${hintClass}`}
                         onMouseDown={() => handleMouseDown(row, col)}
                         onMouseEnter={() => handleMouseEnter(row, col)}
-                        title={`${teacherCount} profesores activos, ${studentWaiting} alumnos esperando`}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault()
+                            updateCell(row, col, !isSelected)
+                          }
+                        }}
+                        aria-pressed={isSelected}
+                        aria-label={`${dayName} ${hour} — ${teacherCount} profesores activos, ${studentWaiting} alumnos esperando`}
+                        title={`${dayName} ${hour}: ${teacherCount} profesores activos, ${studentWaiting} alumnos esperando`}
                       />
                     )
                   })}

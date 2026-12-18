@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Zap, CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
 import {
   VocabCategory,
@@ -38,7 +39,24 @@ export const VocabRepasoModal: React.FC<Props> = ({
     setShowSummary(false);
   }, [category, level]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
+
+  function sanitizeHint(hint: string, solution: string) {
+    if (!hint) return '';
+    const escapedSol = solution.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    let cleaned = hint.replace(new RegExp(`\\s*\\(\\s*${escapedSol}\\s*\\)`, 'gi'), '').trim();
+    cleaned = cleaned.replace(/\s*\([a-zA-Z\s'-]{2,24}\)\s*$/g, '').trim();
+    return cleaned || hint;
+  }
 
   function handleInputChange(id: number, val: string) {
     setAnswers(prev => ({ ...prev, [id]: val }));
@@ -69,8 +87,8 @@ export const VocabRepasoModal: React.FC<Props> = ({
   const correctCount = Object.values(checkedResults).filter(Boolean).length;
   const progressPercent = Math.round((answeredCount / exercises.length) * 100);
 
-  return (
-    <div className={styles.modalOverlay} onClick={onClose}>
+  const modalContent = (
+    <div className={styles.modalOverlay} onClick={onClose} role="dialog" aria-modal="true" aria-label="Gimnasio Mental de Repaso">
       <div className={styles.modalBox} onClick={e => e.stopPropagation()}>
         {/* Header */}
         <div className={styles.modalHeader}>
@@ -110,12 +128,12 @@ export const VocabRepasoModal: React.FC<Props> = ({
 
             return (
               <div key={ex.id} className={styles.repasoItemBox}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 800, color: ex.type === 'fill' ? 'var(--brand-cyan, #1AC1E7)' : ex.type === 'trap' ? 'var(--brand-pink, #FF5076)' : 'var(--brand-purple, #8C31C5)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem 0.75rem', marginBottom: '0.45rem' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 800, color: ex.type === 'fill' ? 'var(--accent-primary)' : ex.type === 'trap' ? 'var(--accent-red)' : 'var(--accent-purple)', textTransform: 'uppercase', letterSpacing: '0.05em', whiteSpace: 'nowrap' }}>
                     #{idx + 1} • {ex.type === 'fill' ? 'Fill the Pattern' : ex.type === 'trap' ? 'Spot the Trap' : 'Reverse Sprint'}
                   </span>
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                    Pista: {ex.hint}
+                    Pista: {sanitizeHint(ex.hint, ex.solution)}
                   </span>
                 </div>
 
@@ -181,4 +199,6 @@ export const VocabRepasoModal: React.FC<Props> = ({
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : modalContent;
 };

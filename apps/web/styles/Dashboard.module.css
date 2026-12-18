@@ -331,15 +331,15 @@
 .availCell {
   flex: 1;
   min-width: 36px;
-  height: 24px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid var(--border-glass);
-  border-radius: 4px;
+  height: 30px;
+  background: var(--surface-2);
+  border: 1px solid var(--surface-border);
+  border-radius: 5px;
   cursor: pointer;
   transition: background 0.1s;
 }
 
-.availCell:hover { background: rgba(255,255,255,0.08); }
+.availCell:hover { background: var(--bg-hover); }
 
 /* Verdes: Disponibilidad marcada por profesor */
 .availCellAvailable {

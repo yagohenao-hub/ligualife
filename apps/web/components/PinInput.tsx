@@ -18,12 +18,15 @@ export function PinInput({ onSubmit, loading }: Props) {
   return (
     <div className={styles.container}>
       <div className={styles.inputWrapper}>
+        <label htmlFor="pin-input" className="sr-only">PIN de acceso</label>
         <input
+          id="pin-input"
+          name="pin"
           type={showPin ? 'text' : 'password'}
           inputMode="text"
           autoCapitalize="characters"
           autoCorrect="off"
-          autoComplete="off"
+          autoComplete="one-time-code"
           spellCheck={false}
           placeholder="Ingresa tu PIN"
           value={pin}

@@ -7,9 +7,11 @@ import {
   Check,
   ChevronDown,
   Headphones,
+  Menu,
   MessageSquare,
   Repeat,
   SlidersHorizontal,
+  X,
 } from 'lucide-react'
 import { LinguaLifeLogo } from '@/components/LinguaLifeLogo'
 import { ThemeToggle } from '@/components/ThemeToggle'
@@ -109,6 +111,7 @@ const WORKBENCH_ITEMS = [
 export default function Home() {
   const [trapIdx, setTrapIdx] = useState(0)
   const [wbIdx, setWbIdx] = useState(0)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const trap = TRAP_EXAMPLES[trapIdx]
   const wb = WORKBENCH_ITEMS[wbIdx]
@@ -144,8 +147,25 @@ export default function Home() {
             <Link href="/login" className={styles.btnSecondary}>
               Entrar
             </Link>
+            <button
+              type="button"
+              className={styles.mobileMenuBtn}
+              onClick={() => setMobileMenuOpen(prev => !prev)}
+              aria-label={mobileMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
           </div>
         </div>
+        {mobileMenuOpen && (
+          <nav className={styles.mobileDrawer} aria-label="Navegación móvil">
+            <a href="#metodo" className={styles.mobileDrawerLink} onClick={() => setMobileMenuOpen(false)}>Cómo funciona</a>
+            <a href="#plataforma" className={styles.mobileDrawerLink} onClick={() => setMobileMenuOpen(false)}>Portal</a>
+            <a href="#planes" className={styles.mobileDrawerLink} onClick={() => setMobileMenuOpen(false)}>Planes</a>
+            <Link href="/register/student" className={styles.mobileDrawerLink} onClick={() => setMobileMenuOpen(false)}>Registrarme como estudiante</Link>
+          </nav>
+        )}
       </header>
 
       <main className={styles.wrap}>

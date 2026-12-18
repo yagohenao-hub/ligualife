@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { InteractiveScene, saveScene, getAllScenes } from '@/lib/interactive-scenes'
 import { SceneGeneratorForm } from '@/components/admin/SceneGeneratorForm'
 import { VisualSceneEditor } from '@/components/admin/VisualSceneEditor'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import styles from '@/styles/Landing.module.css'
 
 export default function SceneStudio() {
@@ -56,39 +57,42 @@ export default function SceneStudio() {
         <title>Scene Studio - LinguaLife</title>
       </Head>
 
-      <main className={styles.main} style={{ padding: '2rem 1rem' }}>
-        <div style={{ width: '100%', maxWidth: '1200px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+      <main style={{ padding: '1.75rem 1rem 3.5rem', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+        <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
           <div>
-            <h1 className={styles.title} style={{ fontSize: '2.5rem', margin: 0, textAlign: 'left' }}>
-              Scene <span style={{ color: '#10b981' }}>Studio</span>
+            <h1 style={{ fontSize: 'clamp(1.65rem, 3.5vw, 2.35rem)', margin: 0, textAlign: 'left', color: 'var(--text-primary)', fontWeight: 800 }}>
+              Scene <span style={{ color: 'var(--accent-emerald)' }}>Studio</span>
             </h1>
-            <p style={{ color: '#9ca3af', margin: '0.5rem 0 0 0' }}>Gestor de Vocabulario Visual Interactivo</p>
+            <p style={{ color: 'var(--text-secondary)', margin: '0.35rem 0 0 0', fontSize: '0.92rem' }}>Gestor de Vocabulario Visual Interactivo</p>
           </div>
-          <Link href="/admin" style={{ color: '#9ca3af', textDecoration: 'none', background: 'rgba(255,255,255,0.05)', padding: '0.5rem 1rem', borderRadius: '8px' }}>
-            ← Volver a Admin
-          </Link>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+            <ThemeToggle />
+            <Link href="/admin" style={{ color: 'var(--text-primary)', textDecoration: 'none', background: 'var(--surface-1)', border: '1px solid var(--surface-border)', padding: '0.5rem 0.95rem', borderRadius: '10px', fontSize: '0.86rem', fontWeight: 600, whiteSpace: 'nowrap' }}>
+              ← Volver a Admin
+            </Link>
+          </div>
         </div>
 
         {mode === 'list' && (
-          <div style={{ width: '100%', maxWidth: '1200px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-              <h2 style={{ fontSize: '1.5rem', margin: 0 }}>Mis Escenas</h2>
+          <div style={{ width: '100%' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.85rem', marginBottom: '1.75rem' }}>
+              <h2 style={{ fontSize: '1.35rem', margin: 0, color: 'var(--text-primary)' }}>Mis Escenas</h2>
               <button className={styles.btnPrimary} onClick={handleCreateNew}>
                 + Crear Nueva Escena
               </button>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))', gap: '1.25rem' }}>
               {scenes.map(scene => (
-                <div key={scene.id} style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', overflow: 'hidden' }}>
+                <div key={scene.id} style={{ background: 'var(--surface-1)', border: '1px solid var(--surface-border)', borderRadius: '14px', overflow: 'hidden', boxShadow: 'var(--clay-sm)' }}>
                   <div style={{ height: '160px', background: `url(${scene.imageSrc}) center/cover` }} />
-                  <div style={{ padding: '1.5rem' }}>
-                    <h3 style={{ fontSize: '1.1rem', margin: '0 0 0.5rem 0' }}>{scene.title}</h3>
-                    <p style={{ color: '#9ca3af', fontSize: '0.85rem', margin: '0 0 1rem 0' }}>{scene.hotspots.length} puntos interactivos</p>
+                  <div style={{ padding: '1.25rem' }}>
+                    <h3 style={{ fontSize: '1.08rem', margin: '0 0 0.45rem 0', color: 'var(--text-primary)' }}>{scene.title}</h3>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', margin: '0 0 1rem 0' }}>{scene.hotspots.length} puntos interactivos</p>
                     <button 
                       onClick={() => handleEditScene(scene)}
                       className={styles.btnSecondary}
-                      style={{ width: '100%', background: 'rgba(16,185,129,0.1)', color: '#10b981', border: '1px solid rgba(16,185,129,0.3)' }}
+                      style={{ width: '100%', justifyContent: 'center', background: 'rgba(16,185,129,0.12)', color: 'var(--accent-emerald)', border: '1px solid rgba(16,185,129,0.35)' }}
                     >
                       Editar Escena
                     </button>
@@ -100,9 +104,9 @@ export default function SceneStudio() {
         )}
 
         {mode === 'generate' && (
-          <div style={{ width: '100%', maxWidth: '1000px' }}>
-            <div style={{ marginBottom: '1.5rem' }}>
-              <button onClick={() => setMode('list')} style={{ background: 'none', border: 'none', color: '#9ca3af', cursor: 'pointer' }}>
+          <div style={{ width: '100%', maxWidth: '1000px', margin: '0 auto' }}>
+            <div style={{ marginBottom: '1.25rem' }}>
+              <button onClick={() => setMode('list')} style={{ background: 'var(--surface-1)', border: '1px solid var(--surface-border)', color: 'var(--text-primary)', padding: '0.45rem 0.9rem', borderRadius: '8px', cursor: 'pointer', fontWeight: 600 }}>
                 ← Cancelar
               </button>
             </div>
@@ -111,18 +115,19 @@ export default function SceneStudio() {
         )}
 
         {mode === 'edit' && currentScene && (
-          <div style={{ width: '100%', maxWidth: '1200px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', background: 'rgba(255,255,255,0.02)', padding: '1rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)' }}>
-              <div style={{ flex: 1 }}>
+          <div style={{ width: '100%' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.85rem', marginBottom: '1.5rem', background: 'var(--surface-1)', padding: '1rem', borderRadius: '14px', border: '1px solid var(--surface-border)' }}>
+              <div style={{ flex: '1 1 240px', minWidth: 0 }}>
                 <input 
                   type="text" 
                   value={currentScene.title}
                   onChange={(e) => setCurrentScene({...currentScene, title: e.target.value})}
-                  style={{ background: 'transparent', border: 'none', color: 'white', fontSize: '1.5rem', fontWeight: 'bold', width: '100%', outline: 'none' }}
+                  style={{ background: 'var(--surface-2)', border: '1px solid var(--surface-border)', borderRadius: '10px', padding: '0.55rem 0.85rem', color: 'var(--text-primary)', fontSize: '1.15rem', fontWeight: 700, width: '100%', outline: 'none' }}
                   placeholder="Título de la escena"
+                  aria-label="Título de la escena"
                 />
               </div>
-              <div style={{ display: 'flex', gap: '1rem' }}>
+              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <button 
                   onClick={() => {
                     setCurrentScene(null)

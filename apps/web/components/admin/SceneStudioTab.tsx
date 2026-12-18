@@ -225,12 +225,12 @@ export function SceneStudioTab() {
       {/* Step 1: List View */}
       {step === 'list' && (
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.75rem' }}>
             <div>
-              <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f4f4f5', margin: 0 }}>
-                Studio de Escenas Interactivas ("Buscando a Waldo")
+              <h2 style={{ fontSize: '1.55rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
+                Studio de Escenas Interactivas (&ldquo;Buscando a Waldo&rdquo;)
               </h2>
-              <p style={{ color: '#a1a1aa', fontSize: '0.9rem', margin: '0.3rem 0 0 0' }}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: '0.3rem 0 0 0' }}>
                 Crea talleres visuales con IA. Ingresa un tema o URL de vocabulario y el sistema extraerá los verbos y generará la ilustración.
               </p>
             </div>
@@ -241,11 +241,11 @@ export function SceneStudioTab() {
                 background: 'linear-gradient(135deg, #7c3aed 0%, #2563eb 100%)',
                 color: '#fff',
                 border: 'none',
-                padding: '0.75rem 1.5rem',
+                padding: '0.75rem 1.35rem',
                 borderRadius: '10px',
                 fontWeight: 700,
                 cursor: 'pointer',
-                boxShadow: '0 4px 14px rgba(124, 58, 237, 0.4)'
+                boxShadow: '0 4px 14px rgba(124, 58, 237, 0.35)'
               }}
             >
               + Crear Nueva Escena con IA
@@ -253,32 +253,33 @@ export function SceneStudioTab() {
           </div>
 
           {/* Grid of Scenes */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))', gap: '1.25rem' }}>
             {scenes.map(s => (
               <div
                 key={s.id}
                 style={{
-                  background: 'rgba(18, 18, 24, 0.8)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  background: 'var(--surface-1)',
+                  border: '1px solid var(--surface-border)',
                   borderRadius: '16px',
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
-                  justifyContent: 'space-between'
+                  justifyContent: 'space-between',
+                  boxShadow: 'var(--clay-sm)',
                 }}
               >
                 <div style={{ height: '180px', overflow: 'hidden', position: 'relative', background: '#090d12' }}>
                   <img src={s.imageSrc} alt={s.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  <span style={{ position: 'absolute', top: '10px', right: '10px', background: '#10b981', color: '#fff', padding: '0.2rem 0.6rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 800 }}>
+                  <span style={{ position: 'absolute', top: '10px', right: '10px', background: '#059669', color: '#fff', padding: '0.2rem 0.6rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 800 }}>
                     {s.hotspots.length} Puntos
                   </span>
                 </div>
 
                 <div style={{ padding: '1.25rem' }}>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f4f4f5', marginBottom: '0.4rem' }}>
+                  <h3 style={{ fontSize: '1.08rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
                     {s.title}
                   </h3>
-                  <p style={{ fontSize: '0.825rem', color: '#9ca3af', lineHeight: 1.4, marginBottom: '1.25rem' }}>
+                  <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.45, marginBottom: '1.25rem' }}>
                     {s.subtitle}
                   </p>
 
@@ -291,13 +292,13 @@ export function SceneStudioTab() {
                         }}
                         style={{
                           flex: 1,
-                          background: 'rgba(16, 185, 129, 0.1)',
-                          border: '1px solid rgba(16, 185, 129, 0.25)',
-                          color: '#10b981',
+                          background: 'rgba(16, 185, 129, 0.12)',
+                          border: '1px solid rgba(16, 185, 129, 0.35)',
+                          color: 'var(--accent-emerald)',
                           padding: '0.5rem',
                           borderRadius: '8px',
-                          fontSize: '0.85rem',
-                          fontWeight: 600,
+                          fontSize: '0.84rem',
+                          fontWeight: 700,
                           cursor: 'pointer'
                         }}
                       >
@@ -308,9 +309,9 @@ export function SceneStudioTab() {
                         onClick={() => handleEditExisting(s)}
                         style={{
                           flex: 1,
-                          background: 'rgba(255, 255, 255, 0.08)',
-                          border: '1px solid rgba(255, 255, 255, 0.15)',
-                          color: '#fff',
+                          background: 'var(--surface-2)',
+                          border: '1px solid var(--surface-border)',
+                          color: 'var(--text-primary)',
                           padding: '0.5rem',
                           borderRadius: '8px',
                           fontSize: '0.85rem',

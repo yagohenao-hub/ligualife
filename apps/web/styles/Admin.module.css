@@ -584,8 +584,8 @@
 }
 
 .modal {
-  background: #141420;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-card);
+  border: 1px solid var(--surface-border);
   border-radius: 20px;
   width: 100%;
   max-width: 480px;
@@ -593,6 +593,7 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
   animation: modalIn 0.2s ease;
 }
 
@@ -606,7 +607,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--surface-border);
   font-weight: 700;
   font-size: 0.95rem;
   color: var(--text-primary);
@@ -614,12 +615,12 @@
 }
 
 .modalClose {
-  width: 30px;
-  height: 30px;
-  background: rgba(255, 255, 255, 0.07);
-  border: none;
+  width: 32px;
+  height: 32px;
+  background: var(--surface-2);
+  border: 1px solid var(--surface-border);
   border-radius: 8px;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   cursor: pointer;
   font-size: 0.9rem;
   display: flex;
@@ -629,7 +630,7 @@
 }
 
 .modalClose:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--bg-hover);
 }
 
 .modalBody {
@@ -644,7 +645,7 @@
   gap: 0.75rem;
   justify-content: flex-end;
   padding: 1rem 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid var(--surface-border);
 }
 
 /* ─── Form Fields ──────────────────────────────────────────────────────────── */
@@ -659,8 +660,8 @@
 
 .fieldInput {
   padding: 0.625rem 0.9rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-2);
+  border: 1px solid var(--surface-border);
   border-radius: 10px;
   color: var(--text-primary);
   font-family: var(--font-body);
@@ -668,23 +669,21 @@
   outline: none;
   transition: border-color 0.2s;
   width: 100%;
-  color-scheme: dark;
 }
 
 .fieldInput option {
-  background: #121214;
-  color: #ffffff;
+  background: var(--bg-card);
+  color: var(--text-primary);
 }
 
 .fieldInput:focus {
-  border-color: rgba(124, 58, 237, 0.5);
-  background: rgba(124, 58, 237, 0.04);
+  border-color: var(--accent-purple);
 }
 
 .fieldTextarea {
   padding: 0.625rem 0.9rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-2);
+  border: 1px solid var(--surface-border);
   border-radius: 10px;
   color: var(--text-primary);
   font-family: var(--font-body);
@@ -1152,4 +1151,173 @@
 
 .categoryArrowExpanded {
   transform: rotate(90deg);
+}
+
+/* ─── Mobile Drawer + Responsive Tables & Light Mode Polish ────────────────── */
+.mobileTopbar,
+.mobileBackdrop,
+.mobileCloseSidebarBtn {
+  display: none;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table th:last-child,
+.table td:last-child {
+  position: sticky;
+  right: 0;
+  background: var(--bg-card);
+  box-shadow: -8px 0 14px -8px rgba(0, 0, 0, 0.28);
+}
+
+.table td,
+.table th {
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .adminWrap {
+    flex-direction: column;
+  }
+
+  .mobileTopbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    padding: 0.7rem 1rem;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--surface-border);
+    backdrop-filter: blur(12px);
+  }
+
+  .mobileMenuBtn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--surface-border);
+    background: var(--surface-1);
+    color: var(--text-primary);
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobileBackdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 22, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 80;
+  }
+
+  .mobileCloseSidebarBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--surface-border);
+    background: var(--surface-2);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 90;
+    width: min(270px, 82vw);
+    height: 100dvh;
+    overflow-y: auto;
+    transform: translateX(-105%);
+    transition: transform 0.24s ease;
+    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.35);
+  }
+
+  .sidebarOpen {
+    transform: translateX(0);
+  }
+
+  .mainContent {
+    width: 100%;
+    max-width: 100%;
+    padding: 1rem 0.9rem 2.5rem;
+    overflow-x: hidden;
+  }
+
+  .pageTitle {
+    font-size: 1.35rem;
+  }
+
+  .table th:last-child,
+  .table td:last-child {
+    position: static;
+    box-shadow: none;
+  }
+}
+
+/* ─── Light Mode (Celadon) Contrast & Surface Polish ───────────────────────── */
+:global([data-theme="light"]) .loginCard {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
+}
+
+:global([data-theme="light"]) .tokenInput,
+:global([data-theme="light"]) .searchInput {
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  color: #0F172A;
+}
+
+:global([data-theme="light"]) .refreshBtn,
+:global([data-theme="light"]) .editBtn,
+:global([data-theme="light"]) .cancelBtn,
+:global([data-theme="light"]) .tokenBtn {
+  background: #F1F5F9;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  color: #0F172A;
+}
+
+:global([data-theme="light"]) .kpiCard,
+:global([data-theme="light"]) .tableWrap {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+:global([data-theme="light"]) .navItemActive,
+:global([data-theme="light"]) .subNavItemActive {
+  background: rgba(126, 34, 206, 0.10);
+  color: #6B21A8;
+  border-color: rgba(126, 34, 206, 0.28);
+}
+
+:global([data-theme="light"]) .countBadge {
+  background: rgba(126, 34, 206, 0.10);
+  color: #6B21A8;
+  border-color: rgba(126, 34, 206, 0.25);
+}
+
+:global([data-theme="light"]) .pinHint {
+  color: #6B21A8;
+  background: rgba(126, 34, 206, 0.08);
+  border-color: rgba(126, 34, 206, 0.22);
+}
+
+:global([data-theme="light"]) .sidebarFooter {
+  border-top-color: rgba(15, 23, 42, 0.10);
 }

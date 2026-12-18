@@ -7,7 +7,6 @@ import {
   Clock,
   Info,
   RotateCcw,
-  Star,
 } from 'lucide-react'
 import styles from '@/styles/StudentDashboard.module.css'
 import { StudentAppShell } from '@/components/student/StudentAppShell'
@@ -28,7 +27,6 @@ export default function StudentClassesPage() {
     handleReschedule,
     openTokenModal,
     openScheduleModal,
-    openRateModal,
   } = useStudentPortal()
 
   const cycleNumber = Math.floor(completed.length / 8) + 1
@@ -48,9 +46,9 @@ export default function StudentClassesPage() {
               <div className={styles.contextMetaLine}>
                 <span className={styles.metaPillStrong}>Ciclo {cycleNumber}</span>
                 <span className={styles.metaDot}>•</span>
-                <span>{completed.length} clases vistas</span>
+                <span>{completed.length} {completed.length === 1 ? 'clase vista' : 'clases vistas'}</span>
                 <span className={styles.metaDot}>•</span>
-                <span>{upcoming.length} programadas</span>
+                <span>{upcoming.length} {upcoming.length === 1 ? 'programada' : 'programadas'}</span>
               </div>
             </div>
 
@@ -88,7 +86,7 @@ export default function StudentClassesPage() {
                         day: 'numeric',
                         month: 'short',
                       })}`
-                    : `${profile.classesRemaining ?? 0} clases en paquete`}
+                    : `${profile.classesRemaining ?? 0} ${(profile.classesRemaining ?? 0) === 1 ? 'clase' : 'clases'} en paquete`}
                 </span>
                 <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
                   Profesor: <strong style={{ color: 'var(--text-primary)' }}>{profile.teacherName}</strong>
@@ -175,59 +173,34 @@ export default function StudentClassesPage() {
               })}
           </section>
 
-          {/* === Grid 2 Columnas Equilibrado: Tokens de Reposición + Calificar Profesor === */}
-          <div className={styles.grid}>
-            <section className={styles.card}>
-              <h3 className={styles.sectionTitle} style={{ fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Award size={16} color="var(--accent-amber)" />
-                <span>Tokens de Reposición</span>
-              </h3>
-              <div className={styles.tokenBalance}>
-                <span className={styles.tokenCount}>{profile.tokens}</span>
-                <span className={styles.tokenLabel}>
-                  {profile.tokens === 1 ? 'token disponible' : 'tokens disponibles'}
-                </span>
-              </div>
-              {profile.tokens > 0 ? (
-                <button
-                  type="button"
-                  className={styles.redeemBtn}
-                  onClick={openTokenModal}
-                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
-                >
-                  <span>Agendar Clase Extra</span>
-                  <ArrowRight size={16} />
-                </button>
-              ) : (
-                <p className={styles.empty}>
-                  Cuando reagendes una clase con anticipación, tu token aparecerá aquí para agendar tu sesión de reposición.
-                </p>
-              )}
-            </section>
-
-            {profile.teacherId && (
-              <section className={styles.card} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                <div>
-                  <h3 className={styles.sectionTitle} style={{ fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <Star size={16} color="var(--accent-amber)" />
-                    <span>Calificar a {profile.teacherName ?? 'tu Profesor'}</span>
-                  </h3>
-                  <p className={styles.empty}>
-                    Tu opinión nos ayuda a mejorar la experiencia de aprendizaje. ¿Cómo te has sentido en tus clases?
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  className={styles.secondaryActionBtn}
-                  style={{ marginTop: '1rem' }}
-                  onClick={openRateModal}
-                >
-                  <Star size={16} />
-                  <span>Dejar una Calificación</span>
-                </button>
-              </section>
+          {/* === Tokens de Reposición === */}
+          <section className={styles.card}>
+            <h3 className={styles.sectionTitle} style={{ fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <Award size={16} color="var(--accent-amber)" />
+              <span>Tokens de Reposición</span>
+            </h3>
+            <div className={styles.tokenBalance}>
+              <span className={styles.tokenCount}>{profile.tokens}</span>
+              <span className={styles.tokenLabel}>
+                {profile.tokens === 1 ? 'token disponible' : 'tokens disponibles'}
+              </span>
+            </div>
+            {profile.tokens > 0 ? (
+              <button
+                type="button"
+                className={styles.redeemBtn}
+                onClick={openTokenModal}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
+              >
+                <span>Agendar Clase Extra</span>
+                <ArrowRight size={16} />
+              </button>
+            ) : (
+              <p className={styles.empty}>
+                Cuando reagendes una clase con anticipación, tu token aparecerá aquí para agendar tu sesión de reposición.
+              </p>
             )}
-          </div>
+          </section>
         </>
       )}
     </StudentAppShell>

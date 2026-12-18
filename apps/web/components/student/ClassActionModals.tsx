@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Award, Calendar, Share, Smartphone, Star, X } from 'lucide-react'
+import { Award, Calendar, FileText, Share, Smartphone, Star, X } from 'lucide-react'
 import styles from '@/styles/StudentDashboard.module.css'
 import { useStudentPortal } from '@/context/StudentPortalContext'
 import { DAYS_SHORT, HOURS, buildCalendarDays } from '@/lib/student-portal-helpers'
@@ -20,6 +20,10 @@ export function ClassActionModals() {
     showRateModal,
     setShowRateModal,
     submitTeacherRating,
+    showTeacherNotesModal,
+    setShowTeacherNotesModal,
+    teacherNotes,
+    teacherNotesLoading,
     showIosInstallModal,
     setShowIosInstallModal,
   } = useStudentPortal()
@@ -142,9 +146,19 @@ export function ClassActionModals() {
             <p className={styles.modalSub}>
               Estos son los espacios que tu profesor tiene habitualmente. Comenta con soporte si deseas hacer un cambio fijo.
             </p>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '0.65rem 1.5rem 0', fontSize: '0.78rem', color: 'var(--text-secondary)', flexWrap: 'wrap' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                <span style={{ width: 12, height: 12, borderRadius: 3, background: 'rgba(124, 58, 237, 0.35)', border: '1px solid rgba(124, 58, 237, 0.65)', display: 'inline-block' }} />
+                Disponible
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                <span style={{ width: 12, height: 12, borderRadius: 3, background: 'var(--surface-2)', border: '1px solid var(--surface-border)', display: 'inline-block' }} />
+                No disponible
+              </span>
+            </div>
             <div className={styles.availGridWeekly}>
               <div className={styles.availDayRow}>
-                <div />
+                <span className={styles.availHourLabel} aria-hidden="true" />
                 {DAYS_SHORT.map((d) => (
                   <div key={d} className={styles.availDayLabel}>{d}</div>
                 ))}
@@ -152,14 +166,18 @@ export function ClassActionModals() {
               {HOURS.map((hour, r) => (
                 <div key={hour} className={styles.availDayRow}>
                   <span className={styles.availHourLabel}>{hour}</span>
-                  {DAYS_SHORT.map((_, c) => (
-                    <div
-                      key={c}
-                      className={`${styles.availCellWeekly} ${
-                        teacherAvail[r]?.[c === 0 ? 6 : c - 1] ? styles.availCellActive : ''
-                      }`}
-                    />
-                  ))}
+                  {DAYS_SHORT.map((dayName, c) => {
+                    const isAvailable = Boolean(teacherAvail[r]?.[c === 0 ? 6 : c - 1])
+                    return (
+                      <div
+                        key={c}
+                        title={`${dayName} ${hour}: ${isAvailable ? 'Disponible' : 'No disponible'}`}
+                        className={`${styles.availCellWeekly} ${
+                          isAvailable ? styles.availCellActive : ''
+                        }`}
+                      />
+                    )
+                  })}
                 </div>
               ))}
             </div>
@@ -182,15 +200,19 @@ export function ClassActionModals() {
             </div>
             <div className={styles.rateBody}>
               <p className={styles.rateTopic}>¿Qué tal tu experiencia general con tu profesor?</p>
-              <div className={styles.starsWrap}>
+              <div className={styles.starsWrap} role="radiogroup" aria-label="Calificación del profesor">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <span
+                  <button
+                    type="button"
                     key={star}
                     onClick={() => setTeacherRating(star)}
                     className={`${styles.star} ${teacherRating >= star ? styles.starActive : ''}`}
+                    aria-label={`${star} estrella${star > 1 ? 's' : ''}`}
+                    aria-pressed={teacherRating >= star}
+                    style={{ background: 'transparent', border: 'none', padding: '0 0.15rem', lineHeight: 1 }}
                   >
                     ★
-                  </span>
+                  </button>
                 ))}
               </div>
               <textarea
@@ -207,6 +229,98 @@ export function ClassActionModals() {
               >
                 {ratingLoading ? 'Enviando...' : 'Enviar Calificación'}
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* === Teacher Notes Modal === */}
+      {showTeacherNotesModal && profile && (
+        <div
+          className={styles.modalOverlay}
+          onClick={() => setShowTeacherNotesModal(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Notas del Profesor"
+        >
+          <div className={styles.modal} style={{ maxWidth: '600px' }} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeader}>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <FileText size={18} color="var(--accent-primary)" />
+                <span>Notas de {profile.teacherName || 'tu Profesor'}</span>
+              </span>
+              <button
+                type="button"
+                className={styles.modalClose}
+                onClick={() => setShowTeacherNotesModal(false)}
+                aria-label="Cerrar"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <p className={styles.modalSub}>
+              Observaciones y feedback que tu profesor ha registrado después de tus clases.
+            </p>
+            <div style={{ padding: '1rem 1.5rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '0.85rem', overflowY: 'auto' }}>
+              {teacherNotesLoading && <div className="spinner" />}
+              {!teacherNotesLoading && teacherNotes.length === 0 && (
+                <div
+                  style={{
+                    padding: '1.5rem',
+                    borderRadius: '14px',
+                    background: 'var(--surface-2)',
+                    border: '1px solid var(--surface-border)',
+                    textAlign: 'center',
+                    color: 'var(--text-secondary)',
+                    fontSize: '0.9rem',
+                    lineHeight: 1.5,
+                  }}
+                >
+                  Aún no hay notas registradas por tu profesor. Después de cada sesión verás aquí su feedback y recomendaciones.
+                </div>
+              )}
+              {!teacherNotesLoading &&
+                teacherNotes.map((item) => (
+                  <article
+                    key={item.id}
+                    style={{
+                      padding: '1rem 1.15rem',
+                      borderRadius: '14px',
+                      background: 'var(--surface-2)',
+                      border: '1px solid var(--surface-border)',
+                      borderLeft: '3px solid var(--accent-primary)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.45rem',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+                      <strong style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
+                        {item.sessionName}
+                      </strong>
+                      {item.date && (
+                        <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+                          {new Date(item.date).toLocaleDateString('es-CO', {
+                            day: 'numeric',
+                            month: 'short',
+                            year: 'numeric',
+                          })}
+                        </span>
+                      )}
+                    </div>
+                    <p
+                      style={{
+                        margin: 0,
+                        fontSize: '0.9rem',
+                        lineHeight: 1.6,
+                        color: 'var(--text-secondary)',
+                        whiteSpace: 'pre-wrap',
+                      }}
+                    >
+                      {item.notes}
+                    </p>
+                  </article>
+                ))}
             </div>
           </div>
         </div>

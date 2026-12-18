@@ -55,10 +55,34 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const currentMastery = masteryMap[topicOrder] || { tier: 0, lastTrainedAt: '' };
     const now = new Date();
 
+    // Check normalized student_topic_progress table too so we never downgrade a higher persisted tier
+    const studentTopicKey = `${studentId}_${topicOrder}`;
+    const { data: existingProgressList } = await supabase
+      .from('student_topic_progress')
+      .select('id, Notes, Status')
+      .eq('Student + Topic', studentTopicKey);
+
+    let persistedTier = currentMastery.tier || 0;
+    let persistedStreak = currentMastery.streak || 0;
+    const statusTierMap: Record<string, number> = { Bronze: 1, Silver: 2, Gold: 3, Diamond: 4, Platinum: 5 };
+    if (existingProgressList && existingProgressList.length > 0) {
+      for (const row of existingProgressList) {
+        const stTier = statusTierMap[String(row.Status || '')] || 0;
+        if (stTier > persistedTier) persistedTier = stTier;
+        if (row.Notes) {
+          try {
+            const parsed = JSON.parse(row.Notes);
+            if (typeof parsed.tier === 'number' && parsed.tier > persistedTier) persistedTier = parsed.tier;
+            if (typeof parsed.streak === 'number' && parsed.streak > persistedStreak) persistedStreak = parsed.streak;
+          } catch {}
+        }
+      }
+    }
+
     // Determine target tier based on streak or explicitly requested tier
-    let targetTier = currentMastery.tier;
+    let targetTier = persistedTier;
     if (requestedTier !== undefined) {
-      targetTier = Math.max(currentMastery.tier, requestedTier);
+      targetTier = Math.max(persistedTier, requestedTier);
     } else if (streak !== undefined) {
       if (streak >= 25) targetTier = Math.max(targetTier, 5); // Platinum
       else if (streak >= 20) targetTier = Math.max(targetTier, 4); // Diamond
@@ -67,10 +91,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       else if (streak >= 5) targetTier = Math.max(targetTier, 1); // Bronze
     } else {
       // Solo promover a Rango 1 (Bronze) en el primer repaso; los rangos 2+ requieren racha
-      if (currentMastery.tier === 0) {
+      if (persistedTier === 0) {
         targetTier = 1;
       } else {
-        targetTier = currentMastery.tier;
+        targetTier = persistedTier;
       }
     }
 
@@ -79,7 +103,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     masteryMap[topicOrder] = {
       tier: targetTier,
       tierName,
-      streak: Math.max(streak || 0, currentMastery.streak || 0),
+      streak: Math.max(streak || 0, persistedStreak),
       lastTrainedAt: now.toISOString()
     };
 
@@ -89,7 +113,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     await supabase.from('students').update({ Notes: updatedNotes }).eq('id', studentId);
 
     // 2. Dual-write to normalized public.student_topic_progress sin duplicados
-    const studentTopicKey = `${studentId}_${topicOrder}`;
     const progressPayload = {
       'Student + Topic': studentTopicKey,
       'Student': studentId,
@@ -103,12 +126,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         lastTrainedAt: now.toISOString()
       })
     };
-
-    // Check existing records in student_topic_progress and deduplicate
-    const { data: existingProgressList } = await supabase
-      .from('student_topic_progress')
-      .select('id')
-      .eq('Student + Topic', studentTopicKey);
 
     if (existingProgressList && existingProgressList.length > 0) {
       await supabase

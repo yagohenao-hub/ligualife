@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react'
 import Head from 'next/head'
+import Link from 'next/link'
+import { ThemeToggle } from '@/components/ThemeToggle'
 
 interface ChecklistItem {
   id: string
@@ -573,12 +575,13 @@ export default function LaunchChecklistPage() {
   const doneCount = allItems.filter(i => checked[i.id]).length
   const globalPct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0
 
-  const allCollapsed = CHECKLIST_BLOCKS.every(b => collapsedBlocks[b.id])
+  const allCollapsed = CHECKLIST_BLOCKS.every(b => collapsedBlocks[b.id]) && Boolean(collapsedBlocks['b6'])
   const toggleAllBlocks = () => {
     const next: Record<string, boolean> = {}
     CHECKLIST_BLOCKS.forEach(b => {
       next[b.id] = !allCollapsed
     })
+    next['b6'] = !allCollapsed
     setCollapsedBlocks(next)
   }
 
@@ -601,6 +604,10 @@ export default function LaunchChecklistPage() {
             </div>
 
             <div className="topbar-actions">
+              <Link href="/admin" className="btn" style={{ textDecoration: 'none' }}>
+                ← Admin
+              </Link>
+              <ThemeToggle compact />
               <span
                 className="sync-pill"
                 title={
@@ -612,17 +619,17 @@ export default function LaunchChecklistPage() {
                 {isCloudSynced === null
                   ? '⏳ Conectando...'
                   : isCloudSynced
-                  ? '🟢 Sync en vivo (Nube)'
-                  : '🟡 Guardado local'}
+                  ? '🟢 Nube'
+                  : '🟡 Local'}
               </span>
               <button type="button" className="btn" onClick={toggleAllBlocks}>
-                {allCollapsed ? '↓ Expandir todo' : '↑ Plegar todo'}
+                {allCollapsed ? '↓ Expandir' : '↑ Plegar'}
               </button>
-              <button type="button" className="btn" onClick={handleReset}>
+              <button type="button" className="btn btn-danger" onClick={handleReset}>
                 ↺ Reiniciar
               </button>
               <button type="button" className="btn btn-primary" onClick={handleCopyNotion}>
-                📋 Copiar para Notion
+                📋 Copiar
               </button>
             </div>
           </div>
@@ -878,8 +885,9 @@ export default function LaunchChecklistPage() {
           })}
 
           {/* Bloque 6: Cronograma Semanal */}
+          {(blockFilter === 'ALL' || blockFilter === 'b6') && (
           <section className="block-card">
-            <div className="block-header" style={{ cursor: 'default' }}>
+            <div className="block-header" style={{ cursor: 'pointer' }} onClick={() => setCollapsedBlocks(prev => ({ ...prev, b6: !prev.b6 }))}>
               <div className="block-header-left">
                 <div
                   className="block-icon"
@@ -892,7 +900,9 @@ export default function LaunchChecklistPage() {
                   <p>Sincronización en paralelo de Producto y Flujo de Caja hasta el lanzamiento v1.0</p>
                 </div>
               </div>
+              <span className="chev">{collapsedBlocks['b6'] ? '▸' : '▾'}</span>
             </div>
+            {!collapsedBlocks['b6'] && (
             <div className="table-scroll">
               <table className="roadmap-table">
                 <thead>
@@ -928,7 +938,9 @@ export default function LaunchChecklistPage() {
                 </tbody>
               </table>
             </div>
+            )}
           </section>
+          )}
         </main>
 
         {toast && <div className="toast">{toast}</div>}
@@ -1392,6 +1404,100 @@ export default function LaunchChecklistPage() {
           border-radius: 10px;
           box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
           z-index: 200;
+        }
+        .btn-danger {
+          color: #fda4af;
+          border-color: rgba(244, 63, 94, 0.35);
+          background: rgba(244, 63, 94, 0.10);
+        }
+        .table-scroll {
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          background: linear-gradient(to right, transparent 92%, rgba(6, 182, 212, 0.14));
+        }
+        :global([data-theme="light"]) .ll-checklist-root {
+          background-color: #E8EDF7;
+          background-image: linear-gradient(175deg, #EEF2FB 0%, #E8EDF7 55%, #DFE7F5 100%);
+          color: #0F172A;
+        }
+        :global([data-theme="light"]) .topbar {
+          background: rgba(255, 255, 255, 0.9);
+          border-bottom-color: rgba(15, 23, 42, 0.1);
+        }
+        :global([data-theme="light"]) .brand h1,
+        :global([data-theme="light"]) .hero h2,
+        :global([data-theme="light"]) .block-title h3,
+        :global([data-theme="light"]) .item-title,
+        :global([data-theme="light"]) .milestone-card .val,
+        :global([data-theme="light"]) .day-card h4 {
+          color: #0F172A;
+        }
+        :global([data-theme="light"]) .brand span,
+        :global([data-theme="light"]) .hero p,
+        :global([data-theme="light"]) .block-title p,
+        :global([data-theme="light"]) .item-detail,
+        :global([data-theme="light"]) .milestone-card .sub,
+        :global([data-theme="light"]) .roadmap-table td,
+        :global([data-theme="light"]) .day-card ul {
+          color: #475569;
+        }
+        :global([data-theme="light"]) .milestone-card,
+        :global([data-theme="light"]) .progress-card,
+        :global([data-theme="light"]) .block-card {
+          background: rgba(255, 255, 255, 0.94);
+          border-color: rgba(15, 23, 42, 0.12);
+          box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+        :global([data-theme="light"]) .btn,
+        :global([data-theme="light"]) .sync-pill,
+        :global([data-theme="light"]) .pill {
+          background: #F1F5F9;
+          border-color: rgba(15, 23, 42, 0.16);
+          color: #0F172A;
+        }
+        :global([data-theme="light"]) .btn-primary {
+          background: linear-gradient(135deg, #6d28d9, #7c3aed);
+          color: #FFFFFF;
+        }
+        :global([data-theme="light"]) .btn-danger {
+          color: #BE123C;
+          border-color: rgba(190, 18, 60, 0.35);
+          background: rgba(225, 29, 72, 0.08);
+        }
+        :global([data-theme="light"]) .item-row {
+          background: #F8FAFC;
+          border-color: rgba(15, 23, 42, 0.08);
+        }
+        :global([data-theme="light"]) .roadmap-table th {
+          background: #F1F5F9;
+          color: #334155;
+          border-bottom-color: rgba(15, 23, 42, 0.12);
+        }
+        :global([data-theme="light"]) .roadmap-table td strong {
+          color: #0F172A !important;
+        }
+        @media (max-width: 640px) {
+          .topbar {
+            padding: 0.6rem 0.85rem;
+          }
+          .topbar-inner {
+            gap: 0.5rem;
+          }
+          .topbar-actions {
+            gap: 0.35rem;
+          }
+          .btn,
+          .sync-pill {
+            padding: 0.36rem 0.6rem;
+            font-size: 0.74rem;
+          }
+          .note-btn {
+            min-height: 36px;
+            padding: 0.35rem 0.65rem;
+          }
+          .item-row {
+            margin-left: 0 !important;
+          }
         }
         @media (max-width: 960px) {
           .milestones-grid,

@@ -129,7 +129,12 @@ export default function StudentRegistration() {
       if (data.pin) setGeneratedPin(data.pin)
       setStep(5) // Success step
     } catch (err: any) {
-      setError(err.message)
+      const msg = String(err?.message || '')
+      if (!msg || /fetch failed|network|failed to fetch/i.test(msg)) {
+        setError('No pudimos conectar con el servidor. Verifica tu conexión e intenta de nuevo.')
+      } else {
+        setError(msg)
+      }
     } finally {
       setLoading(false)
     }
@@ -171,7 +176,7 @@ export default function StudentRegistration() {
           <Link
             href="/login"
             style={{
-              color: 'var(--brand-cyan, #1AC1E7)',
+              color: 'var(--accent-primary)',
               textDecoration: 'none',
               fontSize: '0.84rem',
               fontWeight: 700
@@ -198,8 +203,10 @@ export default function StudentRegistration() {
             <p className={styles.subtitle}>Comencemos configurando tu perfil.</p>
             
             <div className={styles.formGroup}>
-              <label className={styles.label}>Nombre completo</label>
+              <label htmlFor="student-fullname" className={styles.label}>Nombre completo</label>
               <input 
+                id="student-fullname"
+                name="fullName"
                 className={styles.input}
                 value={formData.fullName}
                 onChange={e => setFormData({...formData, fullName: e.target.value})}
@@ -207,13 +214,15 @@ export default function StudentRegistration() {
                 required
               />
               {formData.fullName && formData.fullName.trim().split(/\s+/).length < 2 && (
-                <p style={{ color: '#ef4444', fontSize: '0.7rem', marginTop: '0.25rem' }}>Ingresa al menos dos nombres</p>
+                <p style={{ color: 'var(--accent-red)', fontSize: '0.75rem', marginTop: '0.25rem' }}>Ingresa al menos nombre y apellido</p>
               )}
             </div>
             
             <div className={styles.formGroup}>
-              <label className={styles.label}>Correo Electrónico</label>
+              <label htmlFor="student-email" className={styles.label}>Correo Electrónico</label>
               <input 
+                id="student-email"
+                name="email"
                 className={styles.input}
                 type="email"
                 value={formData.email}
@@ -222,10 +231,12 @@ export default function StudentRegistration() {
               />
             </div>
 
-            <div style={{ display: 'flex', gap: '1rem' }}>
-              <div className={styles.formGroup} style={{ flex: 1 }}>
-                <label className={styles.label}>País de Residencia</label>
+            <div className={styles.formRow}>
+              <div className={styles.formGroup}>
+                <label htmlFor="student-country" className={styles.label}>País de Residencia</label>
                 <select 
+                  id="student-country"
+                  name="country"
                   className={`${styles.input} ${styles.selectInput}`}
                   value={formData.country}
                   onChange={e => {
@@ -243,15 +254,20 @@ export default function StudentRegistration() {
                 </select>
               </div>
 
-              <div className={styles.formGroup} style={{ flex: 2 }}>
-                <label className={styles.label}>WhatsApp</label>
+              <div className={styles.formGroup}>
+                <label htmlFor="student-phone" className={styles.label}>WhatsApp</label>
                 <div className={styles.phoneWrapper}>
                   <input 
+                    id="student-phone-code"
+                    name="phoneCode"
+                    aria-label="Código de país"
                     className={`${styles.input} ${styles.codeTyped}`}
                     value={formData.phoneCode}
                     onChange={e => setFormData({...formData, phoneCode: e.target.value})}
                   />
                   <input 
+                    id="student-phone"
+                    name="phoneNumber"
                     className={styles.input}
                     style={{ flex: 1 }}
                     type="tel"
@@ -264,9 +280,9 @@ export default function StudentRegistration() {
             </div>
 
             <div className={styles.formGroup}>
-              <label className={styles.label}>Rango de Edad</label>
-              <div style={{ display: 'flex', gap: '1rem' }}>
-                <label className={`${styles.radioLabel} ${formData.ageRange === '4-13' ? styles.radioLabelActive : ''}`} style={{ flex: 1 }}>
+              <span className={styles.label}>Rango de Edad</span>
+              <div className={styles.ageGrid}>
+                <label className={`${styles.radioLabel} ${formData.ageRange === '4-13' ? styles.radioLabelActive : ''}`}>
                   <input 
                     type="radio" 
                     name="ageRange" 
@@ -276,7 +292,7 @@ export default function StudentRegistration() {
                   />
                   Niños (4-13 años)
                 </label>
-                <label className={`${styles.radioLabel} ${formData.ageRange === '14+' ? styles.radioLabelActive : ''}`} style={{ flex: 1 }}>
+                <label className={`${styles.radioLabel} ${formData.ageRange === '14+' ? styles.radioLabelActive : ''}`}>
                   <input 
                     type="radio" 
                     name="ageRange" 
@@ -290,15 +306,17 @@ export default function StudentRegistration() {
             </div>
 
             <div className={styles.formGroup} style={{ marginTop: '1rem' }}>
-              <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', cursor: 'pointer', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+              <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', cursor: 'pointer', fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 <input 
+                  id="student-accept-terms"
+                  name="acceptTerms"
                   type="checkbox" 
                   checked={formData.acceptTerms}
                   onChange={e => setFormData({...formData, acceptTerms: e.target.checked})}
-                  style={{ marginTop: '0.2rem', width: '16px', height: '16px', accentColor: '#10b981' }}
+                  style={{ marginTop: '0.2rem', width: '16px', height: '16px', flexShrink: 0, accentColor: 'var(--accent-primary)' }}
                 />
                 <span>
-                  He leído y acepto los <a href="/terms" target="_blank" style={{ color: '#10b981', textDecoration: 'underline' }}>Términos de Servicio</a> y la <a href="/privacy" target="_blank" style={{ color: '#10b981', textDecoration: 'underline' }}>Política de Privacidad</a> (incluyendo el tratamiento de datos para el uso de WhatsApp e Inteligencia Artificial).
+                  He leído y acepto los <a href="/terms" target="_blank" className={styles.legalLink}>Términos de Servicio</a> y la <a href="/privacy" target="_blank" className={styles.legalLink}>Política de Privacidad</a> (incluyendo el tratamiento de datos para el uso de WhatsApp e Inteligencia Artificial).
                 </span>
               </label>
             </div>

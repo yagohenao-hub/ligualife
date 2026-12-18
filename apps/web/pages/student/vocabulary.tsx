@@ -66,13 +66,19 @@ const CATEGORIES: CategoryConfig[] = [
   }
 ];
 
+// Feature flag: la exploración/activación manual del banco de palabras queda guardada para funciones a futuro.
+// El core de ejercicios (Trivia, Repaso, Lectura, Conector, Resumen) se alimenta del banco por detrás.
+const ENABLE_VOCAB_BANK_EXPLORER = false;
+
 export default function VocabularyHubPage() {
   const router = useRouter();
   const [activeCategory, setActiveCategory] = useState<VocabCategory>('time_words');
   const [selectedLevel, setSelectedLevel] = useState<CefrLevel>('A1');
 
-  // Vista unificada: Explorar (Cuadrícula/Tarjetas), Trivia Infinita (escala por racha), o Conector Semántico
-  const [activeView, setActiveView] = useState<'explore' | 'trivia' | 'linker'>('explore');
+  // Vista activa: Trivia Infinita (default cuando el banco manual está oculto) o Conector Semántico
+  const [activeView, setActiveView] = useState<'explore' | 'trivia' | 'linker'>(
+    ENABLE_VOCAB_BANK_EXPLORER ? 'explore' : 'trivia'
+  );
   const [exploreLayout, setExploreLayout] = useState<'grid' | 'swiper'>('grid');
 
   const [words, setWords] = useState<VocabularyWordItem[]>(() =>
@@ -212,24 +218,26 @@ export default function VocabularyHubPage() {
           )}
         </section>
 
-        {/* ── FILA ÚNICA UNIFICADA DE 5 MODOS DE PRÁCTICA ── */}
+        {/* ── FILA ÚNICA UNIFICADA DE MODOS DE PRÁCTICA ── */}
         <nav className={styles.modeStrip} aria-label="Modos de práctica">
-          <button
-            type="button"
-            className={`${styles.modeBtn} ${activeView === 'explore' ? styles.modeBtnActive : ''}`}
-            onClick={() => setActiveView('explore')}
-          >
-            <span
-              className={styles.modeBtnIcon}
-              style={{ background: 'rgba(26, 193, 231, 0.16)', color: 'var(--brand-cyan, #1AC1E7)' }}
+          {ENABLE_VOCAB_BANK_EXPLORER && (
+            <button
+              type="button"
+              className={`${styles.modeBtn} ${activeView === 'explore' ? styles.modeBtnActive : ''}`}
+              onClick={() => setActiveView('explore')}
             >
-              <Layers size={18} />
-            </span>
-            <span>
-              <span className={styles.modeBtnTitle}>Explorar Banco</span>
-              <span className={styles.modeBtnSub}>Cuadrícula &amp; Tarjetas</span>
-            </span>
-          </button>
+              <span
+                className={styles.modeBtnIcon}
+                style={{ background: 'rgba(26, 193, 231, 0.16)', color: 'var(--brand-cyan, #1AC1E7)' }}
+              >
+                <Layers size={18} />
+              </span>
+              <span>
+                <span className={styles.modeBtnTitle}>Explorar Banco</span>
+                <span className={styles.modeBtnSub}>Cuadrícula &amp; Tarjetas</span>
+              </span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -301,7 +309,7 @@ export default function VocabularyHubPage() {
         </nav>
 
         {/* ── ÁREA DE PRÁCTICA ACTIVA ── */}
-        {activeView === 'explore' && (
+        {ENABLE_VOCAB_BANK_EXPLORER && activeView === 'explore' && (
           <div>
             <div className={styles.subViewBar}>
               <div className={styles.subViewSegmented} role="group" aria-label="Vista de exploración">
@@ -385,6 +393,7 @@ export default function VocabularyHubPage() {
           category={activeCategory}
           categoryTitle={currentCategoryConfig.title}
           level={selectedLevel}
+          words={words}
         />
       </div>
     </StudentAppShell>

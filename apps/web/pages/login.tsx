@@ -85,7 +85,7 @@ export default function DirectLoginPage() {
             <Link 
               href="/register/student"
               style={{
-                color: 'var(--brand-cyan, #1AC1E7)',
+                color: 'var(--accent-primary)',
                 fontSize: '0.85rem',
                 textDecoration: 'none',
                 fontWeight: 700

@@ -6,39 +6,54 @@ import styles from '@/styles/Flashcard.module.css'
 
 interface FlashcardViewerProps {
   pack?: FlashcardPack
+  packs?: FlashcardPack[]
 }
 
-export function FlashcardViewer({ pack: customPack }: FlashcardViewerProps) {
-  const [packsList, setPacksList] = useState<FlashcardPack[]>([])
+export function FlashcardViewer({ pack: customPack, packs: providedPacks }: FlashcardViewerProps) {
+  const [packsList, setPacksList] = useState<FlashcardPack[]>(providedPacks || [])
   const [activePack, setActivePack] = useState<FlashcardPack | null>(customPack || null)
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isFlipped, setIsFlipped] = useState(false)
   const [showTranslation, setShowTranslation] = useState(false)
   const [mode, setMode] = useState<'cards' | 'scene'>('cards')
   const [masteredIds, setMasteredIds] = useState<Set<string>>(new Set())
+  const [imgFailed, setImgFailed] = useState(false)
 
   useEffect(() => {
-    const list = getAllFlashcardPacks()
-    setPacksList(list)
+    if (providedPacks && providedPacks.length > 0) {
+      setPacksList(providedPacks)
+    } else {
+      const list = getAllFlashcardPacks()
+      setPacksList(list)
+    }
+  }, [providedPacks])
+
+  useEffect(() => {
     if (customPack) {
       setActivePack(customPack)
       setCurrentIndex(0)
       setIsFlipped(false)
       setShowTranslation(false)
-    } else if (list.length > 0 && !activePack) {
+      setImgFailed(false)
+      return
+    }
+    const list = getAllFlashcardPacks()
+    setPacksList(list)
+    if (list.length > 0 && !activePack) {
       setActivePack(list[0])
     }
-
     fetchFlashcardPacksFromServer().then(fresh => {
       if (fresh && fresh.length > 0) {
         setPacksList(fresh)
-        if (!customPack) {
-          const currentInFresh = fresh.find(p => p.id === (activePack?.id || list[0]?.id))
-          if (currentInFresh) setActivePack(currentInFresh)
-        }
+        const currentInFresh = fresh.find(p => p.id === (activePack?.id || list[0]?.id))
+        if (currentInFresh) setActivePack(currentInFresh)
       }
     })
   }, [customPack])
+
+  useEffect(() => {
+    setImgFailed(false)
+  }, [currentIndex, activePack?.id])
 
   if (!activePack || activePack.cards.length === 0) {
     return (
@@ -112,27 +127,31 @@ export function FlashcardViewer({ pack: customPack }: FlashcardViewerProps) {
   return (
     <div style={{ width: '100%', maxWidth: '900px', margin: '0 auto' }}>
       {/* Header Controls: Pack Switcher & Mode Toggle */}
-      <div 
+      <div
+        className={styles.packHeaderCard}
         style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          background: 'rgba(18, 18, 24, 0.95)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-          padding: '1rem 1.5rem',
+          background: 'var(--surface-1)',
+          border: '1px solid var(--surface-border)',
+          padding: '1rem 1.25rem',
           borderRadius: '16px',
-          marginBottom: '1.5rem',
+          marginBottom: '1.25rem',
           flexWrap: 'wrap',
-          gap: '1rem'
+          gap: '0.85rem',
+          boxShadow: 'var(--clay-sm)',
+          minWidth: 0,
         }}
       >
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
+        <div style={{ width: '100%', minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap', minWidth: 0 }}>
+            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
               {activePack.title}
             </h3>
             {packsList.length > 1 && (
               <select
+                aria-label="Seleccionar pack de flashcards"
                 value={activePack.id}
                 onChange={e => {
                   const found = packsList.find(p => p.id === e.target.value)
@@ -143,24 +162,27 @@ export function FlashcardViewer({ pack: customPack }: FlashcardViewerProps) {
                   }
                 }}
                 style={{
-                  background: 'rgba(124, 58, 237, 0.15)',
-                  border: '1px solid rgba(124, 58, 237, 0.4)',
-                  color: '#c4b5fd',
+                  background: 'var(--surface-2)',
+                  border: '1px solid var(--surface-border)',
+                  color: 'var(--accent-purple)',
                   fontWeight: 700,
-                  fontSize: '0.8rem',
-                  padding: '0.3rem 0.7rem',
-                  borderRadius: '8px',
+                  fontSize: '0.82rem',
+                  padding: '0.45rem 0.75rem',
+                  borderRadius: '10px',
                   outline: 'none',
-                  cursor: 'pointer'
+                  cursor: 'pointer',
+                  maxWidth: '100%',
+                  width: 'min(100%, 340px)',
+                  minWidth: 0,
                 }}
               >
                 {FLASHCARD_CATEGORIES.map(category => {
                   const catPacks = packsList.filter(p => p.category === category)
                   if (catPacks.length === 0) return null
                   return (
-                    <optgroup key={category} label={category} style={{ background: '#1c1b29', color: '#c4b5fd', fontWeight: 700 }}>
+                    <optgroup key={category} label={category}>
                       {catPacks.map(p => (
-                        <option key={p.id} value={p.id} style={{ background: '#121218', color: '#fff', fontWeight: 500 }}>
+                        <option key={p.id} value={p.id}>
                           {p.title}
                         </option>
                       ))}
@@ -170,12 +192,10 @@ export function FlashcardViewer({ pack: customPack }: FlashcardViewerProps) {
               </select>
             )}
           </div>
-          <p style={{ fontSize: '0.825rem', color: '#9ca3af', margin: '0.3rem 0 0 0' }}>
+          <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', margin: '0.35rem 0 0 0' }}>
             {activePack.subtitle}
           </p>
         </div>
-
-        {/* Mode Switcher Buttons — Oculto temporalmente */}
       </div>
 
       {mode === 'scene' ? (
@@ -183,40 +203,29 @@ export function FlashcardViewer({ pack: customPack }: FlashcardViewerProps) {
       ) : (
         <div>
           {/* Card Progress Tracker */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-            <span style={{ fontSize: '0.85rem', color: '#a1a1aa', fontWeight: 600 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.6rem', marginBottom: '1rem' }}>
+            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 700 }}>
               Tarjeta {currentIndex + 1} de {totalCards}
             </span>
 
-            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
               <button
+                type="button"
                 onClick={() => toggleMastered(currentCard.id)}
-                style={{
-                  background: masteredIds.has(currentCard.id) ? 'rgba(16, 185, 129, 0.2)' : 'rgba(255, 255, 255, 0.06)',
-                  border: masteredIds.has(currentCard.id) ? '1px solid #10b981' : '1px solid rgba(255, 255, 255, 0.15)',
-                  color: masteredIds.has(currentCard.id) ? '#34d399' : '#a1a1aa',
-                  padding: '0.35rem 0.8rem',
-                  borderRadius: '999px',
-                  fontSize: '0.75rem',
-                  fontWeight: 700,
-                  cursor: 'pointer'
-                }}
+                className={styles.controlPillBtn}
+                style={masteredIds.has(currentCard.id) ? {
+                  background: 'rgba(16, 185, 129, 0.16)',
+                  borderColor: 'var(--accent-emerald)',
+                  color: 'var(--accent-emerald)',
+                } : undefined}
               >
-                {masteredIds.has(currentCard.id) ? '✓ Dominada' : '⭐ Marcar como Dominada'}
+                {masteredIds.has(currentCard.id) ? '✓ Dominada' : '⭐ Dominada'}
               </button>
 
               <button
+                type="button"
                 onClick={handleShuffle}
-                style={{
-                  background: 'rgba(255, 255, 255, 0.06)',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  color: '#d4d4d8',
-                  padding: '0.35rem 0.8rem',
-                  borderRadius: '999px',
-                  fontSize: '0.75rem',
-                  fontWeight: 600,
-                  cursor: 'pointer'
-                }}
+                className={styles.controlPillBtn}
               >
                 🔀 Mezclar
               </button>
@@ -231,11 +240,21 @@ export function FlashcardViewer({ pack: customPack }: FlashcardViewerProps) {
             >
               {/* FRONT OF CARD (IMAGE WITH SUPERIMPOSED WORD & AUDIO BUTTON) */}
               <div className={`${styles.cardFace} ${styles.cardFront}`}>
-                <img
-                  src={currentCard.imageSrc}
-                  alt={currentCard.word}
-                  className={styles.cardFrontImage}
-                />
+                {currentCard.imageSrc && !imgFailed ? (
+                  <img
+                    src={currentCard.imageSrc}
+                    alt={currentCard.word}
+                    className={styles.cardFrontImage}
+                    onError={() => setImgFailed(true)}
+                  />
+                ) : (
+                  <div className={styles.cardFallbackCanvas}>
+                    <span className={styles.cardFallbackKicker}>{activePack.level || 'B2'} · {activePack.category || 'Vocabulario'}</span>
+                    <div className={styles.cardFallbackWord}>{currentCard.word}</div>
+                    {currentCard.ipa && <div className={styles.cardFallbackIpa}>{currentCard.ipa}</div>}
+                    <p className={styles.cardFallbackHint}>{activePack.title}</p>
+                  </div>
+                )}
 
                 {/* Superimposed Word & Audio Pronunciation Button */}
                 <div className={styles.cardFrontOverlayBadge}>
@@ -298,60 +317,35 @@ export function FlashcardViewer({ pack: customPack }: FlashcardViewerProps) {
                 </div>
 
                 <div className={styles.cardBackFooter}>
-                  <span>Pack: {activePack.category}</span>
-                  <span>🔄 Haz clic para volver al frente</span>
+                  <span>Pack: {activePack.title}</span>
+                  <span>🔄 Haz clic para volver</span>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Card Navigation Footer */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1.5rem', marginTop: '1.75rem' }}>
+          <div className={styles.navFooter}>
             <button
+              type="button"
               onClick={handlePrev}
-              style={{
-                background: 'rgba(255, 255, 255, 0.08)',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
-                color: '#ffffff',
-                padding: '0.75rem 1.5rem',
-                borderRadius: '12px',
-                fontWeight: 700,
-                cursor: 'pointer',
-                fontSize: '0.9rem'
-              }}
+              className={styles.navSecondaryBtn}
             >
               ← Anterior
             </button>
 
             <button
+              type="button"
               onClick={() => setIsFlipped(!isFlipped)}
-              style={{
-                background: 'linear-gradient(135deg, #7c3aed, #2563eb)',
-                border: 'none',
-                color: '#ffffff',
-                padding: '0.75rem 1.75rem',
-                borderRadius: '12px',
-                fontWeight: 800,
-                cursor: 'pointer',
-                boxShadow: '0 4px 14px rgba(124, 58, 237, 0.4)',
-                fontSize: '0.9rem'
-              }}
+              className={styles.navPrimaryBtn}
             >
-              🔄 Voltear Tarjeta
+              🔄 Voltear
             </button>
 
             <button
+              type="button"
               onClick={handleNext}
-              style={{
-                background: 'rgba(255, 255, 255, 0.08)',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
-                color: '#ffffff',
-                padding: '0.75rem 1.5rem',
-                borderRadius: '12px',
-                fontWeight: 700,
-                cursor: 'pointer',
-                fontSize: '0.9rem'
-              }}
+              className={styles.navSecondaryBtn}
             >
               Siguiente →
             </button>

@@ -14,9 +14,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     const notes = record.fields['Notes'] as string | undefined
 
-    // Interests is a linked-record field — Airtable returns record IDs.
-    // Resolve them to readable names from the Interests table.
-    const rawInterests = (record.fields['Interests'] as string[]) ?? []
+    // Interests may be an array (Airtable linked records) or a comma-separated string (Supabase)
+    const rawField = record.fields['Interests']
+    const rawInterests: string[] = Array.isArray(rawField)
+      ? rawField.map((v) => String(v).trim()).filter(Boolean)
+      : typeof rawField === 'string'
+        ? rawField.split(',').map((v) => v.trim()).filter(Boolean)
+        : []
+
     let interestNames: string[] = []
     if (rawInterests.length > 0 && rawInterests[0].startsWith('rec')) {
       const resolved = await Promise.all(
@@ -41,14 +46,24 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       if (match) interests = match[1].trim()
     }
 
+    const rawVertical = record.fields['Vertical (Lookup)'] ?? record.fields['Vertical']
+    const vertical = Array.isArray(rawVertical)
+      ? (rawVertical[0] as string | undefined)
+      : typeof rawVertical === 'string'
+        ? rawVertical.trim() || undefined
+        : undefined
+
+    const rawProgress = record.fields['Student Topic Progress']
+    const progressIds = Array.isArray(rawProgress) ? (rawProgress as string[]) : []
+
     const student: Student = {
       id: record.id,
-      name: record.fields['Full Name'] as string,
+      name: (record.fields['Full Name'] ?? record.fields['FullName'] ?? record.fields['Name'] ?? 'Alumno') as string,
       level: (record.fields['Level'] as string) || undefined,
-      vertical: ((record.fields['Vertical (Lookup)'] as string[]) ?? [])[0] || undefined,
+      vertical,
       notes,
       interests,
-      progressIds: (record.fields['Student Topic Progress'] as string[]) ?? [],
+      progressIds,
     }
 
     return res.status(200).json(student)

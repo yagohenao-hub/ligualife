@@ -81,18 +81,20 @@ function statusColor(status: string) {
 }
 
 function getSSStatus(expiryDate: string | null): { label: string; color: string; bg: string; border: string } {
-  if (!expiryDate) return { label: 'Sin SS', color: '#f87171', bg: 'rgba(239,68,68,0.1)', border: 'rgba(239,68,68,0.3)' }
+  if (!expiryDate) return { label: 'Sin SS', color: '#dc2626', bg: 'rgba(239,68,68,0.12)', border: 'rgba(239,68,68,0.35)' }
   const today = new Date()
   today.setHours(0, 0, 0, 0)
-  const expiry = new Date(expiryDate)
+  const datePart = String(expiryDate).slice(0, 10)
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(datePart)
+  const expiry = match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : new Date(expiryDate)
   if (isNaN(expiry.getTime())) {
-    return { label: 'SS Registrada', color: '#fbbf24', bg: 'rgba(245,158,11,0.1)', border: 'rgba(245,158,11,0.3)' }
+    return { label: 'SS Registrada', color: '#d97706', bg: 'rgba(245,158,11,0.12)', border: 'rgba(245,158,11,0.35)' }
   }
   expiry.setHours(0, 0, 0, 0)
   const diffDays = Math.ceil((expiry.getTime() - today.getTime()) / (1000 * 60 * 60 * 24))
-  if (diffDays < 0) return { label: `Vencida ${expiry.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })}`, color: '#f87171', bg: 'rgba(239,68,68,0.1)', border: 'rgba(239,68,68,0.3)' }
-  if (diffDays <= 3) return { label: `Vence en ${diffDays}d`, color: '#fbbf24', bg: 'rgba(245,158,11,0.1)', border: 'rgba(245,158,11,0.3)' }
-  return { label: `OK · ${expiry.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })}`, color: '#4ade80', bg: 'rgba(34,197,94,0.08)', border: 'rgba(34,197,94,0.2)' }
+  if (diffDays < 0) return { label: `Vencida ${expiry.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })}`, color: '#dc2626', bg: 'rgba(239,68,68,0.12)', border: 'rgba(239,68,68,0.35)' }
+  if (diffDays <= 3) return { label: `Vence en ${diffDays}d`, color: '#d97706', bg: 'rgba(245,158,11,0.12)', border: 'rgba(245,158,11,0.35)' }
+  return { label: `OK · ${expiry.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })}`, color: '#059669', bg: 'rgba(16,185,129,0.12)', border: 'rgba(16,185,129,0.3)' }
 }
 
 // ─── Blank forms ─────────────────────────────────────────────────────────────
@@ -105,6 +107,15 @@ export default function AdminPage() {
   const [authed, setAuthed] = useState(false)
   const [pinInput, setPinInput] = useState('')
   const [pinError, setPinError] = useState('')
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem('lingualife_admin_authed') === '1') {
+        setAuthed(true)
+      }
+    } catch {}
+  }, [])
 
   const [tab, setTab] = useState<Tab>('overview')
   const [isDirectoryExpanded, setIsDirectoryExpanded] = useState(false)
@@ -217,9 +228,22 @@ export default function AdminPage() {
     if (pinInput === ADMIN_TOKEN) {
       setAuthed(true)
       setPinError('')
+      try { sessionStorage.setItem('lingualife_admin_authed', '1') } catch {}
     } else {
       setPinError('Acceso denegado. Token incorrecto.')
     }
+  }
+
+  function handleAdminLogout() {
+    setAuthed(false)
+    setPinInput('')
+    setMobileNavOpen(false)
+    try { sessionStorage.removeItem('lingualife_admin_authed') } catch {}
+  }
+
+  function selectTab(nextTab: Tab) {
+    setTab(nextTab)
+    setMobileNavOpen(false)
   }
 
   // ── Data loaders ────────────────────────────────────────────────────────────
@@ -684,17 +708,39 @@ export default function AdminPage() {
             </div>
             <h1 className={styles.loginTitle}>Panel Administrativo</h1>
             <p className={styles.loginSub}>LinguaLife Academia</p>
-            <input
-              className={styles.tokenInput}
-              type="password"
-              placeholder="Token de acceso"
-              value={pinInput}
-              onChange={e => setPinInput(e.target.value)}
-              onKeyDown={e => e.key === 'Enter' && handleAdminLogin()}
-            />
-            {pinError && <div className={styles.loginError}>{pinError}</div>}
-            <button className={styles.loginBtn} onClick={handleAdminLogin}>
-              Ingresar →
+            <form
+              onSubmit={e => { e.preventDefault(); handleAdminLogin() }}
+              style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}
+            >
+              <label htmlFor="admin-token-input" className="sr-only">Token de acceso</label>
+              <input
+                id="admin-token-input"
+                name="adminToken"
+                className={styles.tokenInput}
+                type="password"
+                autoComplete="current-password"
+                placeholder="Token de acceso"
+                value={pinInput}
+                onChange={e => setPinInput(e.target.value)}
+              />
+              {pinError && <div className={styles.loginError}>{pinError}</div>}
+              <button type="submit" className={styles.loginBtn}>
+                Ingresar →
+              </button>
+            </form>
+            <button
+              type="button"
+              onClick={() => router.push('/')}
+              style={{
+                marginTop: '1rem',
+                background: 'transparent',
+                border: 'none',
+                color: 'var(--text-secondary)',
+                fontSize: '0.84rem',
+                cursor: 'pointer',
+              }}
+            >
+              ← Volver al inicio
             </button>
           </div>
         </div>
@@ -711,12 +757,48 @@ export default function AdminPage() {
       </Head>
 
       <div className={styles.adminWrap}>
+        {/* ── Mobile Topbar (<= 900px) ── */}
+        <header className={styles.mobileTopbar}>
+          <button
+            type="button"
+            className={styles.mobileMenuBtn}
+            onClick={() => setMobileNavOpen(o => !o)}
+            aria-label={mobileNavOpen ? 'Cerrar menú' : 'Abrir menú de navegación'}
+            aria-expanded={mobileNavOpen}
+          >
+            {mobileNavOpen ? '✕' : '☰'}
+          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <LinguaLifeLogo size="sm" showText={false} />
+            <span className={styles.logoText}>Admin</span>
+          </div>
+          <ThemeToggle compact />
+        </header>
+
+        {mobileNavOpen && (
+          <div
+            className={styles.mobileBackdrop}
+            onClick={() => setMobileNavOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
         {/* ── Sidebar ── */}
-        <aside className={styles.sidebar}>
+        <aside className={`${styles.sidebar} ${mobileNavOpen ? styles.sidebarOpen : ''}`}>
           <div className={styles.sidebarLogo} style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '0.65rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <LinguaLifeLogo size="sm" showText={false} />
-              <span className={styles.logoText}>Admin</span>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                <LinguaLifeLogo size="sm" showText={false} />
+                <span className={styles.logoText}>Admin</span>
+              </div>
+              <button
+                type="button"
+                className={styles.mobileCloseSidebarBtn}
+                onClick={() => setMobileNavOpen(false)}
+                aria-label="Cerrar menú"
+              >
+                ✕
+              </button>
             </div>
             <ThemeToggle />
           </div>
@@ -724,7 +806,7 @@ export default function AdminPage() {
             {/* 1. Visión General */}
             <button 
               className={`${styles.navItem} ${tab === 'overview' ? styles.navItemActive : ''}`}
-              onClick={() => setTab('overview')}
+              onClick={() => selectTab('overview')}
             >
               <span className={styles.navIcon}>📥</span>
               <span>Visión General</span>
@@ -747,14 +829,14 @@ export default function AdminPage() {
                 <div className={styles.subNavContainer}>
                   <button 
                     className={`${styles.subNavItem} ${tab === 'students' ? styles.subNavItemActive : ''}`}
-                    onClick={() => setTab('students')}
+                    onClick={() => selectTab('students')}
                   >
                     <span className={styles.navIcon}>👩‍🎓</span>
                     <span>Alumnos</span>
                   </button>
                   <button 
                     className={`${styles.subNavItem} ${tab === 'teachers' ? styles.subNavItemActive : ''}`}
-                    onClick={() => setTab('teachers')}
+                    onClick={() => selectTab('teachers')}
                   >
                     <span className={styles.navIcon}>👨‍🏫</span>
                     <span>Profesores</span>
@@ -766,7 +848,7 @@ export default function AdminPage() {
             {/* 3. Agenda & Clases */}
             <button 
               className={`${styles.navItem} ${tab === 'groups' ? styles.navItemActive : ''}`}
-              onClick={() => setTab('groups')}
+              onClick={() => selectTab('groups')}
             >
               <span className={styles.navIcon}>📅</span>
               <span>Agenda & Clases</span>
@@ -789,21 +871,21 @@ export default function AdminPage() {
                 <div className={styles.subNavContainer}>
                   <button 
                     className={`${styles.subNavItem} ${tab === 'videobank' ? styles.subNavItemActive : ''}`}
-                    onClick={() => setTab('videobank')}
+                    onClick={() => selectTab('videobank')}
                   >
                     <span className={styles.navIcon}>📹</span>
                     <span>Video Bank</span>
                   </button>
                   <button 
                     className={`${styles.subNavItem} ${tab === 'scene_studio' ? styles.subNavItemActive : ''}`}
-                    onClick={() => setTab('scene_studio')}
+                    onClick={() => selectTab('scene_studio')}
                   >
                     <span className={styles.navIcon}>🔍</span>
                     <span>Studio Escenas</span>
                   </button>
                   <button 
                     className={`${styles.subNavItem} ${tab === 'flashcard_studio' ? styles.subNavItemActive : ''}`}
-                    onClick={() => setTab('flashcard_studio')}
+                    onClick={() => selectTab('flashcard_studio')}
                   >
                     <span className={styles.navIcon}>🃏</span>
                     <span>Flashcards Studio</span>
@@ -827,7 +909,12 @@ export default function AdminPage() {
             </div>
           </nav>
           <div className={styles.sidebarFooter}>
-            <span className={styles.footerVersion}>MVP v1.0</span>
+            <button type="button" className={styles.navItem} onClick={() => router.push('/')} style={{ padding: '0.5rem 0.65rem', fontSize: '0.8rem' }}>
+              ← Ir a Landing
+            </button>
+            <button type="button" className={styles.navItem} onClick={handleAdminLogout} style={{ padding: '0.5rem 0.65rem', fontSize: '0.8rem', color: 'var(--accent-red)' }}>
+              Cerrar sesión
+            </button>
           </div>
         </aside>
 

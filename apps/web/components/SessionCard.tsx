@@ -15,7 +15,7 @@ export function SessionCard({ session, onClick, onReschedule, onConfirmHoliday, 
   const isGhost = isHoliday && session.status === 'Canceled'
 
   return (
-    <div className={`glass ${styles.card} ${isGhost ? styles.ghost : ''}`} onClick={() => !isGhost && onClick(session)} role="button">
+    <div className={`glass ${styles.card} ${isGhost ? styles.ghost : ''}`} onClick={() => !isGhost && onClick(session)}>
       <div className={styles.info}>
         <div className={styles.headerRow}>
           <h4 className={styles.name}>{session.sessionName || 'Sesión'}</h4>
@@ -23,7 +23,7 @@ export function SessionCard({ session, onClick, onReschedule, onConfirmHoliday, 
         </div>
         <div className={styles.meta}>
           <span className={styles.time}>{session.time}</span>
-          {session.topicName && <span className={styles.topic}>— {session.topicName}</span>}
+          {session.topicName && <span className={styles.topic}>{session.topicName}</span>}
         </div>
         {isGhost && (
           <div className={styles.holidayWarning}>

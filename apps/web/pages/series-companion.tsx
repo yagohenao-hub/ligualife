@@ -10,6 +10,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { jsPDF } from 'jspdf'
 import html2canvas from 'html2canvas'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import styles from '../styles/SeriesCompanion.module.css'
 
 interface EpisodeQueueItem {
@@ -41,9 +42,14 @@ export default function SeriesCompanion() {
   const [requests, setRequests] = useState<StudentRequest[]>([])
   const [requestsLoading, setRequestsLoading] = useState(false)
   const [processedStudent, setProcessedStudent] = useState<StudentRequest | null>(null)
+  const [isAdminAuthed, setIsAdminAuthed] = useState<boolean | null>(null)
 
   useEffect(() => {
-    loadRequests()
+    const authed = typeof window !== 'undefined' && sessionStorage.getItem('lingualife_admin_authed') === '1'
+    setIsAdminAuthed(authed)
+    if (authed) {
+      loadRequests()
+    }
   }, [])
 
   async function loadRequests() {
@@ -178,16 +184,46 @@ export default function SeriesCompanion() {
     alert("Copiado al portapapeles!")
   }
 
+  if (isAdminAuthed === false) {
+    return (
+      <div className={styles.container}>
+        <Head><title>Series Companion | LinguaLife</title></Head>
+        <header className={styles.header}>
+          <button type="button" className={styles.backBtn} onClick={() => router.push('/admin')}>
+            <ChevronLeft size={18} /> Admin Panel
+          </button>
+          <ThemeToggle />
+        </header>
+        <div className={styles.requestSection} style={{ textAlign: 'center', maxWidth: '480px', margin: '3rem auto' }}>
+          <h1 className={styles.headerTitle} style={{ justifyContent: 'center', fontSize: '1.6rem', marginBottom: '0.75rem' }}>
+            <Sparkles size={22} /> Acceso Administrativo
+          </h1>
+          <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem', fontSize: '0.92rem' }}>
+            Series Companion es una herramienta interna para el equipo de LinguaLife. Inicia sesión primero en el Panel de Admin.
+          </p>
+          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button type="button" className={styles.processReqBtn} onClick={() => router.push('/admin')}>
+              Ir a Admin Panel
+            </button>
+            <button type="button" className={styles.backBtn} onClick={() => router.push('/student')}>
+              Volver al Portal de Alumno
+            </button>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className={styles.container}>
       <Head><title>Series Activity Generator | LinguaLife</title></Head>
 
       <header className={styles.header}>
-        <button className={styles.backBtn} onClick={() => router.push('/admin/')}>
+        <button type="button" className={styles.backBtn} onClick={() => router.push('/admin')}>
           <ChevronLeft size={18} /> Admin Panel
         </button>
-        <h1 className={styles.headerTitle}><Sparkles /> Series Companion</h1>
-        <div style={{ width: 100 }} />
+        <h1 className={styles.headerTitle}><Sparkles size={22} /> Series Companion</h1>
+        <ThemeToggle />
       </header>
 
       {/* Navigation Tabs */}

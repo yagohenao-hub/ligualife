@@ -792,3 +792,53 @@
   }
 }
 
+/* ── Light Mode (Celadon) Support ── */
+:global([data-theme="light"]) .overlay {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+:global([data-theme="light"]) .window {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+  color: #0F172A;
+}
+
+:global([data-theme="light"]) .header {
+  background: #F8FAFC;
+  border-bottom-color: rgba(15, 23, 42, 0.10);
+}
+
+:global([data-theme="light"]) .triviaBackBtn {
+  background: #EEF2F7;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0F172A;
+}
+
+:global([data-theme="light"]) .triviaBackBtn:hover {
+  background: #E2E8F0;
+  color: #0E7490;
+}
+
+:global([data-theme="light"]) .questionCard {
+  background: #F8FAFC;
+  border-color: rgba(15, 23, 42, 0.10);
+  color: #0F172A;
+}
+
+:global([data-theme="light"]) .questionText,
+:global([data-theme="light"]) .topicTitle {
+  color: #0F172A;
+}
+
+:global([data-theme="light"]) .optionBtn {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0F172A;
+}
+
+:global([data-theme="light"]) .optionBtn:hover:not(:disabled) {
+  background: #F1F5F9;
+  border-color: #0E7490;
+}
+

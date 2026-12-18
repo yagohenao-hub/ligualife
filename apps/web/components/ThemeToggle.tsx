@@ -50,13 +50,13 @@ export function ThemeToggle({ className = '', compact = false }: { className?: s
     >
       {mounted && theme === 'light' ? (
         <>
-          <Moon size={16} style={{ color: 'var(--brand-purple, #8C31C5)' }} />
-          {!compact && <span>Obsidian</span>}
+          <Moon size={16} style={{ color: 'var(--brand-purple, #8C31C5)', flexShrink: 0 }} />
+          {!compact && <span className="cel-theme-toggle-label">Obsidian</span>}
         </>
       ) : (
         <>
-          <Sun size={16} style={{ color: 'var(--brand-yellow, #FDBA3B)' }} />
-          {!compact && <span>Celadon</span>}
+          <Sun size={16} style={{ color: 'var(--brand-yellow, #FDBA3B)', flexShrink: 0 }} />
+          {!compact && <span className="cel-theme-toggle-label">Celadon</span>}
         </>
       )}
     </button>

@@ -515,3 +515,147 @@
   background: rgba(255, 255, 255, 0.15);
   color: #fff;
 }
+
+/* ── Light Mode (Celadon) Full Adaptation ── */
+:global([data-theme="light"]) .modalOverlay {
+  background: rgba(15, 23, 42, 0.45);
+}
+:global([data-theme="light"]) .modal {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+}
+:global([data-theme="light"]) .modalHeader,
+:global([data-theme="light"]) .modalFooter {
+  background: #F8FAFC;
+  border-color: rgba(15, 23, 42, 0.10);
+}
+:global([data-theme="light"]) .topicName,
+:global([data-theme="light"]) .readingTitle,
+:global([data-theme="light"]) .questionText {
+  color: #0F172A;
+}
+:global([data-theme="light"]) .featureLabel,
+:global([data-theme="light"]) .loaderWrap,
+:global([data-theme="light"]) .wordCounter,
+:global([data-theme="light"]) .vocabFooterTitle {
+  color: #475569;
+}
+:global([data-theme="light"]) .readingText {
+  color: #1E293B;
+}
+:global([data-theme="light"]) .topicBadge {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(5, 150, 105, 0.32);
+}
+:global([data-theme="light"]) .closeBtn,
+:global([data-theme="light"]) .audioStopBtn,
+:global([data-theme="light"]) .closeModalBtn {
+  background: #F1F5F9;
+  border-color: rgba(15, 23, 42, 0.15);
+  color: #1E293B;
+}
+:global([data-theme="light"]) .closeBtn:hover,
+:global([data-theme="light"]) .closeModalBtn:hover {
+  background: #E2E8F0;
+  color: #0F172A;
+}
+:global([data-theme="light"]) .audioToolbar,
+:global([data-theme="light"]) .readingCard {
+  background: #F8FAFC;
+  border-color: rgba(15, 23, 42, 0.10);
+}
+:global([data-theme="light"]) .rateSelector {
+  background: #E2E8F0;
+}
+:global([data-theme="light"]) .rateBtn {
+  color: #475569;
+}
+:global([data-theme="light"]) .rateActive {
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+:global([data-theme="light"]) .wordCountNum {
+  color: #0E7490;
+}
+:global([data-theme="light"]) .focusTag {
+  color: #92400E;
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(217, 119, 6, 0.35);
+}
+:global([data-theme="light"]) .vocabHighlight {
+  background: rgba(14, 165, 233, 0.14);
+  color: #0369A1;
+  border-bottom-color: #0284C7;
+}
+:global([data-theme="light"]) .vocabFooter {
+  border-top-color: rgba(15, 23, 42, 0.10);
+}
+:global([data-theme="light"]) .vocabPill {
+  background: rgba(14, 165, 233, 0.10);
+  border-color: rgba(14, 116, 144, 0.28);
+  color: #0C4A6E;
+}
+:global([data-theme="light"]) .comprehensionBox {
+  background: #F1F5F9;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+:global([data-theme="light"]) .comprehensionTitle {
+  color: #047857;
+}
+:global([data-theme="light"]) .optionBtn {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #1E293B;
+}
+:global([data-theme="light"]) .optionBtn:hover:not(:disabled) {
+  background: #F8FAFC;
+  border-color: #0E7490;
+}
+:global([data-theme="light"]) .optionLetter {
+  background: #E2E8F0;
+  color: #0F172A;
+}
+:global([data-theme="light"]) .optionCorrect {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border-color: #059669 !important;
+  color: #065F46 !important;
+}
+:global([data-theme="light"]) .optionWrong {
+  background: rgba(225, 29, 72, 0.12) !important;
+  border-color: #E11D48 !important;
+  color: #9F1239 !important;
+}
+:global([data-theme="light"]) .feedbackSuccess {
+  color: #065F46;
+}
+:global([data-theme="light"]) .feedbackError {
+  color: #9F1239;
+}
+:global([data-theme="light"]) .limitAlert {
+  color: #92400E;
+}
+:global([data-theme="light"]) .generateAiBtn {
+  background: rgba(126, 34, 206, 0.10);
+  border-color: rgba(126, 34, 206, 0.32);
+  color: #6B21A8;
+}
+:global([data-theme="light"]) .generateAiBtn:hover:not(:disabled) {
+  background: rgba(126, 34, 206, 0.18);
+  color: #581C87;
+}
+
+@media (max-width: 600px) {
+  .modalHeader,
+  .modalContent,
+  .modalFooter {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .modalFooter {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+}

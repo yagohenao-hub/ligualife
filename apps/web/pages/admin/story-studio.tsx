@@ -8,6 +8,7 @@ import {
   Plus, Trash2, ArrowRight, Save, Layout,
   Sliders, Globe, Languages
 } from 'lucide-react'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import styles from '../../styles/StoryStudio.module.css'
 
 interface Fragment {
@@ -185,13 +186,14 @@ export default function StoryStudio() {
       <Head><title>Story Studio | LinguaLife</title></Head>
 
       <header className={styles.header}>
-        <button className={styles.backBtn} onClick={() => router.push('/admin/')}>
+        <button className={styles.backBtn} onClick={() => router.push('/admin')}>
           <ChevronLeft size={18} /> Admin
         </button>
-        <h1 className={styles.headerTitle}><BookOpen /> Story Studio</h1>
-        <div className={styles.stepInfo}>
+        <h1 className={styles.headerTitle}><BookOpen size={22} /> Story Studio</h1>
+        <div className={styles.stepInfo} style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
             {step === 'keywords' && <span className={styles.badge}>Módulo 1: Vocabulario</span>}
             {step === 'editor' && <span className={styles.badge}>Módulo 2: Nubes y Layout</span>}
+            <ThemeToggle />
         </div>
       </header>
 
@@ -201,7 +203,10 @@ export default function StoryStudio() {
             <div className={styles.searchFormWrapper}>
               <form onSubmit={handleSearch} className={styles.searchForm}>
                 <Search className={styles.searchIcon} />
+                <label htmlFor="story-search-input" className="sr-only">Buscar historia</label>
                 <input 
+                  id="story-search-input"
+                  name="storyQuery"
                   type="text" 
                   placeholder="Título, autor o palabra clave..." 
                   value={searchQuery}
@@ -216,8 +221,10 @@ export default function StoryStudio() {
             
             <div className={styles.filterGrid}>
                 <div className={styles.filterGroup}>
-                    <label><Sliders size={14} /> Máx. Palabras: <strong>{wordMax >= 10000 ? 'Sin límite' : `${wordMax} palabras`}</strong></label>
+                    <label htmlFor="story-wordmax"><Sliders size={14} /> Máx. Palabras: <strong>{wordMax >= 10000 ? 'Sin límite' : `${wordMax} palabras`}</strong></label>
                     <input 
+                        id="story-wordmax"
+                        name="wordMax"
                         type="range" min="100" max="10000" step="100" 
                         value={wordMax} 
                         onChange={(e) => setWordMax(parseInt(e.target.value))} 

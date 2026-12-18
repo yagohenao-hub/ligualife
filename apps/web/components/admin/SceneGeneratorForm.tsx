@@ -37,33 +37,35 @@ export function SceneGeneratorForm({ onImageReady }: SceneGeneratorFormProps) {
   }
 
   return (
-    <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '16px', padding: '2rem' }}>
-      <div style={{ display: 'flex', gap: '1rem', marginBottom: '2rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '1rem' }}>
+    <div style={{ background: 'var(--surface-1)', border: '1px solid var(--surface-border)', borderRadius: '16px', padding: '1.5rem', color: 'var(--text-primary)' }}>
+      <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '1.5rem', borderBottom: '1px solid var(--surface-border)', paddingBottom: '1rem' }}>
         <button 
+          type="button"
           onClick={() => setActiveTab('prompt')}
           style={{ 
-            background: activeTab === 'prompt' ? 'rgba(16,185,129,0.2)' : 'transparent',
-            color: activeTab === 'prompt' ? '#10b981' : '#a1a1aa',
-            border: activeTab === 'prompt' ? '1px solid #10b981' : '1px solid transparent',
+            background: activeTab === 'prompt' ? 'rgba(16,185,129,0.16)' : 'transparent',
+            color: activeTab === 'prompt' ? 'var(--accent-emerald)' : 'var(--text-secondary)',
+            border: activeTab === 'prompt' ? '1px solid var(--accent-emerald)' : '1px solid var(--surface-border)',
             padding: '0.5rem 1rem',
             borderRadius: '8px',
             cursor: 'pointer',
-            fontWeight: 600,
+            fontWeight: 700,
             transition: 'all 0.2s'
           }}
         >
           ✨ Asistente de Prompt (IA)
         </button>
         <button 
+          type="button"
           onClick={() => setActiveTab('url')}
           style={{ 
-            background: activeTab === 'url' ? 'rgba(59,130,246,0.2)' : 'transparent',
-            color: activeTab === 'url' ? '#3b82f6' : '#a1a1aa',
-            border: activeTab === 'url' ? '1px solid #3b82f6' : '1px solid transparent',
+            background: activeTab === 'url' ? 'rgba(14,116,144,0.16)' : 'transparent',
+            color: activeTab === 'url' ? 'var(--accent-primary)' : 'var(--text-secondary)',
+            border: activeTab === 'url' ? '1px solid var(--accent-primary)' : '1px solid var(--surface-border)',
             padding: '0.5rem 1rem',
             borderRadius: '8px',
             cursor: 'pointer',
-            fontWeight: 600,
+            fontWeight: 700,
             transition: 'all 0.2s'
           }}
         >
@@ -73,40 +75,43 @@ export function SceneGeneratorForm({ onImageReady }: SceneGeneratorFormProps) {
 
       {activeTab === 'prompt' ? (
         <div>
-          <h3 style={{ fontSize: '1.25rem', marginBottom: '1rem' }}>Generador de Prompt Maestro</h3>
-          <p style={{ color: '#a1a1aa', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
+          <h3 style={{ fontSize: '1.2rem', marginBottom: '0.65rem', color: 'var(--text-primary)' }}>Generador de Prompt Maestro</h3>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
             Llena los campos para estructurar el prompt óptimo. Luego cópialo, genera la imagen en tu IA favorita, y pega el enlace de la imagen en la otra pestaña.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
             <div>
-              <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.85rem', color: '#d1d5db' }}>Escenario / Tema Central</label>
+              <label htmlFor="scene-theme" style={{ display: 'block', marginBottom: '0.45rem', fontSize: '0.86rem', fontWeight: 600, color: 'var(--text-primary)' }}>Escenario / Tema Central</label>
               <input 
+                id="scene-theme"
                 type="text" 
                 value={theme}
                 onChange={e => setTheme(e.target.value)}
                 placeholder="Ej. Oficina moderna, parque urbano, cafetería concurrida..."
-                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.1)', color: 'white' }}
+                style={{ width: '100%', padding: '0.75rem', borderRadius: '10px', background: 'var(--surface-2)', border: '1px solid var(--surface-border)', color: 'var(--text-primary)' }}
               />
             </div>
             
             <div>
-              <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.85rem', color: '#d1d5db' }}>Acciones de los Personajes (Ideas iniciales)</label>
+              <label htmlFor="scene-characters" style={{ display: 'block', marginBottom: '0.45rem', fontSize: '0.86rem', fontWeight: 600, color: 'var(--text-primary)' }}>Acciones de los Personajes (Ideas iniciales)</label>
               <textarea 
+                id="scene-characters"
                 value={characters}
                 onChange={e => setCharacters(e.target.value)}
                 placeholder="Ej. Una mujer programando, un hombre tomando café, dos personas discutiendo un plano..."
-                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.1)', color: 'white', minHeight: '80px', fontFamily: 'inherit' }}
+                style={{ width: '100%', padding: '0.75rem', borderRadius: '10px', background: 'var(--surface-2)', border: '1px solid var(--surface-border)', color: 'var(--text-primary)', minHeight: '84px', fontFamily: 'inherit' }}
               />
             </div>
 
             <div>
-              <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.85rem', color: '#d1d5db' }}>Estilo Visual</label>
+              <label htmlFor="scene-style" style={{ display: 'block', marginBottom: '0.45rem', fontSize: '0.86rem', fontWeight: 600, color: 'var(--text-primary)' }}>Estilo Visual</label>
               <input 
+                id="scene-style"
                 type="text" 
                 value={styleDesc}
                 onChange={e => setStyleDesc(e.target.value)}
-                style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.1)', color: 'white' }}
+                style={{ width: '100%', padding: '0.75rem', borderRadius: '10px', background: 'var(--surface-2)', border: '1px solid var(--surface-border)', color: 'var(--text-primary)' }}
               />
             </div>
           </div>

@@ -3,6 +3,7 @@ import Head from 'next/head'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { FlashcardViewer } from '@/components/FlashcardViewer'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import { getAllFlashcardPacks, fetchFlashcardPacksFromServer, FlashcardPack } from '@/lib/flashcards'
 import styles from '@/styles/Landing.module.css'
 
@@ -41,22 +42,33 @@ export default function StudentFlashcardsPage() {
         <meta name="description" content="Aprende familias de palabras, polisemia y conceptos avanzados en inglés con tarjetas visuales e interactivas." />
       </Head>
 
-      <div className={styles.pageContainer} style={{ padding: '2rem 1rem' }}>
-        <div className={styles.container}>
-          <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <Link href="/student" style={{ color: '#a1a1aa', textDecoration: 'none', fontSize: '0.9rem' }}>
+      <div style={{ minHeight: '100vh', padding: '1.25rem 1rem 3rem', maxWidth: '960px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+          <div style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <Link
+                href="/student"
+                style={{
+                  color: 'var(--text-primary)',
+                  background: 'var(--surface-1)',
+                  border: '1px solid var(--surface-border)',
+                  padding: '0.42rem 0.85rem',
+                  borderRadius: '10px',
+                  textDecoration: 'none',
+                  fontSize: '0.85rem',
+                  fontWeight: 600,
+                }}
+              >
                 ← Portal de Alumno
               </Link>
+              <span style={{ fontSize: '0.78rem', color: 'var(--accent-purple)', background: 'rgba(140, 49, 197, 0.12)', border: '1px solid rgba(140, 49, 197, 0.28)', padding: '0.32rem 0.75rem', borderRadius: '999px', fontWeight: 700 }}>
+                🃏 Vocabulario Conceptual
+              </span>
             </div>
 
-            <span style={{ fontSize: '0.8rem', color: '#7c3aed', background: 'rgba(124, 58, 237, 0.15)', padding: '0.3rem 0.8rem', borderRadius: '999px', fontWeight: 700 }}>
-              🃏 Mini-App de Vocabulario Conceptual
-            </span>
+            <ThemeToggle />
           </div>
 
-          <FlashcardViewer pack={selectedPack} />
-        </div>
+          <FlashcardViewer pack={selectedPack} packs={packs} />
       </div>
     </>
   )
