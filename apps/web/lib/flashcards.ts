@@ -368,7 +368,7 @@ export const COLLOCATIONS_IDIOMS_PACK: FlashcardPack = {
       definitionEn: 'To do something in the easiest, cheapest, or fastest way, often sacrificing quality or safety.',
       translationEs: 'Tomar atajos / Hacer las cosas a medias',
       definitionTranslationEs: 'Hacer algo de la forma más rápida y barata descuidando la calidad o las normas.',
-      imageSrc: '/flashcards/cut_corners.png',
+      imageSrc: '/flashcards/sample_cut_corners_lowpoly.jpg',
       imagePrompt: 'Cozy low-poly 3D diorama of a cute pair of silver scissors snipping a wooden block corner, revealing funny loose colorful game cables inside, vibrant indie puzzle game style.'
     },
     {
@@ -707,7 +707,7 @@ export const OFFICE_WORKPLACE_PACK: FlashcardPack = {
       definitionEn: 'A small partitioned workspace within an office floor for an individual employee.',
       translationEs: 'Cubículo de trabajo',
       definitionTranslationEs: 'Espacio individual de trabajo separado por paneles en una oficina.',
-      imageSrc: '/flashcards/cubicle.png',
+      imageSrc: '/interactive_office_scene.png',
       imagePrompt: 'Cozy low-poly isometric 3D office cubicle with a wooden desk, dual monitors with code, cute potted succulent, warm desk lamp, and fabric partition wall, Animal Crossing meets cyberpunk vibe.'
     },
     {
@@ -1049,7 +1049,7 @@ export const TAKE_FAMILY_PACK: FlashcardPack = {
       definitionEn: 'To reach out, grasp, hold, or accept something with your hands or consent.',
       translationEs: 'Tomar / Agarrar / Aceptar',
       definitionTranslationEs: 'Asir algo con la mano o recibirlo voluntariamente.',
-      imageSrc: '/flashcards/take.png',
+      imageSrc: '',
       imagePrompt: 'Cute low-poly 3D character hand reaching out to receive a glowing golden star item, charming Zelda-inspired low-poly item pickup moment.'
     },
     {
@@ -1216,7 +1216,7 @@ export const PHRASAL_VERBS_PACK: FlashcardPack = {
       definitionEn: 'To attempt to find someone or something that is lost or needed.',
       translationEs: 'Buscar algo o a alguien',
       definitionTranslationEs: 'Intentar localizar un objeto extraviado o una persona.',
-      imageSrc: '/flashcards/look_for.png',
+      imageSrc: '',
       imagePrompt: 'Cozy hand-drawn colored-pencil sketch of a cute character on hands and knees peering under a cozy armchair with a glowing flashlight searching for keys, warm living room.'
     },
     {

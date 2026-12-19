@@ -6,6 +6,7 @@ import {
   Calendar,
   Clock,
   Download,
+  FileText,
   Home,
   LogOut,
   Menu,
@@ -66,6 +67,7 @@ export function StudentAppShell({
     dismissToast,
     openScheduleModal,
     openRateModal,
+    openTeacherNotesModal,
     setShowIosInstallModal,
     logout,
   } = useStudentPortal()
@@ -251,6 +253,15 @@ export function StudentAppShell({
               <button
                 type="button"
                 className={`${styles.navItem} ${!sidebarExpanded ? styles.navItemCollapsed : ''}`}
+                onClick={openTeacherNotesModal}
+                title={!sidebarExpanded ? 'Notas del profesor' : undefined}
+              >
+                <span className={styles.navIconWrap}><FileText size={19} /></span>
+                {sidebarExpanded && <span className={styles.navLabel}>Notas del Profesor</span>}
+              </button>
+              <button
+                type="button"
+                className={`${styles.navItem} ${!sidebarExpanded ? styles.navItemCollapsed : ''}`}
                 onClick={openRateModal}
                 title={!sidebarExpanded ? 'Calificar profesor' : undefined}
               >
@@ -431,6 +442,17 @@ export function StudentAppShell({
                   >
                     <span className={styles.navIconWrap}><Clock size={19} strokeWidth={2.1} /></span>
                     <span className={styles.navLabel}>Ajustar Horario Regular</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.navItem}
+                    onClick={() => {
+                      setMobileDrawerOpen(false)
+                      openTeacherNotesModal()
+                    }}
+                  >
+                    <span className={styles.navIconWrap}><FileText size={19} /></span>
+                    <span className={styles.navLabel}>Notas del Profesor</span>
                   </button>
                   <button
                     type="button"

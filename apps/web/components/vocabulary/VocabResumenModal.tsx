@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { X, BookOpen, Volume2, Sparkles, Search, Bookmark } from 'lucide-react';
 import { VocabularyWordItem, VocabCategory } from '@/lib/vocabulary';
 import styles from '@/styles/Vocabulary.module.css';
@@ -26,6 +27,15 @@ export const VocabResumenModal: React.FC<Props> = ({
     setSearchTerm('');
   }, [isOpen, wordsKey]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   const filteredWords = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
     if (!q) return words;
@@ -52,8 +62,8 @@ export const VocabResumenModal: React.FC<Props> = ({
     }
   }
 
-  return (
-    <div className={styles.modalOverlay} onClick={onClose}>
+  const modalContent = (
+    <div className={styles.modalOverlay} onClick={onClose} role="dialog" aria-modal="true" aria-label="Ficha de Resumen y Acepciones">
       <div className={styles.modalBox} onClick={e => e.stopPropagation()}>
         {/* Header */}
         <div className={styles.modalHeader}>
@@ -246,4 +256,6 @@ export const VocabResumenModal: React.FC<Props> = ({
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : modalContent;
 };

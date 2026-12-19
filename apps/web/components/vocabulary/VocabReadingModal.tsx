@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Volume2, Square, CheckCircle2, AlertCircle, HelpCircle } from 'lucide-react';
-import { VocabCategory, CefrLevel, getVocabShortReadingByLevel } from '@/lib/vocabulary';
+import { VocabCategory, CefrLevel, VocabularyWordItem, getVocabShortReadingByLevel } from '@/lib/vocabulary';
+import { VocabWordCardModal } from './VocabWordCardModal';
 import { soundEngine } from '@/lib/sound-effects';
 import styles from '@/styles/Vocabulary.module.css';
 
@@ -10,6 +12,7 @@ interface Props {
   category: VocabCategory;
   categoryTitle: string;
   level?: CefrLevel;
+  words?: VocabularyWordItem[];
 }
 
 export const VocabReadingModal: React.FC<Props> = ({
@@ -17,7 +20,8 @@ export const VocabReadingModal: React.FC<Props> = ({
   onClose,
   category,
   categoryTitle,
-  level = 'A1'
+  level = 'A1',
+  words = []
 }) => {
   const reading = getVocabShortReadingByLevel(category, level);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
@@ -25,6 +29,7 @@ export const VocabReadingModal: React.FC<Props> = ({
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [showResult, setShowResult] = useState(false);
   const [showSpanish, setShowSpanish] = useState(false);
+  const [activeWordCard, setActiveWordCard] = useState<VocabularyWordItem | null>(null);
 
   useEffect(() => {
     setSelectedOption(null);
@@ -43,6 +48,15 @@ export const VocabReadingModal: React.FC<Props> = ({
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -90,7 +104,19 @@ export const VocabReadingModal: React.FC<Props> = ({
 
   const isCorrect = selectedOption === reading.comprehensionQuestion.correctIndex;
 
-  // Resaltado de palabras clave en el texto
+  // Buscar tarjeta del banco para abrir pop-up al hacer clic en una palabra resaltada
+  function findWordItem(rawWord: string): VocabularyWordItem | null {
+    const clean = rawWord.trim().toLowerCase();
+    if (!clean || words.length === 0) return null;
+    const exact = words.find(w => w.word.toLowerCase() === clean);
+    if (exact) return exact;
+    const partial = words.find(
+      w => clean.includes(w.word.toLowerCase()) || w.word.toLowerCase().includes(clean)
+    );
+    return partial || null;
+  }
+
+  // Resaltado de palabras clave en el texto (clickeables para abrir su tarjeta pop-up)
   function renderHighlightedText(text: string, wordsToHighlight: string[]) {
     const regex = new RegExp(`\\b(${wordsToHighlight.join('|')})\\b`, 'gi');
     const parts = text.split(regex);
@@ -98,6 +124,26 @@ export const VocabReadingModal: React.FC<Props> = ({
     return parts.map((part, i) => {
       const isWord = wordsToHighlight.some(w => w.toLowerCase() === part.toLowerCase());
       if (isWord) {
+        const matchedItem = findWordItem(part);
+        if (matchedItem) {
+          return (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setActiveWordCard(matchedItem)}
+              className={styles.readingWordHighlight}
+              title={`Ver tarjeta de "${matchedItem.word}"`}
+              style={{
+                border: 'none',
+                font: 'inherit',
+                cursor: 'pointer',
+                display: 'inline',
+              }}
+            >
+              {part}
+            </button>
+          );
+        }
         return (
           <span key={i} className={styles.readingWordHighlight}>
             {part}
@@ -108,8 +154,8 @@ export const VocabReadingModal: React.FC<Props> = ({
     });
   }
 
-  return (
-    <div className={styles.modalOverlay} onClick={onClose}>
+  const modalContent = (
+    <div className={styles.modalOverlay} onClick={onClose} role="dialog" aria-modal="true" aria-label="Short Reading en Contexto">
       <div className={styles.modalBox} onClick={e => e.stopPropagation()}>
         {/* Header */}
         <div className={styles.modalHeader}>
@@ -256,11 +302,17 @@ export const VocabReadingModal: React.FC<Props> = ({
 
         {/* Footer */}
         <div className={styles.modalFooter}>
-          <button onClick={onClose} className={styles.modalNavBtn} style={{ background: 'var(--guide-ink)', color: '#090C10', borderColor: 'transparent', fontWeight: 800 }}>
+          <span style={{ fontSize: '0.78rem', color: 'var(--ink-2)' }}>
+            Haz clic en cualquier palabra resaltada para ver su tarjeta.
+          </span>
+          <button onClick={onClose} className={styles.modalNavBtn} style={{ background: 'var(--action-guide)', color: 'var(--ink)', borderColor: 'transparent', fontWeight: 800 }}>
             Cerrar Lectura
           </button>
         </div>
       </div>
+      <VocabWordCardModal word={activeWordCard} onClose={() => setActiveWordCard(null)} />
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : modalContent;
 };

@@ -24,6 +24,7 @@ export default function VideoBankCurator() {
 
   const isFetchingRef = useRef(false)
   const hasFailedOnceRef = useRef(false)
+  const autoRefillCountRef = useRef(0)
 
   const [discardedIds, setDiscardedIds] = useState<Set<string>>(() => {
     if (typeof window === 'undefined') return new Set()
@@ -44,10 +45,18 @@ export default function VideoBankCurator() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // Infinite pre-fetch — keep at least 25 videos ahead
+  // Infinite pre-fetch — only fetch more when near the end of the queue (<= 3 videos left)
   useEffect(() => {
     const queueLeft = queue.length - currentIndex
-    if (queue.length > 0 && queueLeft < 25 && !loading && !isFetchingRef.current && !hasFailedOnceRef.current) {
+    if (
+      queue.length > 0 &&
+      queueLeft <= 3 &&
+      !loading &&
+      !isFetchingRef.current &&
+      !hasFailedOnceRef.current &&
+      autoRefillCountRef.current < 2
+    ) {
+      autoRefillCountRef.current += 1
       handleDiscover(true)
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -61,6 +70,7 @@ export default function VideoBankCurator() {
     if (!append && retryCount === 0) {
       setError(null)
       hasFailedOnceRef.current = false
+      autoRefillCountRef.current = 0
     }
 
     try {

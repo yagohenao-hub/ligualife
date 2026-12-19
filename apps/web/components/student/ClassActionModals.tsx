@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-import { ArrowLeft, Share, Star } from 'lucide-react'
+import { ArrowLeft, FileText, Share, Star } from 'lucide-react'
 import styles from '@/styles/StudentClasses.module.css'
-import { Button, ModalDialog, TextareaField } from '@/components/ui'
+import { Button, EmptyState, ModalDialog, Skeleton, TextareaField } from '@/components/ui'
 import { useStudentPortal } from '@/context/StudentPortalContext'
 import { DAYS_SHORT, HOURS, buildCalendarDays } from '@/lib/student-portal-helpers'
 
@@ -21,6 +21,10 @@ export function ClassActionModals() {
     showRateModal,
     setShowRateModal,
     submitTeacherRating,
+    showTeacherNotesModal,
+    setShowTeacherNotesModal,
+    teacherNotes,
+    teacherNotesLoading,
     showIosInstallModal,
     setShowIosInstallModal,
   } = useStudentPortal()
@@ -214,6 +218,68 @@ export function ClassActionModals() {
           value={teacherComment}
           onChange={(e) => setTeacherComment(e.target.value)}
         />
+      </ModalDialog>
+
+      {/* 3b. Teacher Notes Modal */}
+      <ModalDialog
+        open={Boolean(showTeacherNotesModal && profile)}
+        onClose={() => setShowTeacherNotesModal(false)}
+        title={`Notas de ${profile?.teacherName || 'tu Profesor'}`}
+        subtitle="Observaciones y feedback que tu profesor ha registrado después de tus clases."
+        size="md"
+        footer={
+          <Button variant="ghost" size="sm" onClick={() => setShowTeacherNotesModal(false)}>
+            Cerrar
+          </Button>
+        }
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--s-3)' }}>
+          {teacherNotesLoading && (
+            <>
+              <Skeleton height={76} />
+              <Skeleton height={76} />
+            </>
+          )}
+          {!teacherNotesLoading && teacherNotes.length === 0 && (
+            <EmptyState
+              icon={<FileText size={24} strokeWidth={2.1} />}
+              title="Aún no hay notas registradas"
+              description="Después de cada sesión verás aquí el feedback y las recomendaciones de tu profesor."
+            />
+          )}
+          {!teacherNotesLoading &&
+            teacherNotes.map((item) => (
+              <article
+                key={item.id}
+                style={{
+                  padding: 'var(--s-4)',
+                  borderRadius: 'var(--r-md)',
+                  background: 'var(--surface-2)',
+                  border: '1.5px solid var(--line)',
+                  borderLeft: '3px solid var(--action-guide)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 'var(--s-2)',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--s-3)', flexWrap: 'wrap' }}>
+                  <strong style={{ fontSize: '0.9rem', color: 'var(--ink)' }}>{item.sessionName}</strong>
+                  {item.date && (
+                    <span style={{ fontSize: '0.76rem', color: 'var(--ink-3)', fontFamily: 'var(--f-mono)' }}>
+                      {new Date(item.date).toLocaleDateString('es-CO', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                      })}
+                    </span>
+                  )}
+                </div>
+                <p style={{ margin: 0, fontSize: '0.9rem', lineHeight: 1.6, color: 'var(--ink-2)', whiteSpace: 'pre-wrap' }}>
+                  {item.notes}
+                </p>
+              </article>
+            ))}
+        </div>
       </ModalDialog>
 
       {/* 4. iOS Safari PWA Install Guide Modal */}

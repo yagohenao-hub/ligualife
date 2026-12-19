@@ -690,6 +690,9 @@ export function InfiniteTriviaModal({
   return (
     <div
       className={styles.overlay}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Trivia de ${topicName}`}
       onClick={() => {
         clearAutoAdvanceTimer()
         onClose()
