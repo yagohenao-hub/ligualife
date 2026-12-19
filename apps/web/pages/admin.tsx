@@ -1,8 +1,42 @@
 import { useEffect, useState, useCallback } from 'react'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
+import {
+  AlertTriangle,
+  BookOpen,
+  Calendar,
+  Check,
+  CheckCircle2,
+  Clapperboard,
+  CreditCard,
+  Dices,
+  FileText,
+  FlaskConical,
+  GraduationCap,
+  Inbox,
+  KeyRound,
+  Layers,
+  Link2,
+  Menu,
+  MessageCircle,
+  Pencil,
+  Plus,
+  RefreshCw,
+  Search,
+  Target,
+  Ticket,
+  Trash2,
+  Tv,
+  User,
+  UserCheck,
+  Users,
+  Video,
+  X,
+  Zap,
+} from 'lucide-react'
 import { LinguaLifeLogo } from '@/components/LinguaLifeLogo'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { Toast } from '@/components/ui'
 import styles from '@/styles/Admin.module.css'
 import GroupMatchmaker from '@/components/dashboard/GroupMatchmaker'
 import VideoBankCurator from '@/components/admin/VideoBankCurator'
@@ -72,27 +106,27 @@ function getInitials(name: string) {
 
 function statusColor(status: string) {
   const map: Record<string, string> = {
-    Active: '#10b981',
-    Paused: '#f59e0b',
-    Inactive: '#8888aa',
-    Blocked: '#ef4444',
+    Active: 'var(--feedback-success-ink)',
+    Paused: 'var(--feedback-warn-ink)',
+    Inactive: 'var(--ink-2)',
+    Blocked: 'var(--feedback-danger-ink)',
   }
-  return map[status] ?? '#8888aa'
+  return map[status] ?? 'var(--ink-2)'
 }
 
 function getSSStatus(expiryDate: string | null): { label: string; color: string; bg: string; border: string } {
-  if (!expiryDate) return { label: 'Sin SS', color: '#f87171', bg: 'rgba(239,68,68,0.1)', border: 'rgba(239,68,68,0.3)' }
+  if (!expiryDate) return { label: 'Sin SS', color: 'var(--feedback-danger-ink)', bg: 'var(--feedback-danger-bg)', border: 'color-mix(in srgb, var(--feedback-danger) 35%, transparent)' }
   const today = new Date()
   today.setHours(0, 0, 0, 0)
   const expiry = new Date(expiryDate)
   if (isNaN(expiry.getTime())) {
-    return { label: 'SS Registrada', color: '#fbbf24', bg: 'rgba(245,158,11,0.1)', border: 'rgba(245,158,11,0.3)' }
+    return { label: 'SS Registrada', color: 'var(--feedback-warn-ink)', bg: 'var(--feedback-warn-bg)', border: 'color-mix(in srgb, var(--yellow) 40%, transparent)' }
   }
   expiry.setHours(0, 0, 0, 0)
   const diffDays = Math.ceil((expiry.getTime() - today.getTime()) / (1000 * 60 * 60 * 24))
-  if (diffDays < 0) return { label: `Vencida ${expiry.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })}`, color: '#f87171', bg: 'rgba(239,68,68,0.1)', border: 'rgba(239,68,68,0.3)' }
-  if (diffDays <= 3) return { label: `Vence en ${diffDays}d`, color: '#fbbf24', bg: 'rgba(245,158,11,0.1)', border: 'rgba(245,158,11,0.3)' }
-  return { label: `OK · ${expiry.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })}`, color: '#4ade80', bg: 'rgba(34,197,94,0.08)', border: 'rgba(34,197,94,0.2)' }
+  if (diffDays < 0) return { label: `Vencida ${expiry.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })}`, color: 'var(--feedback-danger-ink)', bg: 'var(--feedback-danger-bg)', border: 'color-mix(in srgb, var(--feedback-danger) 35%, transparent)' }
+  if (diffDays <= 3) return { label: `Vence en ${diffDays}d`, color: 'var(--feedback-warn-ink)', bg: 'var(--feedback-warn-bg)', border: 'color-mix(in srgb, var(--yellow) 40%, transparent)' }
+  return { label: `OK · ${expiry.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })}`, color: 'var(--feedback-success-ink)', bg: 'var(--feedback-success-bg)', border: 'color-mix(in srgb, var(--feedback-success) 35%, transparent)' }
 }
 
 // ─── Blank forms ─────────────────────────────────────────────────────────────
@@ -109,6 +143,12 @@ export default function AdminPage() {
   const [tab, setTab] = useState<Tab>('overview')
   const [isDirectoryExpanded, setIsDirectoryExpanded] = useState(false)
   const [isContentExpanded, setIsContentExpanded] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [toast, setToast] = useState<{ msg: string; tone: 'neutral' | 'ok' | 'err' } | null>(null)
+  const showToast = useCallback((msg: string, tone: 'neutral' | 'ok' | 'err' = 'neutral') => {
+    setToast({ msg, tone })
+    setTimeout(() => setToast(prev => (prev?.msg === msg ? null : prev)), 4500)
+  }, [])
   const [metrics, setMetrics] = useState<Metrics | null>(null)
   const [metricsLoading, setMetricsLoading] = useState(false)
 
@@ -205,7 +245,7 @@ export default function AdminPage() {
   function openWhatsApp(phone: string, text: string) {
     const cleanPhone = phone.replace(/[^0-9]/g, '')
     if (!cleanPhone) {
-      alert('Este usuario no tiene un número de teléfono registrado.')
+      showToast('Este usuario no tiene un número de teléfono registrado.', 'err')
       return
     }
     const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`
@@ -297,7 +337,7 @@ export default function AdminPage() {
     const url = `/api/admin/groups?id=${id}&type=${type}${studentId ? `&studentId=${studentId}` : ''}`
     const res = await fetch(url, { method: 'DELETE', headers: adminHeaders() })
     if (res.ok) {
-        alert('Operación exitosa')
+        showToast('Operación exitosa', 'ok')
         loadGroups()
         loadStudents()
     }
@@ -341,7 +381,7 @@ export default function AdminPage() {
           loadStudents()
           loadMetrics()
         } else {
-          alert(data.error ?? 'Error al crear alumno')
+          showToast(data.error ?? 'Error al crear alumno', 'err')
         }
       }
     } finally {
@@ -380,7 +420,7 @@ export default function AdminPage() {
       })
     }
     loadStudents()
-    alert(`¡Se activó el Pocket Coach para ${valid.length} alumnos!`)
+    showToast(`¡Se activó el Pocket Coach para ${valid.length} alumnos!`, 'ok')
   }
 
   async function triggerManualDispatch() {
@@ -395,12 +435,12 @@ export default function AdminPage() {
       })
       const data = await res.json()
       if (res.ok && data.success) {
-        alert(`¡Despacho completado! Procesados: ${data.processed?.length || 0} estudiantes. Próximo despacho mañana: ${data.nextSchedule?.nextTimeCOT || 'programado'}`)
+        showToast(`¡Despacho completado! Procesados: ${data.processed?.length || 0} estudiantes. Próximo despacho mañana: ${data.nextSchedule?.nextTimeCOT || 'programado'}`, 'ok')
       } else {
-        alert(`Aviso de despacho: ${data.error || data.message || 'Verifica el log del servidor'}`)
+        showToast(`Aviso de despacho: ${data.error || data.message || 'Verifica el log del servidor'}`, 'err')
       }
     } catch (e: any) {
-      alert(`Error disparando despacho: ${e.message}`)
+      showToast(`Error disparando despacho: ${e.message}`, 'err')
     }
   }
 
@@ -409,12 +449,12 @@ export default function AdminPage() {
       const res = await fetch('/api/pocket-coach/dispatch?reroll=true')
       const data = await res.json()
       if (res.ok && data.success) {
-        alert(`🎲 ¡Dado re-lanzado! Próximo despacho programado para: ${data.schedule?.nextTimeCOT} (${data.schedule?.tomorrowDate})`)
+        showToast(`Dado re-lanzado. Próximo despacho programado para: ${data.schedule?.nextTimeCOT} (${data.schedule?.tomorrowDate})`, 'ok')
       } else {
-        alert(`Aviso: ${data.error || data.message || 'Error al re-tirar el dado'}`)
+        showToast(`Aviso: ${data.error || data.message || 'Error al re-tirar el dado'}`, 'err')
       }
     } catch (e: any) {
-      alert(`Error re-tirando el dado: ${e.message}`)
+      showToast(`Error re-tirando el dado: ${e.message}`, 'err')
     }
   }
 
@@ -474,7 +514,7 @@ export default function AdminPage() {
           loadTeachers()
           loadMetrics()
         } else {
-          alert(data.error ?? 'Error al crear profesor')
+          showToast(data.error ?? 'Error al crear profesor', 'err')
         }
       }
     } finally {
@@ -501,13 +541,13 @@ export default function AdminPage() {
       if (res.ok) {
         setShowLinkModal(false)
         setLinkForm({ studentIds: [], teacherId: '', notes: '', selectedDays: [], selectedTimes: {} })
-        alert('✅ Alumno/Grupo vinculado exitosamente')
+        showToast('Alumno/Grupo vinculado exitosamente', 'ok')
         loadMetrics()
         loadStudents()
         loadGroups()
       } else {
         const data = await res.json()
-        alert(data.error || 'Error al vincular')
+        showToast(data.error || 'Error al vincular', 'err')
       }
     } finally {
       setLinkFormLoading(false)
@@ -563,11 +603,11 @@ export default function AdminPage() {
       })
       if (res.ok) {
         setShowEditGroupModal(false)
-        alert('✅ Horario/Grupo actualizado exitosamente')
+        showToast('Horario/Grupo actualizado exitosamente', 'ok')
         loadGroups()
       } else {
         const data = await res.json()
-        alert(data.error || 'Error al actualizar grupo')
+        showToast(data.error || 'Error al actualizar grupo', 'err')
       }
     } finally {
       setEditGroupLoading(false)
@@ -650,7 +690,7 @@ export default function AdminPage() {
       const exists = prev.studentIds.includes(id)
       if (exists) return { ...prev, studentIds: prev.studentIds.filter(x => x !== id) }
       if (prev.studentIds.length >= 3) {
-        alert('Límite de 3 personas para grupos vinculados')
+        showToast('Límite de 3 personas para grupos vinculados', 'err')
         return prev
       }
       return { ...prev, studentIds: [...prev.studentIds, id] }
@@ -711,8 +751,26 @@ export default function AdminPage() {
       </Head>
 
       <div className={styles.adminWrap}>
+        {/* ── Mobile Topbar (<960px) ── */}
+        <header className={`ll-glass ${styles.mobileAdminBar}`}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--s-2)' }}>
+            <button
+              type="button"
+              className="ll-btn ll-btn--ghost ll-btn--sm ll-btn--icon"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label={mobileMenuOpen ? 'Cerrar menú admin' : 'Abrir menú admin'}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X size={18} strokeWidth={2.1} /> : <Menu size={18} strokeWidth={2.1} />}
+            </button>
+            <LinguaLifeLogo size="sm" showText={false} />
+            <span className={styles.logoText}>Admin</span>
+          </div>
+          <ThemeToggle compact />
+        </header>
+
         {/* ── Sidebar ── */}
-        <aside className={styles.sidebar}>
+        <aside className={`${styles.sidebar} ${mobileMenuOpen ? styles.sidebarOpen : ''}`}>
           <div className={styles.sidebarLogo} style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '0.65rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
               <LinguaLifeLogo size="sm" showText={false} />
@@ -726,7 +784,7 @@ export default function AdminPage() {
               className={`${styles.navItem} ${tab === 'overview' ? styles.navItemActive : ''}`}
               onClick={() => setTab('overview')}
             >
-              <span className={styles.navIcon}>📥</span>
+              <span className={styles.navIcon}><Inbox size={18} strokeWidth={2.1} /></span>
               <span>Visión General</span>
             </button>
 
@@ -738,7 +796,7 @@ export default function AdminPage() {
                 style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                  <span className={styles.navIcon}>👥</span>
+                  <span className={styles.navIcon}><Users size={18} strokeWidth={2.1} /></span>
                   <span style={{ fontWeight: 600 }}>Directorio</span>
                 </div>
                 <span className={`${styles.categoryArrow} ${isDirectoryExpanded ? styles.categoryArrowExpanded : ''}`}>▶</span>
@@ -749,14 +807,14 @@ export default function AdminPage() {
                     className={`${styles.subNavItem} ${tab === 'students' ? styles.subNavItemActive : ''}`}
                     onClick={() => setTab('students')}
                   >
-                    <span className={styles.navIcon}>👩‍🎓</span>
+                    <span className={styles.navIcon}><GraduationCap size={17} strokeWidth={2.1} /></span>
                     <span>Alumnos</span>
                   </button>
                   <button 
                     className={`${styles.subNavItem} ${tab === 'teachers' ? styles.subNavItemActive : ''}`}
                     onClick={() => setTab('teachers')}
                   >
-                    <span className={styles.navIcon}>👨‍🏫</span>
+                    <span className={styles.navIcon}><UserCheck size={17} strokeWidth={2.1} /></span>
                     <span>Profesores</span>
                   </button>
                 </div>
@@ -768,7 +826,7 @@ export default function AdminPage() {
               className={`${styles.navItem} ${tab === 'groups' ? styles.navItemActive : ''}`}
               onClick={() => setTab('groups')}
             >
-              <span className={styles.navIcon}>📅</span>
+              <span className={styles.navIcon}><Calendar size={18} strokeWidth={2.1} /></span>
               <span>Agenda & Clases</span>
             </button>
 
@@ -780,7 +838,7 @@ export default function AdminPage() {
                 style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                  <span className={styles.navIcon}>🎬</span>
+                  <span className={styles.navIcon}><Clapperboard size={18} strokeWidth={2.1} /></span>
                   <span style={{ fontWeight: 600 }}>Contenido & Studio</span>
                 </div>
                 <span className={`${styles.categoryArrow} ${isContentExpanded ? styles.categoryArrowExpanded : ''}`}>▶</span>
@@ -791,35 +849,35 @@ export default function AdminPage() {
                     className={`${styles.subNavItem} ${tab === 'videobank' ? styles.subNavItemActive : ''}`}
                     onClick={() => setTab('videobank')}
                   >
-                    <span className={styles.navIcon}>📹</span>
+                    <span className={styles.navIcon}><Video size={17} strokeWidth={2.1} /></span>
                     <span>Video Bank</span>
                   </button>
                   <button 
                     className={`${styles.subNavItem} ${tab === 'scene_studio' ? styles.subNavItemActive : ''}`}
                     onClick={() => setTab('scene_studio')}
                   >
-                    <span className={styles.navIcon}>🔍</span>
+                    <span className={styles.navIcon}><Search size={17} strokeWidth={2.1} /></span>
                     <span>Studio Escenas</span>
                   </button>
                   <button 
                     className={`${styles.subNavItem} ${tab === 'flashcard_studio' ? styles.subNavItemActive : ''}`}
                     onClick={() => setTab('flashcard_studio')}
                   >
-                    <span className={styles.navIcon}>🃏</span>
+                    <span className={styles.navIcon}><Layers size={17} strokeWidth={2.1} /></span>
                     <span>Flashcards Studio</span>
                   </button>
                   <button 
                     className={styles.subNavItem}
                     onClick={() => router.push('/series-companion')}
                   >
-                    <span className={styles.navIcon}>📺</span>
+                    <span className={styles.navIcon}><Tv size={17} strokeWidth={2.1} /></span>
                     <span>Series Master</span>
                   </button>
                   <button 
                     className={styles.subNavItem}
                     onClick={() => router.push('/admin/story-studio')}
                   >
-                    <span className={styles.navIcon}>📖</span>
+                    <span className={styles.navIcon}><BookOpen size={17} strokeWidth={2.1} /></span>
                     <span>Story Studio</span>
                   </button>
                 </div>
@@ -847,32 +905,32 @@ export default function AdminPage() {
                 <>
                   <div className={styles.metricsGrid}>
                     <div className={`${styles.metricCard} ${styles.metricBlue}`}>
-                      <div className={styles.metricIcon}>👩‍🎓</div>
+                      <div className={styles.metricIcon}><GraduationCap size={20} strokeWidth={2.1} /></div>
                       <div className={styles.metricValue}>{metrics.totalStudents}</div>
                       <div className={styles.metricLabel}>Alumnos Totales</div>
                     </div>
                     <div className={`${styles.metricCard} ${styles.metricPurple}`}>
-                      <div className={styles.metricIcon}>👩‍🏫</div>
+                      <div className={styles.metricIcon}><UserCheck size={20} strokeWidth={2.1} /></div>
                       <div className={styles.metricValue}>{metrics.totalTeachers}</div>
                       <div className={styles.metricLabel}>Profesores Activos</div>
                     </div>
                     <div className={`${styles.metricCard} ${styles.metricGreen}`}>
-                      <div className={styles.metricIcon}>📅</div>
+                      <div className={styles.metricIcon}><Calendar size={20} strokeWidth={2.1} /></div>
                       <div className={styles.metricValue}>{metrics.upcomingSessionsCount}</div>
                       <div className={styles.metricLabel}>Clases Esta Semana</div>
                     </div>
                     <div className={`${styles.metricCard} ${styles.metricAmber}`}>
-                      <div className={styles.metricIcon}>✅</div>
+                      <div className={styles.metricIcon}><CheckCircle2 size={20} strokeWidth={2.1} /></div>
                       <div className={styles.metricValue}>{metrics.doneSessionsThisMonth}</div>
                       <div className={styles.metricLabel}>Clases Este Mes</div>
                     </div>
                     <div className={`${styles.metricCard} ${styles.metricRed}`}>
-                      <div className={styles.metricIcon}>🎟️</div>
+                      <div className={styles.metricIcon}><Ticket size={20} strokeWidth={2.1} /></div>
                       <div className={styles.metricValue}>{metrics.studentsWithTokens}</div>
                       <div className={styles.metricLabel}>Alumnos con Tokens</div>
                     </div>
-                    <div className={`${styles.metricCard} ${styles.metricAmber}`} style={{ '--metric-color': '#f59e0b' } as any}>
-                      <div className={styles.metricIcon}>🔄</div>
+                    <div className={`${styles.metricCard} ${styles.metricAmber}`} style={{ '--metric-color': 'var(--feedback-warn-ink)' } as any}>
+                      <div className={styles.metricIcon}><RefreshCw size={20} strokeWidth={2.1} /></div>
                       <div className={styles.metricValue}>{metrics.rescheduledThisMonth}</div>
                       <div className={styles.metricLabel}>Clases Reagendadas</div>
                     </div>
@@ -893,7 +951,7 @@ export default function AdminPage() {
                       <div className={styles.pendingSection}>
                         <div className={styles.pendingHeader}>
                           <h2 className={styles.sectionTitle} style={{ display: 'flex', alignItems: 'center', margin: 0 }}>
-                            <span>📥</span> Bandeja de Pendientes del Secretario
+                            <Inbox size={18} strokeWidth={2.1} /> <span>Bandeja de Pendientes</span>
                             {totalPending > 0 && <span className={styles.pendingBadge}>{totalPending}</span>}
                           </h2>
                           <div className={styles.pendingFilters}>
@@ -901,23 +959,23 @@ export default function AdminPage() {
                               Todos ({totalPending})
                             </button>
                             <button className={`${styles.filterChip} ${pendingFilter === 'teachers' ? styles.filterChipActive : ''}`} onClick={() => setPendingFilter('teachers')}>
-                              👨‍🏫 Profesores ({pendingTeachers.length})
+                              Profesores ({pendingTeachers.length})
                             </button>
                             <button className={`${styles.filterChip} ${pendingFilter === 'students' ? styles.filterChipActive : ''}`} onClick={() => setPendingFilter('students')}>
-                              👩‍🎓 Alumnos ({pendingStudents.length})
+                              Alumnos ({pendingStudents.length})
                             </button>
                             <button className={`${styles.filterChip} ${pendingFilter === 'ss' ? styles.filterChipActive : ''}`} onClick={() => setPendingFilter('ss')}>
-                              ⚠️ SS Docs ({ssAlertTeachers.length})
+                              SS Docs ({ssAlertTeachers.length})
                             </button>
                             <button className={`${styles.filterChip} ${pendingFilter === 'series' ? styles.filterChipActive : ''}`} onClick={() => setPendingFilter('series')}>
-                              📺 Series ({pendingSeries.length})
+                              Series ({pendingSeries.length})
                             </button>
                           </div>
                         </div>
 
                         {totalPending === 0 ? (
                           <div className={styles.emptyPending}>
-                            <span>🎉</span>
+                            <CheckCircle2 size={28} strokeWidth={2.1} color="var(--feedback-success-ink)" />
                             <h3>¡Todo al día! No hay pendientes operativos en este momento.</h3>
                           </div>
                         ) : (
@@ -926,21 +984,21 @@ export default function AdminPage() {
                             {(pendingFilter === 'all' || pendingFilter === 'teachers') && pendingTeachers.map(t => (
                               <div key={t.id} className={`${styles.pendingCard} ${styles.pendingCardAmber}`}>
                                 <div className={styles.pendingCardTop}>
-                                  <span className={styles.pendingTag}>👨‍🏫 Profesor Pendiente</span>
+                                  <span className={styles.pendingTag}><UserCheck size={13} strokeWidth={2.1} /> Profesor Pendiente</span>
                                   <span className={styles.pendingTime}>{t.timezone || 'América/Bogotá'}</span>
                                 </div>
                                 <h4 className={styles.pendingTitle}>{t.name}</h4>
                                 <p className={styles.pendingSub}>{t.email} {t.phone ? `· ${t.phone}` : ''}</p>
                                 <div className={styles.pendingActions}>
                                   <button className={styles.actionBtnPrimary} onClick={() => changeTeacherStatus(t, 'Active')}>
-                                    ✅ Aprobar
+                                    <Check size={14} strokeWidth={2.1} /> Aprobar
                                   </button>
                                   <button className={styles.actionBtnSecondary} onClick={() => openEditTeacher(t)}>
-                                    ✏️ Editar
+                                    <Pencil size={14} strokeWidth={2.1} /> Editar
                                   </button>
                                   {t.phone && (
                                     <button className={styles.actionBtnWa} onClick={() => openWhatsApp(t.phone, `Hola ${t.name}, tu registro como profesor en LinguaLife ha sido aprobado. ¡Bienvenido!`)}>
-                                      💬 WhatsApp
+                                      <MessageCircle size={14} strokeWidth={2.1} /> WhatsApp
                                     </button>
                                   )}
                                 </div>
@@ -951,21 +1009,21 @@ export default function AdminPage() {
                             {(pendingFilter === 'all' || pendingFilter === 'students') && pendingStudents.map(s => (
                               <div key={s.id} className={`${styles.pendingCard} ${styles.pendingCardBlue}`}>
                                 <div className={styles.pendingCardTop}>
-                                  <span className={styles.pendingTag}>👩‍🎓 Alumno Sin Profesor</span>
+                                  <span className={styles.pendingTag}><GraduationCap size={13} strokeWidth={2.1} /> Alumno Sin Profesor</span>
                                   <span className={styles.pendingTime}>{s.timezone || 'América/Bogotá'}</span>
                                 </div>
                                 <h4 className={styles.pendingTitle}>{s.name}</h4>
                                 <p className={styles.pendingSub}>{s.email} {s.interests ? `· ${Array.isArray(s.interests) ? s.interests.join(' · ') : s.interests}` : ''}</p>
                                 <div className={styles.pendingActions}>
                                   <button className={styles.actionBtnPrimary} onClick={() => { setLinkForm({ studentIds: [s.id], teacherId: '', notes: '', selectedDays: [], selectedTimes: {} }); setShowLinkModal(true); }}>
-                                    🔗 Asignar Profesor
+                                    <Link2 size={14} strokeWidth={2.1} /> Asignar Profesor
                                   </button>
                                   <button className={styles.actionBtnSecondary} onClick={() => openEditStudent(s)}>
-                                    ✏️ Editar
+                                    <Pencil size={14} strokeWidth={2.1} /> Editar
                                   </button>
                                   {s.phone && (
                                     <button className={styles.actionBtnWa} onClick={() => openWhatsApp(s.phone, `Hola ${s.name}, tu inscripción a LinguaLife está confirmada. Pronto te asignaremos profesor.`)}>
-                                      💬 WhatsApp
+                                      <MessageCircle size={14} strokeWidth={2.1} /> WhatsApp
                                     </button>
                                   )}
                                 </div>
@@ -978,7 +1036,7 @@ export default function AdminPage() {
                               return (
                                 <div key={`ss-${t.id}`} className={`${styles.pendingCard} ${styles.pendingCardRed}`}>
                                   <div className={styles.pendingCardTop}>
-                                    <span className={styles.pendingTag}>⚠️ Seguridad Social</span>
+                                    <span className={styles.pendingTag}><AlertTriangle size={13} strokeWidth={2.1} /> Seguridad Social</span>
                                     <span className={styles.pendingTime} style={{ color: ss.color }}>{ss.label}</span>
                                   </div>
                                   <h4 className={styles.pendingTitle}>{t.name}</h4>
@@ -986,15 +1044,15 @@ export default function AdminPage() {
                                   <div className={styles.pendingActions}>
                                     {t.ssDocumentUrl && (
                                       <button className={styles.actionBtnSecondary} onClick={() => window.open(t.ssDocumentUrl!, '_blank')}>
-                                        📄 Ver Doc
+                                        <FileText size={14} strokeWidth={2.1} /> Ver Doc
                                       </button>
                                     )}
                                     <button className={styles.actionBtnSecondary} onClick={() => openEditTeacher(t)}>
-                                      ✏️ Actualizar SS
+                                      <Pencil size={14} strokeWidth={2.1} /> Actualizar SS
                                     </button>
                                     {t.phone && (
                                       <button className={styles.actionBtnWa} onClick={() => openWhatsApp(t.phone, `Hola ${t.name}, te recordamos actualizar tu documento de Seguridad Social en LinguaLife.`)}>
-                                        💬 WhatsApp
+                                        <MessageCircle size={14} strokeWidth={2.1} /> WhatsApp
                                       </button>
                                     )}
                                   </div>
@@ -1006,18 +1064,18 @@ export default function AdminPage() {
                             {(pendingFilter === 'all' || pendingFilter === 'series') && pendingSeries.map(r => (
                               <div key={r.id} className={`${styles.pendingCard} ${styles.pendingCardPurple}`}>
                                 <div className={styles.pendingCardTop}>
-                                  <span className={styles.pendingTag}>📺 Solicitud de Serie</span>
+                                  <span className={styles.pendingTag}><Tv size={13} strokeWidth={2.1} /> Solicitud de Serie</span>
                                   <span className={styles.pendingTime}>{r.date && !isNaN(new Date(r.date).getTime()) ? new Date(r.date).toLocaleDateString('es-CO') : 'Reciente'}</span>
                                 </div>
                                 <h4 className={styles.pendingTitle}>{r.studentName}</h4>
                                 <p className={styles.pendingSub}>Serie deseada: <strong>{r.seriesName}</strong></p>
                                 <div className={styles.pendingActions}>
                                   <button className={styles.actionBtnPrimary} onClick={() => router.push('/series-companion')}>
-                                    🎬 Ir a Series Master
+                                    <Clapperboard size={14} strokeWidth={2.1} /> Ir a Series Master
                                   </button>
                                   {r.whatsapp && (
                                     <button className={styles.actionBtnWa} onClick={() => openWhatsApp(r.whatsapp, `Hola ${r.studentName}, estamos procesando tu solicitud para la serie ${r.seriesName}.`)}>
-                                      💬 WhatsApp
+                                      <MessageCircle size={14} strokeWidth={2.1} /> WhatsApp
                                     </button>
                                   )}
                                 </div>
@@ -1041,30 +1099,30 @@ export default function AdminPage() {
                 <div style={{ display: 'flex', gap: '0.75rem' }}>
                   <button 
                     className={styles.addBtn} 
-                    style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', border: 'none' }}
+                    style={{ background: 'var(--feedback-success)', color: 'var(--on-success)', border: 'none' }}
                     onClick={activateAllPocketCoach}
                     title="Activa el Pocket Coach para todos los estudiantes con número de WhatsApp válido"
                   >
-                    🤖 Activar Pocket Coach Global
+                    <Zap size={15} strokeWidth={2.1} /> Activar Pocket Coach Global
                   </button>
                   <button 
                     className={styles.addBtn} 
-                    style={{ background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)', border: 'none' }}
+                    style={{ background: 'var(--action-guide)', color: 'var(--on-guide)', border: 'none' }}
                     onClick={triggerManualDispatch}
                     title="Dispara inmediatamente el envío del Micro-Drop a los alumnos activos"
                   >
-                    ⚡ Enviar Micro-Drop Manual
+                    <Zap size={15} strokeWidth={2.1} /> Enviar Micro-Drop Manual
                   </button>
                   <button 
                     className={styles.addBtn} 
-                    style={{ background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%)', border: 'none' }}
+                    style={{ background: 'var(--action-ai)', color: 'var(--on-ai)', border: 'none' }}
                     onClick={rerollDiceSchedule}
                     title="Tira el dado para sortear una nueva hora aleatoria para el despacho de mañana (8:30 AM - 6:00 PM COT)"
                   >
-                    🎲 Re-tirar Dado
+                    <Dices size={15} strokeWidth={2.1} /> Re-tirar Dado
                   </button>
                   <button className={styles.addBtn} onClick={openCreateStudent}>+ Nuevo Alumno</button>
-                  <button className={styles.addBtnSecondary} onClick={() => { setLinkForm({ studentIds: [], teacherId: '', notes: '', selectedDays: [], selectedTimes: {} }); setShowLinkModal(true); }}>🔗 Vincular Grupo</button>
+                  <button className={styles.addBtnSecondary} onClick={() => { setLinkForm({ studentIds: [], teacherId: '', notes: '', selectedDays: [], selectedTimes: {} }); setShowLinkModal(true); }}> Vincular Grupo</button>
                 </div>
               </div>
 
@@ -1072,7 +1130,7 @@ export default function AdminPage() {
               <div className={styles.filterRow}>
                 <input
                   className={styles.searchInput}
-                  placeholder="🔍 Buscar por nombre o email..."
+                  placeholder="Buscar por nombre o email..."
                   value={studentSearch}
                   onChange={e => setStudentSearch(e.target.value)}
                 />
@@ -1122,7 +1180,7 @@ export default function AdminPage() {
                           <td className={styles.emailCell}>{s.email || '—'}</td>
                           <td className={styles.tzCell} style={{ opacity: 0.5 }}>Próximamente</td>
                           <td>
-                            <span style={{ fontWeight: 'bold', color: s.classesRemaining <= 2 ? '#ef4444' : '#10b981' }}>{s.classesRemaining}</span>
+                            <span style={{ fontWeight: 'bold', color: s.classesRemaining <= 2 ? 'var(--feedback-danger-ink)' : 'var(--feedback-success-ink)' }}>{s.classesRemaining}</span>
                           </td>
                           <td>
                             <div className={styles.tokenCell}>
@@ -1159,35 +1217,35 @@ export default function AdminPage() {
                                 border: '1px solid',
                                 transition: 'all 0.15s ease',
                                 background: (s.pocketCoachStatus || '').toLowerCase() === 'active' 
-                                  ? 'rgba(16, 185, 129, 0.15)' 
-                                  : 'rgba(239, 68, 68, 0.15)',
+                                  ? 'var(--feedback-success-bg)' 
+                                  : 'var(--feedback-danger-bg)',
                                 color: (s.pocketCoachStatus || '').toLowerCase() === 'active' 
-                                  ? '#34d399' 
-                                  : '#f87171',
+                                  ? 'var(--feedback-success-ink)' 
+                                  : 'var(--feedback-danger-ink)',
                                 borderColor: (s.pocketCoachStatus || '').toLowerCase() === 'active' 
-                                  ? 'rgba(16, 185, 129, 0.4)' 
-                                  : 'rgba(239, 68, 68, 0.4)'
+                                  ? 'color-mix(in srgb, var(--feedback-success) 40%, transparent)' 
+                                  : 'color-mix(in srgb, var(--feedback-danger) 40%, transparent)'
                               }}
                               title="Haz clic para activar/pausar Pocket Coach"
                             >
-                              {(s.pocketCoachStatus || '').toLowerCase() === 'active' ? '🟢 Activo' : '⚪ Pausado'}
+                              {(s.pocketCoachStatus || '').toLowerCase() === 'active' ? 'Activo' : 'Pausado'}
                             </button>
                           </td>
                           <td>
-                            <button className={styles.editBtn} onClick={() => openEditStudent(s)}>✏️ Editar</button>
+                            <button className={styles.editBtn} onClick={() => openEditStudent(s)}><Pencil size={14} strokeWidth={2.1} /> Editar</button>
                             <button 
                               className={styles.editBtn} 
-                              style={{ marginLeft: '0.5rem', background: 'rgba(59,130,246,0.1)', color: '#3b82f6', borderColor: 'rgba(59,130,246,0.2)' }} 
+                              style={{ marginLeft: '0.5rem', background: 'var(--guide-bg)', color: 'var(--guide-ink)', borderColor: 'color-mix(in srgb, var(--cyan) 35%, transparent)' }} 
                               onClick={() => { setLinkForm({ studentIds: [s.id], teacherId: '', notes: '', selectedDays: [], selectedTimes: {} }); setShowLinkModal(true); }}
                             >
-                              🔗 Asignar
+                              <Link2 size={14} strokeWidth={2.1} /> Asignar
                             </button>
                             <button 
                               className={styles.editBtn} 
-                              style={{ marginLeft: '0.5rem', background: 'rgba(16, 185, 129, 0.15)', color: '#10b981', borderColor: 'rgba(16, 185, 129, 0.3)' }} 
+                              style={{ marginLeft: '0.5rem', background: 'var(--feedback-success-bg)', color: 'var(--feedback-success-ink)', borderColor: 'color-mix(in srgb, var(--feedback-success) 35%, transparent)' }} 
                               onClick={() => openSimulator(s)}
                             >
-                              🧪 Simulador
+                              <FlaskConical size={14} strokeWidth={2.1} /> Simulador
                             </button>
                           </td>
                         </tr>
@@ -1210,7 +1268,7 @@ export default function AdminPage() {
               <div className={styles.filterRow}>
                 <input
                   className={styles.searchInput}
-                  placeholder="🔍 Buscar por nombre o email..."
+                  placeholder="Buscar por nombre o email..."
                   value={teacherSearch}
                   onChange={e => setTeacherSearch(e.target.value)}
                 />
@@ -1283,11 +1341,11 @@ export default function AdminPage() {
                           </td>
                           <td>
                             {t.meetingLink ? (
-                              <a href={t.meetingLink} target="_blank" rel="noreferrer" className={styles.meetLink}>🔗 Meet</a>
+                              <a href={t.meetingLink} target="_blank" rel="noreferrer" className={styles.meetLink}><Link2 size={14} strokeWidth={2.1} /> Meet</a>
                             ) : '—'}
                           </td>
                           <td>
-                            <button className={styles.editBtn} onClick={() => openEditTeacher(t)}>✏️ Editar</button>
+                            <button className={styles.editBtn} onClick={() => openEditTeacher(t)}><Pencil size={14} strokeWidth={2.1} /> Editar</button>
                           </td>
                         </tr>
                       ))}
@@ -1303,7 +1361,7 @@ export default function AdminPage() {
             <div className={styles.tabContent}>
               <div className={styles.pageHeader}>
                 <h1 className={styles.pageTitle}>Video Bank</h1>
-                <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                <span style={{ fontSize: '0.85rem', color: 'var(--ink-2)' }}>
                   Curación de videos nativos para el banco de contenido
                 </span>
               </div>
@@ -1325,7 +1383,7 @@ export default function AdminPage() {
                   className={styles.addBtn} 
                   onClick={() => { setLinkForm({ studentIds: [], teacherId: '', notes: '', selectedDays: [], selectedTimes: {} }); setShowLinkModal(true); }}
                 >
-                  🔗 + Asignar Clase / Pareja / Familia
+                  <Plus size={15} strokeWidth={2.1} /> Asignar Clase / Pareja / Familia
                 </button>
               </div>
 
@@ -1342,13 +1400,13 @@ export default function AdminPage() {
                     className={`${styles.filterChip} ${scheduleFilter === 'individual' ? styles.filterChipActive : ''}`} 
                     onClick={() => setScheduleFilter('individual')}
                   >
-                    👤 1-a-1 Individuales ({acquaintanceGroups.filter(g => g.studentIds.length === 1).length})
+                    1-a-1 Individuales ({acquaintanceGroups.filter(g => g.studentIds.length === 1).length})
                   </button>
                   <button 
                     className={`${styles.filterChip} ${scheduleFilter === 'group' ? styles.filterChipActive : ''}`} 
                     onClick={() => setScheduleFilter('group')}
                   >
-                    👥 Pareja / Grupo Familiar ({acquaintanceGroups.filter(g => g.studentIds.length > 1).length})
+                    Pareja / Grupo Familiar ({acquaintanceGroups.filter(g => g.studentIds.length > 1).length})
                   </button>
                 </div>
               </div>
@@ -1394,12 +1452,12 @@ export default function AdminPage() {
                             <tr key={g.id} className={styles.tableRow}>
                               <td>
                                 {isIndividual ? (
-                                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', padding: '0.25rem 0.65rem', borderRadius: '6px', background: 'rgba(59, 130, 246, 0.12)', color: '#60a5fa', fontSize: '0.75rem', fontWeight: 600, border: '1px solid rgba(59, 130, 246, 0.25)' }}>
-                                    👤 1-a-1 Individual
+                                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', padding: '0.25rem 0.65rem', borderRadius: '6px', background: 'var(--guide-bg)', color: 'var(--guide-ink)', fontSize: '0.75rem', fontWeight: 600, border: '1px solid color-mix(in srgb, var(--action-guide) 30%, transparent)' }}>
+                                    <User size={13} strokeWidth={2.1} /> 1-a-1 Individual
                                   </span>
                                 ) : (
-                                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', padding: '0.25rem 0.65rem', borderRadius: '6px', background: 'rgba(168, 85, 247, 0.12)', color: '#c084fc', fontSize: '0.75rem', fontWeight: 600, border: '1px solid rgba(168, 85, 247, 0.25)' }}>
-                                    👥 Pareja / Familia ({g.studentIds.length})
+                                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', padding: '0.25rem 0.65rem', borderRadius: '6px', background: 'var(--ai-bg)', color: 'var(--ai-ink)', fontSize: '0.75rem', fontWeight: 600, border: '1px solid color-mix(in srgb, var(--action-ai) 30%, transparent)' }}>
+                                    Pareja / Familia ({g.studentIds.length})
                                   </span>
                                 )}
                               </td>
@@ -1409,13 +1467,13 @@ export default function AdminPage() {
                                       const s = students.find(x => x.id === sid)
                                       return (
                                         <div key={sid} style={{ fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(255,255,255,0.03)', padding: '0.2rem 0.6rem', borderRadius: '4px' }}>
-                                          👤 {s?.name || 'Cargando...'}
+                                          <User size={13} strokeWidth={2.1} /> {s?.name || 'Cargando...'}
                                           {g.studentIds.length > 1 && (
                                             <button 
                                               onClick={() => deleteGroup(g.id, 'conocidos', sid)} 
-                                              style={{ color: '#ef4444', background: 'none', border: 'none', cursor: 'pointer', padding: 0, marginLeft: 'auto' }}
+                                              style={{ color: 'var(--feedback-danger-ink)', background: 'none', border: 'none', cursor: 'pointer', padding: 0, marginLeft: 'auto' }}
                                               title="Remover de esta pareja/grupo"
-                                            >✕</button>
+                                            ><X size={16} strokeWidth={2.1} /></button>
                                           )}
                                         </div>
                                       )
@@ -1430,7 +1488,7 @@ export default function AdminPage() {
                                     if (Array.isArray(g.days) && g.days.length > 0) {
                                       return g.days.map((day: string, idx: number) => (
                                         <div key={day}>
-                                          📅 <strong>{day}</strong>: {timesArray[idx] || timesArray[0] || 'Sin hora'}
+                                          <Calendar size={13} strokeWidth={2.1} /> <strong>{day}</strong>: {timesArray[idx] || timesArray[0] || 'Sin hora'}
                                         </div>
                                       ))
                                     }
@@ -1440,8 +1498,8 @@ export default function AdminPage() {
                               </td>
                               <td style={{ maxWidth: '150px', whiteSpace: 'normal', fontSize: '0.75rem', opacity: 0.7 }}>{g.notes || '—'}</td>
                               <td>
-                                <button className={styles.editBtn} onClick={() => openEditGroup(g)}>✏️ Editar Horario</button>
-                                <button className={styles.editBtn} style={{ marginLeft: '0.5rem', color: '#ef4444', borderColor: 'rgba(239, 68, 68, 0.2)' }} onClick={() => deleteGroup(g.id, 'conocidos')}>🗑️ Eliminar</button>
+                                <button className={styles.editBtn} onClick={() => openEditGroup(g)}><Pencil size={14} strokeWidth={2.1} /> Editar Horario</button>
+                                <button className={styles.editBtn} style={{ marginLeft: '0.5rem', color: 'var(--feedback-danger-ink)', borderColor: 'color-mix(in srgb, var(--feedback-danger) 35%, transparent)' }} onClick={() => deleteGroup(g.id, 'conocidos')}><Trash2 size={14} strokeWidth={2.1} /> Eliminar</button>
                               </td>
                             </tr>
                           )
@@ -1474,8 +1532,8 @@ export default function AdminPage() {
         <div className={styles.modalOverlay} onClick={() => setShowStudentModal(false)}>
           <div className={styles.modal} onClick={e => e.stopPropagation()}>
             <div className={styles.modalHeader}>
-              <span>{editStudent ? '✏️ Editar Alumno' : '➕ Vincular Nuevo Alumno'}</span>
-              <button className={styles.modalClose} onClick={() => setShowStudentModal(false)}>✕</button>
+              <span>{editStudent ? '<Pencil size={14} strokeWidth={2.1} /> Editar Alumno' : ' Vincular Nuevo Alumno'}</span>
+              <button className={styles.modalClose} onClick={() => setShowStudentModal(false)}><X size={16} strokeWidth={2.1} /></button>
             </div>
             <div className={styles.modalBody}>
               {!editStudent && (
@@ -1496,7 +1554,7 @@ export default function AdminPage() {
               <textarea className={styles.fieldTextarea} value={studentForm.notes} onChange={e => setStudentForm(f => ({ ...f, notes: e.target.value }))} placeholder="Ej: Nivel A2, interesado en negocios..." rows={3} />
               {!editStudent && (
                 <div className={styles.pinHint}>
-                  🔐 Se generará automáticamente un PIN de 6 caracteres y se asignará al alumno.
+                  Se generará automáticamente un PIN de 6 caracteres para el alumno.
                 </div>
               )}
             </div>
@@ -1515,8 +1573,8 @@ export default function AdminPage() {
         <div className={styles.modalOverlay} onClick={() => setShowTeacherModal(false)}>
           <div className={styles.modal} onClick={e => e.stopPropagation()}>
             <div className={styles.modalHeader}>
-              <span>{editTeacher ? '✏️ Editar Profesor' : '➕ Vincular Nuevo Profesor'}</span>
-              <button className={styles.modalClose} onClick={() => setShowTeacherModal(false)}>✕</button>
+              <span>{editTeacher ? '<Pencil size={14} strokeWidth={2.1} /> Editar Profesor' : ' Vincular Nuevo Profesor'}</span>
+              <button className={styles.modalClose} onClick={() => setShowTeacherModal(false)}><X size={16} strokeWidth={2.1} /></button>
             </div>
             <div className={styles.modalBody}>
               {!editTeacher && (
@@ -1537,7 +1595,7 @@ export default function AdminPage() {
               <input className={styles.fieldInput} value={teacherForm.meetingLink} onChange={e => setTeacherForm(f => ({ ...f, meetingLink: e.target.value }))} placeholder="https://meet.google.com/..." />
               {!editTeacher && (
                 <div className={styles.pinHint}>
-                  🔐 Se generará automáticamente un PIN de 6 caracteres y se asignará al profesor.
+                  Se generará automáticamente un PIN de 6 caracteres para el profesor.
                 </div>
               )}
             </div>
@@ -1555,12 +1613,12 @@ export default function AdminPage() {
       {newPinAlert && (
         <div className={styles.modalOverlay} onClick={() => setNewPinAlert(null)}>
           <div className={styles.pinModal} onClick={e => e.stopPropagation()}>
-            <div className={styles.pinModalIcon}>🎉</div>
+            <div className={styles.pinModalIcon}><KeyRound size={28} strokeWidth={2.1} /></div>
             <h2 className={styles.pinModalTitle}>¡Registrado exitosamente!</h2>
             <p className={styles.pinModalName}>{newPinAlert.name}</p>
             <div className={styles.pinDisplay}>{newPinAlert.pin}</div>
             <p className={styles.pinModalSub}>Guarda y comparte este PIN con el usuario. Necesitará recordarlo para acceder a la plataforma.</p>
-            <button className={styles.submitBtn} onClick={() => setNewPinAlert(null)}>Entendido ✓</button>
+            <button className={styles.submitBtn} onClick={() => setNewPinAlert(null)}>Entendido</button>
           </div>
         </div>
       )}
@@ -1570,20 +1628,20 @@ export default function AdminPage() {
         <div className={styles.modalOverlay} onClick={() => setShowLinkModal(false)}>
           <div className={styles.modal} onClick={e => e.stopPropagation()}>
             <div className={styles.modalHeader}>
-              <span>🔗 Asignar Clase (1-a-1 o Pareja / Grupo Familiar)</span>
-              <button className={styles.modalClose} onClick={() => setShowLinkModal(false)}>✕</button>
+              <span><Link2 size={14} strokeWidth={2.1} /> Asignar Clase (1-a-1 o Pareja / Grupo Familiar)</span>
+              <button className={styles.modalClose} onClick={() => setShowLinkModal(false)}><X size={16} strokeWidth={2.1} /></button>
             </div>
             <div className={styles.modalBody}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                 <span className={styles.fieldLabel}>Alumnos Vinculados (Máx 3)</span>
                 {linkForm.studentIds.length === 1 && (
-                  <span style={{ fontSize: '0.75rem', color: '#60a5fa', fontWeight: 600, background: 'rgba(59, 130, 246, 0.15)', padding: '0.15rem 0.5rem', borderRadius: '4px' }}>
-                    👤 Clase Individual 1-a-1
+                  <span style={{ fontSize: '0.75rem', color: 'var(--guide-ink)', fontWeight: 600, background: 'var(--guide-bg)', padding: '0.15rem 0.5rem', borderRadius: '4px' }}>
+                    Clase Individual 1-a-1
                   </span>
                 )}
                 {linkForm.studentIds.length > 1 && (
-                  <span style={{ fontSize: '0.75rem', color: '#c084fc', fontWeight: 600, background: 'rgba(168, 85, 247, 0.15)', padding: '0.15rem 0.5rem', borderRadius: '4px' }}>
-                    👥 Pareja / Grupo Familiar ({linkForm.studentIds.length} pers)
+                  <span style={{ fontSize: '0.75rem', color: 'var(--ai-ink)', fontWeight: 600, background: 'var(--ai-bg)', padding: '0.15rem 0.5rem', borderRadius: '4px' }}>
+                    Pareja / Grupo Familiar ({linkForm.studentIds.length} pers)
                   </span>
                 )}
               </div>
@@ -1648,7 +1706,7 @@ export default function AdminPage() {
                   const affinityText = matchCount > 0 ? `· ${matchCount} gusto${matchCount > 1 ? 's' : ''} en común` : '· Sin gustos en común'
 
                   return (
-                    <option key={t.id} value={t.id} style={{ background: '#121218', color: '#fff' }}>
+                    <option key={t.id} value={t.id} style={{ background: 'var(--card)', color: 'var(--ink)' }}>
                       {t.name} — {availabilityText} {affinityText}
                     </option>
                   )
@@ -1717,7 +1775,7 @@ export default function AdminPage() {
                 </>
               )}
               {linkForm.studentIds.length > 0 && getSortedTeachers().length === 0 && (
-                  <p style={{ fontSize: '0.7rem', color: '#ef4444' }}>⚠️ No hay profesores con disponibilidad coincidente para este grupo.</p>
+                  <p style={{ fontSize: '0.8rem', color: 'var(--feedback-danger-ink)' }}>No hay profesores con disponibilidad coincidente para este grupo.</p>
               )}
 
               <label className={styles.fieldLabel}>Notas (Opcional)</label>
@@ -1747,8 +1805,8 @@ export default function AdminPage() {
         <div className={styles.modalOverlay} onClick={() => setShowEditGroupModal(false)}>
           <div className={styles.modal} onClick={e => e.stopPropagation()}>
             <div className={styles.modalHeader}>
-              <span>✏️ Editar Horario / Grupo</span>
-              <button className={styles.modalClose} onClick={() => setShowEditGroupModal(false)}>✕</button>
+              <span><Pencil size={14} strokeWidth={2.1} /> Editar Horario / Grupo</span>
+              <button className={styles.modalClose} onClick={() => setShowEditGroupModal(false)}><X size={16} strokeWidth={2.1} /></button>
             </div>
             <div className={styles.modalBody}>
               <label className={styles.fieldLabel}>Alumnos Vinculados</label>
@@ -1857,15 +1915,15 @@ export default function AdminPage() {
         <div className={styles.modalOverlay} onClick={() => setShowSimulatorModal(false)}>
           <div className={styles.modal} style={{ maxWidth: '650px' }} onClick={e => e.stopPropagation()}>
             <div className={styles.modalHeader}>
-              <span>🧪 Control del Simulador de Clases & Pruebas</span>
-              <button className={styles.modalClose} onClick={() => setShowSimulatorModal(false)}>✕</button>
+              <span>Control del Simulador de Clases y Pruebas</span>
+              <button className={styles.modalClose} onClick={() => setShowSimulatorModal(false)}><X size={16} strokeWidth={2.1} /></button>
             </div>
             <div className={styles.modalBody}>
               <div style={{ background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.2)', padding: '0.85rem 1rem', borderRadius: '10px', marginBottom: '1.25rem' }}>
-                <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#10b981' }}>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--feedback-success-ink)' }}>
                   Alumno: {simulatorStudent.name}
                 </div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.2rem', display: 'flex', gap: '1rem' }}>
+                <div style={{ fontSize: '0.8rem', color: 'var(--ink-2)', marginTop: '0.2rem', display: 'flex', gap: '1rem' }}>
                   <span>Saldo de Clases: <strong>{simulatorStudent.classesRemaining}</strong></span>
                   <span>Tokens de Reposición: <strong>{simulatorStudent.tokens}</strong></span>
                   <span>Estado: <strong>{simulatorStudent.status}</strong></span>
@@ -1876,17 +1934,17 @@ export default function AdminPage() {
               {simulatorResult && (
                 <div style={{ 
                   background: simulatorResult.error ? 'rgba(239, 68, 68, 0.15)' : 'rgba(59, 130, 246, 0.15)', 
-                  border: `1px solid ${simulatorResult.error ? '#ef4444' : '#3b82f6'}`, 
+                  border: `1px solid ${simulatorResult.error ? 'var(--feedback-danger)' : 'var(--cyan)'}`, 
                   borderRadius: '8px', 
                   padding: '0.85rem 1rem', 
                   fontSize: '0.85rem', 
                   marginBottom: '1.25rem',
-                  color: simulatorResult.error ? '#f87171' : '#60a5fa'
+                  color: simulatorResult.error ? 'var(--feedback-danger-ink)' : 'var(--guide-ink)'
                 }}>
                   {simulatorResult.error ? (
-                    <div>❌ <strong>Error:</strong> {simulatorResult.error}</div>
+                    <div><strong>Error:</strong> {simulatorResult.error}</div>
                   ) : (
-                    <div>✅ {simulatorResult.message}</div>
+                    <div>{simulatorResult.message}</div>
                   )}
                 </div>
               )}
@@ -1896,12 +1954,12 @@ export default function AdminPage() {
                 <div className={styles.fieldLabel} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <span>⏩</span> 1. Avanzar 1 Clase (Simular avance de 1 en 1)
                 </div>
-                <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '0.2rem 0 0.6rem' }}>
+                <p style={{ fontSize: '0.78rem', color: 'var(--ink-2)', margin: '0.2rem 0 0.6rem' }}>
                   Simula la finalización de la clase actual, la marca como vista ("Seen") en el historial y avanza al siguiente tema del currículo.
                 </p>
                 <button 
                   className={styles.addBtn}
-                  style={{ background: '#10b981', boxShadow: '0 4px 12px rgba(16,185,129,0.3)', width: '100%' }}
+                  style={{ background: 'var(--feedback-success)', color: 'var(--on-success)', width: '100%' }}
                   onClick={() => runSimulatorAction('advance_one')}
                   disabled={simulatorLoading}
                 >
@@ -1912,9 +1970,9 @@ export default function AdminPage() {
               {/* Action 2: Set Class N */}
               <div style={{ marginBottom: '1.25rem', paddingBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
                 <div className={styles.fieldLabel} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span>🎯</span> 2. Estructurar Posición en Clase Específica (Saltar a Clase N)
+                  <Target size={16} strokeWidth={2.1} /> <span>2. Estructurar Posición en Clase Específica (Saltar a Clase N)</span>
                 </div>
-                <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '0.2rem 0 0.6rem' }}>
+                <p style={{ fontSize: '0.78rem', color: 'var(--ink-2)', margin: '0.2rem 0 0.6rem' }}>
                   Asigna al alumno en la clase N (ej. Clase 5) y asume que ha visto todas las anteriores (1 a N-1) reflejándolas en su historial.
                 </p>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -1942,9 +2000,9 @@ export default function AdminPage() {
               {/* Action 3: Set Plan Classes & Tokens */}
               <div style={{ marginBottom: '1.25rem', paddingBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
                 <div className={styles.fieldLabel} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span>💳</span> 3. Paquete de Clases Pagas & Tokens (4, 8 o 12 clases)
+                  <CreditCard size={16} strokeWidth={2.1} /> <span>3. Paquete de Clases Pagas & Tokens (4, 8 o 12 clases)</span>
                 </div>
-                <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '0.2rem 0 0.6rem' }}>
+                <p style={{ fontSize: '0.78rem', color: 'var(--ink-2)', margin: '0.2rem 0 0.6rem' }}>
                   Configura directamente el saldo de clases disponibles del plan contratado (1, 2 o 3 clases/semana) y sus tokens de reposición reales.
                 </p>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: '0.5rem', alignItems: 'flex-end' }}>
@@ -1972,7 +2030,7 @@ export default function AdminPage() {
                   </div>
                   <button 
                     className={styles.addBtnSecondary}
-                    style={{ borderColor: '#10b981', color: '#10b981', height: '38px' }}
+                    style={{ borderColor: 'color-mix(in srgb, var(--feedback-success) 45%, transparent)', color: 'var(--feedback-success-ink)', height: '38px' }}
                     onClick={() => runSimulatorAction('set_plan_and_tokens', { planClasses, tokens: simTokens })}
                     disabled={simulatorLoading}
                   >
@@ -1984,9 +2042,9 @@ export default function AdminPage() {
               {/* Action 4: Assign Manual Class */}
               <div style={{ marginBottom: '1.25rem', paddingBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
                 <div className={styles.fieldLabel} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span>📅</span> 4. Asignación Manual de Clase (Consumo de Token/Crédito)
+                  <Calendar size={16} strokeWidth={2.1} /> <span>4. Asignación Manual de Clase (Consumo de Token/Crédito)</span>
                 </div>
-                <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '0.2rem 0 0.6rem' }}>
+                <p style={{ fontSize: '0.78rem', color: 'var(--ink-2)', margin: '0.2rem 0 0.6rem' }}>
                   Agenda una lección futura para este estudiante descontando 1 crédito de su saldo.
                 </p>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBottom: '0.5rem' }}>
@@ -2003,11 +2061,11 @@ export default function AdminPage() {
                 </div>
                 <button 
                   className={styles.addBtnSecondary}
-                  style={{ width: '100%', borderColor: 'rgba(124, 58, 237, 0.4)', color: '#c084fc' }}
+                  style={{ width: '100%', borderColor: 'color-mix(in srgb, var(--purple) 40%, transparent)', color: 'var(--ai-ink)' }}
                   onClick={() => runSimulatorAction('assign_manual', { teacherId: manualTeacherId, scheduledDate: manualDate ? new Date(manualDate).toISOString() : undefined })}
                   disabled={simulatorLoading || !manualTeacherId}
                 >
-                  📅 Agendar Clase Manual & Consumir Token
+                  <Calendar size={15} strokeWidth={2.1} /> Agendar Clase Manual & Consumir Token
                 </button>
               </div>
 
@@ -2016,17 +2074,17 @@ export default function AdminPage() {
                 <div>
                   <button 
                     className={styles.editBtn}
-                    style={{ width: '100%', padding: '0.65rem', color: '#ef4444', borderColor: 'rgba(239,68,68,0.3)', background: 'rgba(239,68,68,0.1)' }}
+                    style={{ width: '100%', padding: '0.65rem', color: 'var(--feedback-danger-ink)', borderColor: 'color-mix(in srgb, var(--feedback-danger) 35%, transparent)', background: 'var(--feedback-danger-bg)' }}
                     onClick={() => runSimulatorAction('test_cancel')}
                     disabled={simulatorLoading}
                   >
-                    ❌ Simular Cancelación (Regla 24h)
+                    Simular Cancelación (Regla 24h)
                   </button>
                 </div>
                 <div>
                   <button 
                     className={styles.editBtn}
-                    style={{ width: '100%', padding: '0.65rem', color: '#f59e0b', borderColor: 'rgba(245,158,11,0.3)', background: 'rgba(245,158,11,0.1)' }}
+                    style={{ width: '100%', padding: '0.65rem', color: 'var(--feedback-warn-ink)', borderColor: 'color-mix(in srgb, var(--yellow) 40%, transparent)', background: 'var(--feedback-warn-bg)' }}
                     onClick={() => runSimulatorAction('reset')}
                     disabled={simulatorLoading}
                   >
@@ -2041,6 +2099,7 @@ export default function AdminPage() {
           </div>
         </div>
       )}
+      <Toast message={toast?.msg ?? null} tone={toast?.tone ?? 'neutral'} />
     </>
   )
 }

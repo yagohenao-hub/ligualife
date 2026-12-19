@@ -2,15 +2,15 @@ import React from 'react'
 import Head from 'next/head'
 import {
   ArrowRight,
-  Award,
   Calendar,
   Clock,
-  Info,
   RotateCcw,
   Star,
+  Ticket,
 } from 'lucide-react'
-import styles from '@/styles/StudentDashboard.module.css'
+import styles from '@/styles/StudentClasses.module.css'
 import { StudentAppShell } from '@/components/student/StudentAppShell'
+import { Badge, Button, EmptyState, Skeleton, Tile } from '@/components/ui'
 import { useStudentPortal } from '@/context/StudentPortalContext'
 import {
   formatRecurrenceDays,
@@ -36,199 +36,215 @@ export default function StudentClassesPage() {
   return (
     <StudentAppShell activeNav="classes">
       <Head>
-        <title>Clases &amp; Agenda — LinguaLife</title>
-        <meta name="description" content="Consulta tus próximas clases, horario regular, tokens de reposición y calificación docente." />
+        <title>Clases y Agenda — LinguaLife</title>
+        <meta
+          name="description"
+          content="Consulta tus próximas clases, horario regular, tokens de reposición y calificación docente."
+        />
       </Head>
 
       {profile && (
-        <>
+        <div className={styles.stack}>
           <header className={styles.pageHeader}>
             <div>
-              <h1 className={styles.pageTitle}>Clases &amp; Agenda</h1>
-              <div className={styles.contextMetaLine}>
-                <span className={styles.metaPillStrong}>Ciclo {cycleNumber}</span>
-                <span className={styles.metaDot}>•</span>
-                <span>{completed.length} clases vistas</span>
-                <span className={styles.metaDot}>•</span>
+              <h1 className={styles.pageTitle}>Clases y Agenda</h1>
+              <div className={styles.contextMeta}>
+                <Badge variant="ai">Ciclo {cycleNumber}</Badge>
+                <span className={styles.metaDot} aria-hidden="true">·</span>
+                <span>{completed.length} vistas</span>
+                <span className={styles.metaDot} aria-hidden="true">·</span>
                 <span>{upcoming.length} programadas</span>
               </div>
             </div>
 
             {profile.teacherId && (
-              <button
-                type="button"
-                className={styles.headerBtn}
-                onClick={openScheduleModal}
-                title="Ver disponibilidad regular de tu profesor"
-              >
-                <Calendar size={14} />
-                <span>Ajustar Horario Regular</span>
-              </button>
+              <Button variant="ghost" size="sm" onClick={openScheduleModal}>
+                <Calendar size={15} strokeWidth={2.1} />
+                <span>Ver horario del profesor</span>
+              </Button>
             )}
           </header>
 
-          {/* === Tarjeta de Horario Regular & Profesor === */}
+          {/* Tarjeta de Horario Regular */}
           {profile.teacherName && (
-            <div className={styles.regularScheduleCard} style={{ marginBottom: '1.35rem' }}>
-              <div className={styles.scheduleDetailGroup}>
-                <Calendar size={18} color="#38bdf8" />
-                <div>
-                  <span style={{ fontWeight: 700 }}>Horario Regular:</span>{' '}
-                  <span>
-                    {formatRecurrenceDays(profile.recurrenceDay)} —{' '}
-                    {profile.recurrenceTime || 'Hora por confirmar'}
+            <Tile as="section" aria-label="Horario regular">
+              <div className={styles.scheduleRow}>
+                <div className={styles.scheduleLeft}>
+                  <span className={styles.scheduleIconBox}>
+                    <Calendar size={18} strokeWidth={2.1} />
+                  </span>
+                  <div>
+                    <div className={styles.scheduleTitle}>Horario regular</div>
+                    <div className={styles.scheduleSub}>
+                      {formatRecurrenceDays(profile.recurrenceDay)} —{' '}
+                      {profile.recurrenceTime || 'Hora por confirmar'}
+                    </div>
+                  </div>
+                </div>
+
+                <div className={styles.scheduleRight}>
+                  <Badge variant="guide">
+                    {upcoming.length > 0
+                      ? `Próx: ${new Date(upcoming[0].date).toLocaleDateString('es-CO', {
+                          weekday: 'short',
+                          day: 'numeric',
+                          month: 'short',
+                        })}`
+                      : `${profile.classesRemaining ?? 0} en paquete`}
+                  </Badge>
+                  <span className={styles.teacherNote}>
+                    Profesor: <strong>{profile.teacherName}</strong>
                   </span>
                 </div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-                <span className={styles.scheduleCycleTag}>
-                  {upcoming.length > 0
-                    ? `Próx: ${new Date(upcoming[0].date).toLocaleDateString('es-CO', {
-                        weekday: 'short',
-                        day: 'numeric',
-                        month: 'short',
-                      })}`
-                    : `${profile.classesRemaining ?? 0} clases en paquete`}
-                </span>
-                <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-                  Profesor: <strong style={{ color: 'var(--text-primary)' }}>{profile.teacherName}</strong>
-                </span>
-              </div>
-            </div>
+            </Tile>
           )}
 
-          {/* === Lista Completa de Próximas Clases === */}
-          <section className={styles.card} style={{ marginBottom: '1.35rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.85rem' }}>
-              <h2 className={styles.sectionTitle} style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Calendar size={16} color="var(--accent-primary)" />
-                <span>Próximas Clases ({upcoming.length})</span>
-              </h2>
+          {/* Próximas Clases */}
+          <Tile as="section" aria-label="Próximas clases">
+            <div className={styles.sectionHeader}>
+              <div className={styles.sectionTitleWrap}>
+                <Calendar size={18} strokeWidth={2.1} />
+                <h2 className={styles.sectionTitle}>Próximas clases ({upcoming.length})</h2>
+              </div>
+              <span className={styles.policyHint}>
+                Reagenda hasta 24h antes para recibir 1 token de reposición.
+              </span>
             </div>
 
-            {loading && <div className="spinner" />}
-
-            {!loading && upcoming.length === 0 && (
-              <p className={styles.empty}>No tienes clases programadas próximamente.</p>
+            {loading && (
+              <div className={styles.sessionList}>
+                <Skeleton height={72} radius="md" />
+                <Skeleton height={72} radius="md" />
+              </div>
             )}
 
-            {!loading &&
-              upcoming.map((s, idx) => {
-                const isSkipped = Boolean(s.isHoliday && s.status === 'Canceled')
-                const badge = getNextClassBadge(s)
+            {!loading && upcoming.length === 0 && (
+              <EmptyState
+                icon={<Calendar size={24} strokeWidth={2.1} />}
+                title="No tienes clases programadas"
+                description="Si tienes tokens disponibles, agenda tu próxima clase de reposición en el horario de tu profesor."
+                action={
+                  profile.tokens > 0 ? (
+                    <Button variant="primary" size="sm" onClick={openTokenModal}>
+                      <span>Agendar clase con token</span>
+                      <ArrowRight size={15} strokeWidth={2.1} />
+                    </Button>
+                  ) : undefined
+                }
+              />
+            )}
 
-                return (
-                  <div key={s.id} className={`${styles.sessionRow} ${isSkipped ? styles.skipped : ''}`}>
-                    <div className={styles.sessionDot} />
-                    <div className={styles.sessionInfo}>
-                      <div className={styles.sessionDateRow}>
-                        <div className={styles.sessionDate}>{formatSessionDate(s.date)}</div>
-                        {(idx === 0 || badge.variant === 'today' || badge.variant === 'tomorrow' || badge.variant === 'holiday') && (
-                          <span
-                            className={`${styles.urgencyBadge} ${
-                              badge.variant === 'today'
-                                ? styles.urgencyToday
-                                : badge.variant === 'tomorrow'
-                                  ? styles.urgencyTomorrow
-                                  : badge.variant === 'holiday'
-                                    ? styles.urgencyHoliday
-                                    : styles.urgencyScheduled
-                            }`}
-                          >
-                            {badge.label}
+            {!loading && upcoming.length > 0 && (
+              <div className={styles.sessionList}>
+                {upcoming.map((s, idx) => {
+                  const isSkipped = Boolean(s.isHoliday && s.status === 'Canceled')
+                  const badge = getNextClassBadge(s)
+                  const badgeVariant =
+                    badge.variant === 'today'
+                      ? 'warn'
+                      : badge.variant === 'holiday'
+                        ? 'err'
+                        : badge.variant === 'tomorrow'
+                          ? 'guide'
+                          : 'neutral'
+
+                  return (
+                    <div
+                      key={s.id}
+                      className={`${styles.sessionRow} ${idx === 0 && !isSkipped ? styles.sessionRowFeatured : ''} ${
+                        isSkipped ? styles.sessionRowSkipped : ''
+                      }`.trim()}
+                    >
+                      <div className={styles.sessionInfo}>
+                        <div className={styles.sessionDateRow}>
+                          <span className={styles.sessionDate}>{formatSessionDate(s.date)}</span>
+                          {(idx === 0 || badge.variant === 'today' || badge.variant === 'tomorrow' || badge.variant === 'holiday') && (
+                            <Badge variant={badgeVariant}>{badge.label}</Badge>
+                          )}
+                        </div>
+                        {s.topicName && <span className={styles.sessionTopic}>{s.topicName}</span>}
+                        {isSkipped && (
+                          <span className={styles.holidayNote}>
+                            <Clock size={14} strokeWidth={2.1} />
+                            <span>Día festivo · se reprogramará automáticamente</span>
                           </span>
                         )}
                       </div>
-                      {s.topicName && <div className={styles.sessionTopic}>{s.topicName}</div>}
-                      {isSkipped && (
-                        <div className={styles.skippedNote} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.25rem', fontSize: '0.78rem', color: '#f87171' }}>
-                          <Clock size={14} />
-                          <span>Día festivo. Esta clase se reprogramará automáticamente.</span>
-                        </div>
-                      )}
-                    </div>
 
-                    {!isSkipped && (
-                      <div className={styles.rescheduleWrap}>
-                        <div className={styles.infoTooltipWrap}>
-                          <span className={styles.infoIcon} style={{ display: 'inline-flex', alignItems: 'center' }}>
-                            <Info size={13} />
-                          </span>
-                          <div className={styles.tooltipText}>
-                            Si reagendas, la sesión se moverá para usar 1 token y el temario avanzará. Disponible hasta 24h antes.
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          className={styles.rescheduleBtn}
+                      {!isSkipped && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
                           onClick={() => handleReschedule(s)}
                           disabled={rescheduling === s.id}
-                          title="Reagendar esta clase"
-                          style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
                         >
-                          {rescheduling === s.id ? '...' : <RotateCcw size={14} />}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                )
-              })}
-          </section>
-
-          {/* === Grid 2 Columnas Equilibrado: Tokens de Reposición + Calificar Profesor === */}
-          <div className={styles.grid}>
-            <section className={styles.card}>
-              <h3 className={styles.sectionTitle} style={{ fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Award size={16} color="var(--accent-amber)" />
-                <span>Tokens de Reposición</span>
-              </h3>
-              <div className={styles.tokenBalance}>
-                <span className={styles.tokenCount}>{profile.tokens}</span>
-                <span className={styles.tokenLabel}>
-                  {profile.tokens === 1 ? 'token disponible' : 'tokens disponibles'}
-                </span>
+                          <RotateCcw size={15} strokeWidth={2.1} />
+                          <span>{rescheduling === s.id ? 'Reagendando...' : 'Reagendar'}</span>
+                        </Button>
+                      )}
+                    </div>
+                  )
+                })}
               </div>
-              {profile.tokens > 0 ? (
-                <button
-                  type="button"
-                  className={styles.redeemBtn}
-                  onClick={openTokenModal}
-                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
-                >
-                  <span>Agendar Clase Extra</span>
-                  <ArrowRight size={16} />
-                </button>
-              ) : (
-                <p className={styles.empty}>
-                  Cuando reagendes una clase con anticipación, tu token aparecerá aquí para agendar tu sesión de reposición.
+            )}
+          </Tile>
+
+          {/* Grid 2 cols: Tokens + Calificar Profesor */}
+          <div className={styles.bottomGrid}>
+            <Tile as="section" className={styles.cardBetween} aria-label="Tokens de reposición">
+              <div>
+                <div className={styles.sectionTitleWrap}>
+                  <Ticket size={17} strokeWidth={2.1} />
+                  <h3 className={styles.sectionTitle}>Tokens de reposición</h3>
+                </div>
+                <div className={styles.tokenBalance}>
+                  <span className={styles.tokenCount}>{profile.tokens}</span>
+                  <span className={styles.tokenLabel}>
+                    {profile.tokens === 1 ? 'token disponible' : 'tokens disponibles'}
+                  </span>
+                </div>
+                <p className={styles.mutedText}>
+                  {profile.tokens > 0
+                    ? 'Úsalos para agendar una sesión extra en un espacio disponible de tu profesor.'
+                    : 'Cuando reagendes una clase con más de 24h de aviso, tu token aparecerá aquí.'}
                 </p>
+              </div>
+
+              {profile.tokens > 0 && (
+                <div>
+                  <Button variant="primary" size="sm" onClick={openTokenModal}>
+                    <span>Agendar clase extra</span>
+                    <ArrowRight size={15} strokeWidth={2.1} />
+                  </Button>
+                </div>
               )}
-            </section>
+            </Tile>
 
             {profile.teacherId && (
-              <section className={styles.card} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+              <Tile as="section" className={styles.cardBetween} aria-label="Calificar profesor">
                 <div>
-                  <h3 className={styles.sectionTitle} style={{ fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <Star size={16} color="var(--accent-amber)" />
-                    <span>Calificar a {profile.teacherName ?? 'tu Profesor'}</span>
-                  </h3>
-                  <p className={styles.empty}>
-                    Tu opinión nos ayuda a mejorar la experiencia de aprendizaje. ¿Cómo te has sentido en tus clases?
+                  <div className={styles.sectionTitleWrap}>
+                    <Star size={17} strokeWidth={2.1} />
+                    <h3 className={styles.sectionTitle}>
+                      Calificar a {profile.teacherName ?? 'tu profesor'}
+                    </h3>
+                  </div>
+                  <p className={styles.mutedText} style={{ marginTop: 'var(--s-3)' }}>
+                    Tu opinión nos ayuda a mejorar cada sesión 1-a-1. ¿Cómo te has sentido en tus clases?
                   </p>
                 </div>
-                <button
-                  type="button"
-                  className={styles.secondaryActionBtn}
-                  style={{ marginTop: '1rem' }}
-                  onClick={openRateModal}
-                >
-                  <Star size={16} />
-                  <span>Dejar una Calificación</span>
-                </button>
-              </section>
+
+                <div>
+                  <Button variant="ghost" size="sm" onClick={openRateModal}>
+                    <Star size={15} strokeWidth={2.1} />
+                    <span>Dejar calificación</span>
+                  </Button>
+                </div>
+              </Tile>
             )}
           </div>
-        </>
+        </div>
       )}
     </StudentAppShell>
   )

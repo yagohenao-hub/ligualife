@@ -1,249 +1,361 @@
+/* ============================================================================
+   LinguaLife Registration — UI Design System v2.0 (Nivel 1 Plano)
+   ============================================================================ */
+
 .container {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  background-color: var(--bg-primary);
-  padding: 2rem;
-  color: var(--text-primary);
-  position: relative;
-  z-index: 1;
+  justify-content: flex-start;
+  background: var(--canvas);
+  padding: var(--s-5) var(--s-4) var(--s-7);
+  color: var(--ink);
+}
+
+.topBar {
+  width: 100%;
+  max-width: 640px;
+  margin-bottom: var(--s-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.topBarLeft,
+.topBarRight {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.loginLink {
+  color: var(--guide-ink);
+  text-decoration: none;
+  font-family: var(--f-ui);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.loginLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .card {
-  background: var(--surface-1);
-  border: 1px solid var(--surface-border);
-  border-radius: 20px;
-  padding: 2.35rem;
+  background: var(--card);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-xl);
+  padding: var(--s-6);
   width: 100%;
-  max-width: 600px;
-  box-shadow: var(--clay);
-  backdrop-filter: blur(18px);
+  max-width: 640px;
+  box-shadow: none;
+}
+
+.progressWrap {
+  margin-bottom: var(--s-5);
+}
+
+.progressMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--s-2);
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-2);
 }
 
 .title {
-  font-size: 1.8rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  color: var(--text-primary);
+  font-family: var(--f-ui);
+  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--s-2);
+  color: var(--ink);
   text-align: center;
 }
 
 .subtitle {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  margin-bottom: 2rem;
+  color: var(--ink-2);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  margin-bottom: var(--s-5);
   text-align: center;
 }
 
-.stepIndicator {
+.formRow {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
-  justify-content: center;
-}
-
-.dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
-}
-
-.dotActive {
-  background: var(--accent);
-  transform: scale(1.2);
-}
-
-.dotCompleted {
-  background: var(--accent);
-  opacity: 0.5;
+  gap: var(--s-4);
 }
 
 .formGroup {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--s-4);
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--s-2);
 }
 
 .label {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-family: var(--f-ui);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .input {
-  background: var(--surface-2);
-  border: 1px solid var(--surface-border);
-  padding: 0.8rem 1rem;
-  border-radius: 10px;
-  color: var(--text-primary);
-  font-size: 1rem;
-  transition: border-color 0.2s;
+  width: 100%;
+  min-height: 46px;
+  background: var(--card);
+  border: var(--bw) solid var(--line-strong);
+  padding: 0.72rem 0.95rem;
+  border-radius: var(--r-md);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 0.98rem;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.input::placeholder {
+  color: var(--ink-3);
 }
 
 .input:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cyan) 22%, transparent);
 }
 
 .selectInput {
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%238888aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23647084' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 1rem center;
-  background-size: 1.2rem;
-  padding-right: 3rem;
-  color: var(--text-primary);
+  background-position: right 0.9rem center;
+  background-size: 1.1rem;
+  padding-right: 2.75rem;
+  color: var(--ink);
 }
 
 .selectInput option {
-  background: #1a1a2e;
-  color: #e8e8f0;
+  background: var(--card);
+  color: var(--ink);
 }
 
 .phoneWrapper {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--s-2);
 }
 
 .codeTyped {
-  width: 75px;
+  width: 82px;
   text-align: center;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
+.helpErr {
+  color: var(--feedback-danger-ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
 
 .radioGroup {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: var(--s-3);
+}
+
+.radioRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
 }
 
 .radioLabel {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  padding: 1rem;
-  border: 1px solid var(--border-glass);
-  border-radius: 8px;
+  gap: var(--s-3);
+  min-height: 48px;
+  padding: var(--s-3) var(--s-4);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-md);
   cursor: pointer;
-  transition: all 0.2s;
-  background: rgba(255, 255, 255, 0.02);
+  transition: background-color var(--t-fast), border-color var(--t-fast);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.94rem;
+  font-weight: 500;
 }
 
 .radioLabel:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-2);
 }
 
 .radioLabelActive {
-  border-color: var(--accent);
-  background: rgba(245, 158, 11, 0.1) !important;
+  border-color: var(--cyan);
+  background: var(--guide-bg);
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .radioInput {
-  accent-color: var(--accent);
+  accent-color: var(--cyan);
   width: 18px;
   height: 18px;
+  flex-shrink: 0;
+}
+
+.termsLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  cursor: pointer;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  padding: var(--s-3);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.termsCheck {
+  margin-top: 2px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cyan);
+  flex-shrink: 0;
+}
+
+.inlineLink {
+  color: var(--guide-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .interestsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 0.8rem;
-  margin-bottom: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: var(--s-2);
+  margin-bottom: var(--s-4);
 }
 
 .interestBtn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-glass);
-  padding: 0.8rem;
-  border-radius: 8px;
-  color: var(--text-secondary);
-  font-size: 0.85rem;
+  min-height: 44px;
+  background: var(--card);
+  border: var(--bw) solid var(--line-strong);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-md);
+  color: var(--ink-2);
+  font-family: var(--f-body);
+  font-size: 0.86rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
   text-align: left;
 }
 
 .interestBtn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-2);
+  color: var(--ink);
 }
 
 .interestBtnActive {
-  background: rgba(245, 158, 11, 0.1);
-  border-color: var(--accent);
-  color: var(--text-primary);
-  font-weight: 600;
+  background: var(--guide-bg);
+  border-color: var(--cyan);
+  color: var(--guide-ink);
+  font-weight: 700;
+}
+
+.counterNote {
+  font-family: var(--f-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  text-align: center;
+  margin-bottom: var(--s-2);
+}
+
+.counterNoteOk {
+  color: var(--feedback-success-ink);
 }
 
 .footer {
   display: flex;
   justify-content: space-between;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border-glass);
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+  padding-top: var(--s-4);
+  border-top: var(--bw) solid var(--line);
 }
 
-.btn {
-  padding: 0.8rem 1.5rem;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  border: none;
-  font-size: 0.95rem;
+/* ── Grilla de disponibilidad (.slot-btn planos) ── */
+.legendList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
 }
 
-.btnSecondary {
-  background: transparent;
-  color: var(--text-secondary);
-  border: 1px solid var(--border-glass);
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 0.82rem;
+  color: var(--ink-2);
 }
 
-.btnSecondary:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-primary);
+.legendSwatchGlobal {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1.5px solid var(--feedback-success);
+  background: var(--feedback-success-bg);
 }
 
-.btnPrimary {
-  background: var(--accent);
-  color: var(--bg-dark);
+.legendSwatchDemand {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1.5px solid var(--action-ai);
+  background: var(--ai-bg);
 }
 
-.btnPrimary:hover {
-  filter: brightness(1.1);
-}
-
-.btnPrimary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Calendar specifics */
 .availGrid {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin-top: 1rem;
+  gap: var(--s-1);
+  margin-top: var(--s-3);
   overflow-x: auto;
   user-select: none;
+  padding-bottom: var(--s-2);
 }
 
 .availDayRow {
   display: flex;
-  gap: 2px;
+  gap: var(--s-1);
 }
 
 .availHourLabel {
-  width: 50px;
-  font-size: 0.75rem;
-  color: var(--text-secondary);
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--card);
+  width: 52px;
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-2);
   text-align: right;
-  padding-right: 8px;
+  padding-right: var(--s-2);
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -253,56 +365,62 @@
 .availDayLabel {
   flex: 1;
   text-align: center;
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  padding-bottom: 4px;
-  min-width: 40px;
+  font-family: var(--f-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  padding-bottom: var(--s-1);
+  min-width: 42px;
 }
 
 .availCell {
   flex: 1;
-  height: 30px;
-  min-width: 40px;
-  border-radius: 4px;
-  border: none;
-  background: rgba(255, 255, 255, 0.05);
+  height: 32px;
+  min-width: 42px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
   cursor: pointer;
-  transition: background 0.1s;
+  transition: background-color var(--t-fast), border-color var(--t-fast);
 }
 
 .availCell:hover {
-  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--cyan);
 }
 
 .availCellSelected {
-  background: var(--accent-green, #10b981) !important;
+  background: var(--feedback-success);
+  border-color: var(--feedback-success-hover);
 }
 
 .availCellGlobal {
-  border: 1px solid rgba(16, 185, 129, 0.25) !important;
+  border-color: var(--feedback-success);
 }
 
 .availCellDemand {
-  border: 2px solid #8b5cf6 !important;
-  box-shadow: inset 0 0 10px rgba(139, 92, 246, 0.3);
-  animation: pulse 2s infinite;
+  border: 2px solid var(--action-ai);
+  background: var(--ai-bg);
 }
 
-@keyframes pulse {
-  0% { border-color: #8b5cf6; }
-  50% { border-color: #c084fc; border-width: 3px; }
-  100% { border-color: #8b5cf6; }
+/* ── Toggle Switch plano ── */
+.toggleCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin: var(--s-4) 0;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
 }
-
-
-
-
 
 .toggleSwitch {
   position: relative;
   display: inline-block;
-  width: 50px;
-  height: 24px;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
 }
 
 .toggleSwitch input {
@@ -314,74 +432,177 @@
 .toggleSlider {
   position: absolute;
   cursor: pointer;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background-color: rgba(255, 255, 255, 0.1);
-  transition: .4s;
-  border-radius: 24px;
+  inset: 0;
+  background: var(--line-strong);
+  transition: background-color var(--t-fast);
+  border-radius: var(--r-pill);
 }
 
-.toggleSlider:before {
+.toggleSlider::before {
   position: absolute;
   content: "";
-  height: 18px;
-  width: 18px;
+  height: 20px;
+  width: 20px;
   left: 3px;
   bottom: 3px;
-  background-color: white;
-  transition: .4s;
+  background: var(--card);
+  transition: transform var(--t-fast);
   border-radius: 50%;
 }
 
-input:checked + .toggleSlider {
-  background-color: var(--accent);
+.toggleSwitch input:checked + .toggleSlider {
+  background: var(--cyan);
 }
 
-input:checked + .toggleSlider:before {
-  transform: translateX(26px);
+.toggleSwitch input:checked + .toggleSlider::before {
+  transform: translateX(22px);
 }
 
-/* Income calculator */
+/* ── Calculadora de ingresos ── */
 .incomeCalc {
-  background: rgba(16, 185, 129, 0.07);
-  border: 1px solid rgba(16, 185, 129, 0.2);
-  border-radius: 10px;
-  padding: 1rem 1.2rem;
-  margin-top: 1rem;
+  background: var(--feedback-success-bg);
+  border: var(--bw) solid color-mix(in srgb, var(--feedback-success) 35%, var(--line));
+  border-radius: var(--r-md);
+  padding: var(--s-4);
+  margin-top: var(--s-4);
 }
 
 .incomeCalcRow {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--s-2);
   font-size: 0.88rem;
-  color: var(--text-secondary);
-  margin-bottom: 0.3rem;
+  color: var(--ink);
+  margin-bottom: var(--s-2);
 }
 
-.incomeCalcRow:last-of-type {
-  margin-bottom: 0;
+.incomeCalcLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--ink-2);
 }
 
-/* File drop zone */
+.incomeCalcValue {
+  font-family: var(--f-mono);
+  font-weight: 700;
+  color: var(--feedback-success-ink);
+}
+
+.incomeCalcFoot {
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  margin-top: var(--s-2);
+}
+
+/* ── File drop zone ── */
 .fileDropZone {
-  border: 2px dashed var(--border-glass);
-  border-radius: 10px;
-  padding: 2rem 1.5rem;
+  width: 100%;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--r-lg);
+  padding: var(--s-6) var(--s-4);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: var(--s-2);
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
-  background: rgba(255, 255, 255, 0.02);
-  min-height: 120px;
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+  background: var(--surface-2);
+  color: var(--ink);
+  min-height: 132px;
 }
 
 .fileDropZone:hover {
-  border-color: var(--accent);
-  background: rgba(245, 158, 11, 0.05);
+  border-color: var(--cyan);
+  background: var(--guide-bg);
 }
 
 .fileDropZoneActive {
-  border-color: #10b981;
-  background: rgba(16, 185, 129, 0.05);
+  border-style: solid;
+  border-color: var(--feedback-success);
+  background: var(--feedback-success-bg);
+}
+
+.callout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  border-radius: var(--r-md);
+  padding: var(--s-4);
+  margin-top: var(--s-3);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.calloutOk {
+  background: var(--feedback-success-bg);
+  border: 1px solid color-mix(in srgb, var(--feedback-success) 35%, transparent);
+  color: var(--feedback-success-ink);
+}
+
+.calloutWarn {
+  background: var(--feedback-warn-bg);
+  border: 1px solid color-mix(in srgb, var(--yellow) 40%, transparent);
+  color: var(--feedback-warn-ink);
+}
+
+/* ── Éxito y caja de PIN ── */
+.successWrap {
+  text-align: center;
+}
+
+.successIconBox {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-lg);
+  background: var(--feedback-success-bg);
+  color: var(--feedback-success-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--s-4);
+}
+
+.pinCard {
+  margin: var(--s-5) auto;
+  padding: var(--s-5);
+  background: var(--feedback-success-bg);
+  border: var(--bw) solid color-mix(in srgb, var(--feedback-success) 45%, var(--line));
+  border-radius: var(--r-lg);
+  max-width: 320px;
+}
+
+.pinCode {
+  font-family: var(--f-mono);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--feedback-success-ink);
+  margin: var(--s-2) 0;
+}
+
+.pinNote {
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+
+.successActions {
+  display: flex;
+  gap: var(--s-3);
+  justify-content: center;
+  margin-top: var(--s-5);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: var(--s-5) var(--s-4);
+  }
+  .formRow,
+  .radioRow {
+    flex-direction: column;
+    grid-template-columns: 1fr;
+  }
 }

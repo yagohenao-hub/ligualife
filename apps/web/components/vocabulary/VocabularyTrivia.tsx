@@ -399,14 +399,14 @@ export const VocabularyTrivia: React.FC<Props> = ({
         if (isMilestone) {
           soundEngine.playMilestoneFanfare();
           const tierLabels: Record<number, string> = {
-            5: 'Bronce 🥉',
-            10: 'Plata 🥈',
-            15: 'Oro 🏆',
-            20: 'Diamante 💎',
-            25: 'Platino 👑'
+            5: 'Bronce ',
+            10: 'Plata ',
+            15: 'Oro ',
+            20: 'Diamante ',
+            25: 'Platino '
           };
           setMilestoneNotice(
-            `¡Racha de ${nextStreak}! Alcanzaste el rango ${tierLabels[nextStreak] || 'Maestro 🔥'} en este módulo.`
+            `¡Racha de ${nextStreak}! Alcanzaste el rango ${tierLabels[nextStreak] || 'Maestro '} en este módulo.`
           );
         }
 
@@ -462,7 +462,7 @@ export const VocabularyTrivia: React.FC<Props> = ({
 
   if (!currentQuestion) {
     return (
-      <div style={{ color: 'var(--text-secondary)', textAlign: 'center', padding: '3rem' }}>
+      <div style={{ color: 'var(--ink-2)', textAlign: 'center', padding: '3rem' }}>
         Preparando motor de Trivia Infinita...
       </div>
     );
@@ -478,10 +478,10 @@ export const VocabularyTrivia: React.FC<Props> = ({
 
   const diffBadge =
     activeDifficulty === 'advanced'
-      ? { label: 'Nivel 3: Master 🔥', color: 'var(--brand-pink, #FF5076)', bg: 'rgba(255, 80, 118, 0.14)' }
+      ? { label: 'Nivel 3: Master ', color: 'var(--feedback-danger-ink)', bg: 'rgba(255, 80, 118, 0.14)' }
       : activeDifficulty === 'intermediate'
-      ? { label: 'Nivel 2: Ágil ⚡', color: 'var(--brand-yellow, #FDBA3B)', bg: 'rgba(253, 186, 59, 0.16)' }
-      : { label: 'Nivel 1: Base 🌱', color: 'var(--accent-green, #34D399)', bg: 'rgba(52, 211, 153, 0.14)' };
+      ? { label: 'Nivel 2: Ágil ', color: 'var(--feedback-warn-ink)', bg: 'rgba(253, 186, 59, 0.16)' }
+      : { label: 'Nivel 1: Base ', color: 'var(--feedback-success-ink)', bg: 'rgba(52, 211, 153, 0.14)' };
 
   const nextMilestoneTarget = Math.floor(streak / 5) * 5 + 5;
   const progressInTier = ((streak % 5) / 5) * 100;
@@ -498,7 +498,7 @@ export const VocabularyTrivia: React.FC<Props> = ({
           gap: '0.75rem',
           marginBottom: '0.85rem',
           paddingBottom: '0.75rem',
-          borderBottom: '1px solid var(--surface-border)'
+          borderBottom: '1px solid var(--line)'
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -530,20 +530,20 @@ export const VocabularyTrivia: React.FC<Props> = ({
                 borderRadius: '999px'
               }}
             >
-              <Zap size={13} /> Combo x{Math.min(5, Math.floor(streak / 2) + 1)}
+              <Zap size={13} strokeWidth={2.1} /> Combo x{Math.min(5, Math.floor(streak / 2) + 1)}
             </span>
           )}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.85rem', color: 'var(--brand-yellow, #FDBA3B)', fontWeight: 800 }}>
-            <Flame size={15} /> Racha: {streak}
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.85rem', color: 'var(--feedback-warn-ink)', fontWeight: 800 }}>
+            <Flame size={15} strokeWidth={2.1} /> Racha: {streak}
           </span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.85rem', color: 'var(--brand-purple, #8C31C5)', fontWeight: 700 }}>
-            <Trophy size={14} /> Récord: {bestStreak}
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.85rem', color: 'var(--ai-ink)', fontWeight: 700 }}>
+            <Trophy size={14} strokeWidth={2.1} /> Récord: {bestStreak}
           </span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.85rem', color: 'var(--accent-green, #34D399)', fontWeight: 700 }}>
-            <Star size={14} /> Dominio: {masteredCount}
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.85rem', color: 'var(--feedback-success-ink)', fontWeight: 700 }}>
+            <Star size={14} strokeWidth={2.1} /> Dominio: {masteredCount}
           </span>
 
           <button
@@ -556,9 +556,9 @@ export const VocabularyTrivia: React.FC<Props> = ({
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.3rem',
-              background: isMusicOn ? 'rgba(26, 193, 231, 0.16)' : 'var(--bg-hover, rgba(255, 255, 255, 0.05))',
-              border: isMusicOn ? '1px solid rgba(26, 193, 231, 0.4)' : '1px solid var(--surface-border)',
-              color: isMusicOn ? 'var(--brand-cyan, #1AC1E7)' : 'var(--text-secondary)',
+              background: isMusicOn ? 'rgba(26, 193, 231, 0.16)' : 'var(--surface-2))',
+              border: isMusicOn ? '1px solid rgba(26, 193, 231, 0.4)' : '1px solid var(--line)',
+              color: isMusicOn ? 'var(--guide-ink)' : 'var(--ink-2)',
               padding: '0.25rem 0.6rem',
               borderRadius: '8px',
               fontSize: '0.75rem',
@@ -566,7 +566,7 @@ export const VocabularyTrivia: React.FC<Props> = ({
               cursor: 'pointer'
             }}
           >
-            {isMusicOn ? <Volume2 size={14} /> : <VolumeX size={14} />}
+            {isMusicOn ? <Volume2 size={14} strokeWidth={2.1} /> : <VolumeX size={14} strokeWidth={2.1} />}
             <span>{isMusicOn ? 'Música On' : 'Música Off'}</span>
           </button>
 
@@ -578,9 +578,9 @@ export const VocabularyTrivia: React.FC<Props> = ({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.3rem',
-                background: showHistory ? 'rgba(140, 49, 197, 0.2)' : 'var(--bg-hover, rgba(255, 255, 255, 0.05))',
+                background: showHistory ? 'rgba(140, 49, 197, 0.2)' : 'var(--surface-2))',
                 border: '1px solid rgba(140, 49, 197, 0.35)',
-                color: 'var(--text-primary)',
+                color: 'var(--ink)',
                 padding: '0.25rem 0.6rem',
                 borderRadius: '8px',
                 fontSize: '0.75rem',
@@ -588,7 +588,7 @@ export const VocabularyTrivia: React.FC<Props> = ({
                 cursor: 'pointer'
               }}
             >
-              <History size={13} />
+              <History size={13} strokeWidth={2.1} />
               <span>Últimas {history.length}</span>
             </button>
           )}
@@ -604,14 +604,14 @@ export const VocabularyTrivia: React.FC<Props> = ({
           marginBottom: '1rem'
         }}
       >
-        <span style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', fontWeight: 600, whiteSpace: 'nowrap' }}>
-          Próximo rango a los <strong style={{ color: 'var(--brand-yellow, #FDBA3B)' }}>{nextMilestoneTarget} aciertos</strong> ({streak % 5}/5)
+        <span style={{ fontSize: '0.74rem', color: 'var(--ink-2)', fontWeight: 600, whiteSpace: 'nowrap' }}>
+          Próximo rango a los <strong style={{ color: 'var(--feedback-warn-ink)' }}>{nextMilestoneTarget} aciertos</strong> ({streak % 5}/5)
         </span>
         <div
           style={{
             flex: 1,
             height: '6px',
-            background: 'var(--surface-border)',
+            background: 'var(--line)',
             borderRadius: '999px',
             overflow: 'hidden'
           }}
@@ -620,7 +620,7 @@ export const VocabularyTrivia: React.FC<Props> = ({
             style={{
               width: `${Math.max(8, progressInTier)}%`,
               height: '100%',
-              background: 'linear-gradient(90deg, var(--brand-cyan, #1AC1E7), var(--brand-purple, #8C31C5), var(--brand-pink, #FF5076))',
+              background: 'linear-gradient(90deg, var(--guide-ink), var(--ai-ink), var(--feedback-danger-ink))',
               borderRadius: '999px',
               transition: 'width 0.35s ease'
             }}
@@ -636,7 +636,7 @@ export const VocabularyTrivia: React.FC<Props> = ({
             justifyContent: 'space-between',
             background: 'linear-gradient(90deg, rgba(253, 186, 59, 0.2), rgba(140, 49, 197, 0.18))',
             border: '1px solid rgba(253, 186, 59, 0.45)',
-            color: 'var(--text-primary)',
+            color: 'var(--ink)',
             padding: '0.6rem 0.9rem',
             borderRadius: '10px',
             marginBottom: '1rem',
@@ -645,16 +645,14 @@ export const VocabularyTrivia: React.FC<Props> = ({
           }}
         >
           <span style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-            <Sparkles size={15} color="var(--brand-yellow, #FDBA3B)" />
+            <Sparkles size={15} color="var(--feedback-warn-ink)" strokeWidth={2.1} />
             {milestoneNotice}
           </span>
           <button
             type="button"
             onClick={() => setMilestoneNotice(null)}
-            style={{ background: 'transparent', border: 'none', color: 'var(--text-primary)', cursor: 'pointer' }}
-          >
-            ✕
-          </button>
+            style={{ background: 'transparent', border: 'none', color: 'var(--ink)', cursor: 'pointer' }}
+          >X</button>
         </div>
       )}
 
@@ -665,7 +663,7 @@ export const VocabularyTrivia: React.FC<Props> = ({
             fontSize: '0.74rem',
             textTransform: 'uppercase',
             letterSpacing: '0.05em',
-            color: 'var(--brand-purple, #8C31C5)',
+            color: 'var(--ai-ink)',
             background: 'rgba(140, 49, 197, 0.14)',
             padding: '0.25rem 0.65rem',
             borderRadius: '6px',
@@ -684,7 +682,7 @@ export const VocabularyTrivia: React.FC<Props> = ({
         </span>
 
         {currentQuestion.contextScenario && (
-          <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+          <span style={{ fontSize: '0.78rem', color: 'var(--ink-2)', fontWeight: 600 }}>
             {currentQuestion.contextScenario}
           </span>
         )}
@@ -735,8 +733,8 @@ export const VocabularyTrivia: React.FC<Props> = ({
                 </strong>
                 <span>{optText}</span>
               </span>
-              {isAnswered && isRightOption && <Check size={16} color="#34d399" />}
-              {isAnswered && isSelected && !isRightOption && <span>✗</span>}
+              {isAnswered && isRightOption && <Check size={16} color="#34d399" strokeWidth={2.1} />}
+              {isAnswered && isSelected && !isRightOption && <span>X</span>}
             </button>
           );
         })}
@@ -744,19 +742,19 @@ export const VocabularyTrivia: React.FC<Props> = ({
 
       {/* Instant Feedback */}
       {isAnswered && (
-        <div style={{ marginTop: '1.2rem', paddingTop: '1rem', borderTop: '1px solid var(--surface-border)' }}>
+        <div style={{ marginTop: '1.2rem', paddingTop: '1rem', borderTop: '1px solid var(--line)' }}>
           {isCurrentCorrect ? (
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.5rem',
-                color: 'var(--accent-green, #34D399)',
+                color: 'var(--feedback-success-ink)',
                 fontWeight: 700,
                 fontSize: '0.92rem'
               }}
             >
-              <CheckCircle2 size={18} />
+              <CheckCircle2 size={18} strokeWidth={2.1} />
               <span>¡Excelente! Respuesta correcta. Cargando siguiente reto...</span>
             </div>
           ) : (
@@ -769,19 +767,19 @@ export const VocabularyTrivia: React.FC<Props> = ({
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: 'var(--brand-pink, #FF5076)', fontWeight: 800, fontSize: '0.85rem' }}>
-                  <AlertCircle size={16} /> Respuesta Incorrecta
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: 'var(--feedback-danger-ink)', fontWeight: 800, fontSize: '0.85rem' }}>
+                  <AlertCircle size={16} strokeWidth={2.1} /> Respuesta Incorrecta
                 </span>
-                <span style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>
-                  Correcta: <strong style={{ color: 'var(--accent-green, #34D399)' }}>{currentQuestion.options[currentQuestion.correctIndex]}</strong>
+                <span style={{ fontSize: '0.85rem', color: 'var(--ink)' }}>
+                  Correcta: <strong style={{ color: 'var(--feedback-success-ink)' }}>{currentQuestion.options[currentQuestion.correctIndex]}</strong>
                 </span>
               </div>
-              <p style={{ margin: '0 0 0.5rem 0', fontSize: '0.88rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>
+              <p style={{ margin: '0 0 0.5rem 0', fontSize: '0.88rem', color: 'var(--ink)', lineHeight: 1.5 }}>
                 {currentQuestion.explanation}
               </p>
               {currentQuestion.trapExplanation && (
-                <p style={{ margin: '0 0 0.9rem 0', fontSize: '0.82rem', color: 'var(--brand-yellow, #FDBA3B)' }}>
-                  <strong>💡 Clave para recordar:</strong> {currentQuestion.trapExplanation}
+                <p style={{ margin: '0 0 0.9rem 0', fontSize: '0.82rem', color: 'var(--feedback-warn-ink)' }}>
+                  <strong>Clave para recordar:</strong> {currentQuestion.trapExplanation}
                 </p>
               )}
               <button
@@ -791,7 +789,7 @@ export const VocabularyTrivia: React.FC<Props> = ({
                 style={{ width: '100%', justifyContent: 'center', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
               >
                 <span>Continuar al siguiente reto</span>
-                <ArrowRight size={15} />
+                <ArrowRight size={15} strokeWidth={2.1} />
               </button>
             </div>
           )}
@@ -804,12 +802,12 @@ export const VocabularyTrivia: React.FC<Props> = ({
           style={{
             marginTop: '1.25rem',
             padding: '1rem',
-            background: 'var(--bg-secondary)',
+            background: 'var(--surface-2)',
             border: '1px solid rgba(140, 49, 197, 0.3)',
             borderRadius: '12px'
           }}
         >
-          <h4 style={{ margin: '0 0 0.75rem 0', fontSize: '0.85rem', color: 'var(--brand-purple, #8C31C5)' }}>
+          <h4 style={{ margin: '0 0 0.75rem 0', fontSize: '0.85rem', color: 'var(--ai-ink)' }}>
             Últimas {history.length} preguntas respondidas
           </h4>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
@@ -819,17 +817,17 @@ export const VocabularyTrivia: React.FC<Props> = ({
                 style={{
                   padding: '0.65rem',
                   borderRadius: '8px',
-                  background: 'var(--bg-hover, rgba(255, 255, 255, 0.03))',
-                  borderLeft: `3px solid ${h.isCorrect ? 'var(--accent-green, #34D399)' : 'var(--brand-pink, #FF5076)'}`
+                  background: 'var(--surface-2))',
+                  borderLeft: `3px solid ${h.isCorrect ? 'var(--feedback-success-ink)' : 'var(--feedback-danger-ink)'}`
                 }}
               >
-                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
+                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--ink)', marginBottom: '0.25rem' }}>
                   {h.question}
                 </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--accent-green, #34D399)', marginBottom: '0.2rem' }}>
-                  ✓ {h.options[h.correctIndex]}
+                <div style={{ fontSize: '0.78rem', color: 'var(--feedback-success-ink)', marginBottom: '0.2rem' }}>
+                  {h.options[h.correctIndex]}
                 </div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{h.explanation}</div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--ink-2)' }}>{h.explanation}</div>
               </div>
             ))}
           </div>

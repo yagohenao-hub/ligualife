@@ -10,6 +10,8 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { jsPDF } from 'jspdf'
 import html2canvas from 'html2canvas'
+import { ThemeToggle } from '@/components/ThemeToggle'
+import { Toast } from '@/components/ui'
 import styles from '../styles/SeriesCompanion.module.css'
 
 interface EpisodeQueueItem {
@@ -41,6 +43,7 @@ export default function SeriesCompanion() {
   const [requests, setRequests] = useState<StudentRequest[]>([])
   const [requestsLoading, setRequestsLoading] = useState(false)
   const [processedStudent, setProcessedStudent] = useState<StudentRequest | null>(null)
+  const [toast, setToast] = useState<{ msg: string; tone: 'neutral' | 'ok' | 'err' } | null>(null)
 
   useEffect(() => {
     loadRequests()
@@ -175,7 +178,8 @@ export default function SeriesCompanion() {
 
   function handleCopyMarkdown(text: string) {
     navigator.clipboard.writeText(text)
-    alert("Copiado al portapapeles!")
+    setToast({ msg: 'Copiado al portapapeles', tone: 'ok' })
+    setTimeout(() => setToast(null), 3000)
   }
 
   return (
@@ -184,10 +188,10 @@ export default function SeriesCompanion() {
 
       <header className={styles.header}>
         <button className={styles.backBtn} onClick={() => router.push('/admin/')}>
-          <ChevronLeft size={18} /> Admin Panel
+          <ChevronLeft size={18} strokeWidth={2.1} /> Admin Panel
         </button>
-        <h1 className={styles.headerTitle}><Sparkles /> Series Companion</h1>
-        <div style={{ width: 100 }} />
+        <h1 className={styles.headerTitle}><Sparkles size={20} strokeWidth={2.1} /> Series Companion</h1>
+        <ThemeToggle />
       </header>
 
       {/* Navigation Tabs */}
@@ -196,13 +200,13 @@ export default function SeriesCompanion() {
             className={`${styles.tabBtn} ${activeTab === 'requests' ? styles.activeTab : ''}`}
             onClick={() => setActiveTab('requests')}
         >
-            📥 Solicitudes ({requests.length})
+            Solicitudes ({requests.length})
         </button>
         <button 
             className={`${styles.tabBtn} ${activeTab === 'generator' ? styles.activeTab : ''}`}
             onClick={() => setActiveTab('generator')}
         >
-            💿 Generador por Lotes
+            Generador por Lotes
         </button>
       </nav>
 
@@ -216,7 +220,7 @@ export default function SeriesCompanion() {
               {requests.map(req => (
                 <div key={req.id} className={styles.requestCard}>
                   <div className={styles.requestMain}>
-                    <span className={styles.requestStudent}>👤 {req.studentName}</span>
+                    <span className={styles.requestStudent}>{req.studentName}</span>
                     <span className={styles.requestSeries}>« {req.seriesName} »</span>
                     {req.whatsapp && (
                         <a 
@@ -225,7 +229,7 @@ export default function SeriesCompanion() {
                             rel="noopener noreferrer" 
                             className={styles.waLink}
                         >
-                            <MessageCircle size={12} /> {req.whatsapp}
+                            <MessageCircle size={12} strokeWidth={2.1} /> {req.whatsapp}
                         </a>
                     )}
                   </div>
@@ -256,7 +260,7 @@ export default function SeriesCompanion() {
                              rel="noopener noreferrer" 
                              className={styles.waBtn}
                            >
-                             <MessageCircle size={14} /> Enviar por WhatsApp
+                             <MessageCircle size={14} strokeWidth={2.1} /> Enviar por WhatsApp
                            </a>
                         )}
                     </div>
@@ -265,7 +269,7 @@ export default function SeriesCompanion() {
 
             <section {...getRootProps()} className={styles.dropzone}>
                 <input {...getInputProps()} />
-                <FileUp size={48} className={styles.dropzoneIcon} />
+                <FileUp size={48} className={styles.dropzoneIcon} strokeWidth={2.1} />
                 {isDragActive ? (
                 <p>Suelta los episodios aquí...</p>
                 ) : (
@@ -288,27 +292,27 @@ export default function SeriesCompanion() {
                     >
                         <div className={styles.episodeHeader}>
                         <div className={styles.episodeInfo}>
-                            <FileText size={20} className={styles.fileIcon} />
+                            <FileText size={20} className={styles.fileIcon} strokeWidth={2.1} />
                             <span className={styles.episodeTitle}>{item.name}</span>
                         </div>
                         <div className={styles.actions}>
                             <button className={styles.iconBtn} onClick={(e) => { e.stopPropagation(); remove(item.id); }}>
-                            <Trash2 size={16} />
+                            <Trash2 size={16} strokeWidth={2.1} />
                             </button>
                         </div>
                         </div>
 
                         <div className={styles.statusLabel}>
-                        {item.status === 'pending' && <><Loader2 className={styles.spinning} size={14} /> En espera...</>}
-                        {item.status === 'cleaning' && <><Loader2 className={styles.spinning} size={14} /> Limpiando SRT...</>}
-                        {item.status === 'analyzing' && <><Loader2 className={styles.spinning} size={14} /> Analizando Q1/Q2...</>}
-                        {item.status === 'completed' && <><CheckCircle size={14} style={{ color: '#10b981' }} /> Listo</>}
-                        {item.status === 'error' && <><X size={14} style={{ color: '#ef4444' }} /> Error: {item.error}</>}
+                        {item.status === 'pending' && <><Loader2 className={styles.spinning} size={14} strokeWidth={2.1} /> En espera...</>}
+                        {item.status === 'cleaning' && <><Loader2 className={styles.spinning} size={14} strokeWidth={2.1} /> Limpiando SRT...</>}
+                        {item.status === 'analyzing' && <><Loader2 className={styles.spinning} size={14} strokeWidth={2.1} /> Analizando Q1/Q2...</>}
+                        {item.status === 'completed' && <><CheckCircle size={14} style={{ color: 'var(--feedback-success-ink)' }} strokeWidth={2.1} /> Listo</>}
+                        {item.status === 'error' && <><X size={14} style={{ color: 'var(--feedback-danger-ink)' }} strokeWidth={2.1} /> Error: {item.error}</>}
                         </div>
 
                         {item.status === 'completed' && (
                         <button className={styles.pdfDownloadBtn} onClick={(e) => { e.stopPropagation(); downloadPDF(item); }}>
-                            <Download size={14} /> Descargar PDF
+                            <Download size={14} strokeWidth={2.1} /> Descargar PDF
                         </button>
                         )}
                     </div>
@@ -323,7 +327,7 @@ export default function SeriesCompanion() {
         <div className={styles.resultArea}>
           <div className={styles.previewToolbar}>
             <div className={styles.previewInfo}>
-              <Sparkles size={18} style={{ color: 'var(--accent)' }} />
+              <Sparkles size={18} style={{ color: 'var(--guide-ink)' }} strokeWidth={2.1} />
               <h3>Vista Previa: {activeItem.name}</h3>
             </div>
             <div className={styles.actions}>
@@ -331,13 +335,13 @@ export default function SeriesCompanion() {
                 className={`${styles.actionBtn} ${styles.copyBtn}`} 
                 onClick={() => handleCopyMarkdown(activeItem.result!)}
               >
-                <Copy size={18} /> Copiar Markdown
+                <Copy size={18} strokeWidth={2.1} /> Copiar Markdown
               </button>
               <button 
                 className={`${styles.actionBtn} ${styles.pdfBtn}`} 
                 onClick={() => downloadPDF(activeItem)}
               >
-                <Download size={18} /> Descargar PDF Final
+                <Download size={18} strokeWidth={2.1} /> Descargar PDF Final
               </button>
             </div>
           </div>
@@ -368,6 +372,7 @@ export default function SeriesCompanion() {
           </div>
         </div>
       )}
+      <Toast message={toast?.msg ?? null} tone={toast?.tone ?? 'neutral'} />
     </div>
   )
 }

@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
 
 export function ThemeToggle({ className = '', compact = false }: { className?: string; compact?: boolean }) {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark')
+  const [theme, setTheme] = useState<'dark' | 'light'>('light')
   const [mounted, setMounted] = useState(false)
 
   const syncThemeMeta = (mode: 'dark' | 'light') => {
     try {
       const meta = document.querySelector('meta[name="theme-color"]')
-      if (meta) meta.setAttribute('content', mode === 'dark' ? '#090C10' : '#E8EDF7')
+      if (meta) meta.setAttribute('content', mode === 'dark' ? '#0B0F15' : '#F4F6FB')
     } catch {}
   }
 
@@ -17,8 +17,18 @@ export function ThemeToggle({ className = '', compact = false }: { className?: s
     try {
       const attr = document.documentElement.getAttribute('data-theme')
       const saved = localStorage.getItem('lingua_theme')
+      const prefersDark =
+        typeof window !== 'undefined' &&
+        window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches
       const initial: 'dark' | 'light' =
-        saved === 'light' || attr === 'light' ? 'light' : 'dark'
+        saved === 'light' || saved === 'dark'
+          ? saved
+          : attr === 'light' || attr === 'dark'
+            ? attr
+            : prefersDark
+              ? 'dark'
+              : 'light'
       setTheme(initial)
       document.documentElement.setAttribute('data-theme', initial)
       if (initial === 'dark') document.documentElement.classList.add('dark')
@@ -39,24 +49,25 @@ export function ThemeToggle({ className = '', compact = false }: { className?: s
     } catch {}
   }
 
+  const isDark = mounted && theme === 'dark'
+
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      className={`cel-theme-toggle ${className}`}
-      aria-label={theme === 'dark' ? 'Cambiar a modo claro Celadon' : 'Cambiar a modo oscuro Obsidian'}
-      title={theme === 'dark' ? 'Modo Claro Celadon' : 'Modo Oscuro Obsidian'}
-      style={compact ? { padding: '0.45rem', minWidth: '38px', justifyContent: 'center' } : undefined}
+      className={`ll-btn ll-btn--ghost ll-btn--sm ${compact ? 'll-btn--icon' : ''} ${className}`.trim()}
+      aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+      title={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
     >
-      {mounted && theme === 'light' ? (
+      {isDark ? (
         <>
-          <Moon size={16} style={{ color: 'var(--brand-purple, #8C31C5)' }} />
-          {!compact && <span>Obsidian</span>}
+          <Sun size={16} strokeWidth={2.1} aria-hidden="true" />
+          {!compact && <span>Claro</span>}
         </>
       ) : (
         <>
-          <Sun size={16} style={{ color: 'var(--brand-yellow, #FDBA3B)' }} />
-          {!compact && <span>Celadon</span>}
+          <Moon size={16} strokeWidth={2.1} aria-hidden="true" />
+          {!compact && <span>Oscuro</span>}
         </>
       )}
     </button>

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useRouter } from 'next/router'
 import { PinInput } from '@/components/PinInput'
+import { LinguaLifeLogo } from '@/components/LinguaLifeLogo'
+import { ModalDialog } from '@/components/ui'
 import { useAppContext } from '@/context/AppContext'
 import styles from '@/styles/Home.module.css'
 
@@ -15,8 +17,6 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  if (!isOpen) return null
-
   async function handlePin(pin: string) {
     setLoading(true)
     setError(null)
@@ -30,7 +30,7 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
       const data = await res.json()
 
       if (!res.ok) {
-        setError(data.error || 'PIN inválido. Verifica tus credenciales.')
+        setError(data.error || 'No reconocimos ese PIN. Revísalo e inténtalo de nuevo.')
         return
       }
 
@@ -46,52 +46,31 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
         router.push('/student')
       }
     } catch {
-      setError('Error de conexión. Intenta nuevamente.')
+      setError('No pudimos validar tu PIN. Revisa tu conexión e inténtalo de nuevo.')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div style={{
-      position: 'fixed',
-      inset: 0,
-      backgroundColor: 'rgba(0, 0, 0, 0.8)',
-      backdropFilter: 'blur(12px)',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      zIndex: 1000,
-      padding: '1rem',
-    }} onClick={onClose}>
-      <div 
-        className={`glass ${styles.card}`} 
-        style={{ width: '100%', maxWidth: '420px', position: 'relative' }}
-        onClick={e => e.stopPropagation()}
-      >
-        <button 
-          onClick={onClose}
-          style={{
-            position: 'absolute',
-            top: '1rem',
-            right: '1rem',
-            background: 'none',
-            border: 'none',
-            color: '#a1a1aa',
-            fontSize: '1.25rem',
-            cursor: 'pointer',
-          }}
-        >
-          ✕
-        </button>
-
-        <h2 className={styles.logo} style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>LinguaLife</h2>
-        <p className={styles.subtitle} style={{ marginBottom: '1.5rem' }}>Introduce tu PIN de Alumno o Profesor</p>
-        
-        {error && <div className={styles.errorMessage} style={{ marginBottom: '1rem' }}>{error}</div>}
-        
-        <PinInput onSubmit={handlePin} loading={loading} />
+    <ModalDialog
+      open={isOpen}
+      onClose={onClose}
+      title="Acceso a LinguaLife"
+      subtitle="Introduce tu PIN de estudiante o profesor."
+      size="sm"
+    >
+      <div className={styles.logoWrap}>
+        <LinguaLifeLogo size="sm" />
       </div>
-    </div>
+
+      {error && (
+        <div className={styles.errorMessage} role="alert">
+          {error}
+        </div>
+      )}
+
+      <PinInput onSubmit={handlePin} loading={loading} />
+    </ModalDialog>
   )
 }

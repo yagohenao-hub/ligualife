@@ -1,0 +1,363 @@
+/* ============================================================================
+   LinguaLife Domain Components — UI v2.0 (Desktop + Mobile/PWA)
+   ============================================================================ */
+
+/* --- FloatingHeader (.top.glass + .drawer.glass) --- */
+.headerPill {
+  position: sticky;
+  top: calc(0.65rem + env(safe-area-inset-top, 0px));
+  z-index: var(--z-nav);
+  margin: 0.75rem auto 0;
+  max-width: 1140px;
+  width: calc(100% - 1.5rem);
+  border-radius: var(--r-pill);
+  padding: 0.5rem 0.65rem 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.25rem;
+  text-decoration: none;
+  flex: none;
+  border-radius: var(--r-sm);
+}
+
+.navPill {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--surface-2) 72%, transparent);
+}
+
+.navLink {
+  font-family: var(--f-ui);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.46rem 0.75rem;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+  color: var(--ink-2);
+  transition: background-color var(--t-fast), color var(--t-fast);
+}
+
+.navLink:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--card) 75%, transparent);
+}
+
+.navLinkActive {
+  background: var(--card);
+  color: var(--ink);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.menuToggle {
+  display: none;
+}
+
+.mobileDrawer {
+  position: fixed;
+  top: calc(74px + env(safe-area-inset-top, 0px));
+  left: 0.75rem;
+  right: 0.75rem;
+  z-index: var(--z-drawer);
+  border-radius: var(--r-lg);
+  padding: var(--s-3);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-2);
+  animation: drawerIn var(--t-sheet);
+}
+
+.drawerLink {
+  font-family: var(--f-ui);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink);
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+}
+
+.drawerLink:hover {
+  background: var(--surface-2);
+}
+
+.drawerAction {
+  grid-column: 1 / -1;
+  margin-top: var(--s-1);
+}
+
+@media (max-width: 1039px) {
+  .navPill,
+  .desktopCta {
+    display: none;
+  }
+  .menuToggle {
+    display: inline-flex;
+  }
+}
+
+@keyframes drawerIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- SenseBoard (.sense-board) --- */
+.senseBoard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-3);
+  margin: var(--s-3) 0;
+}
+
+.senseBoardCompact {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-2);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s-2);
+}
+
+.senseSlot {
+  border-radius: var(--r-md);
+  padding: var(--s-3);
+  border: var(--bw) solid var(--line);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.slot1 {
+  border-color: color-mix(in srgb, var(--cyan) 50%, var(--line));
+  background: var(--guide-bg);
+}
+
+.slot2 {
+  border-color: color-mix(in srgb, var(--yellow) 55%, var(--line));
+  background: var(--feedback-warn-bg);
+}
+
+.slot3 {
+  border-color: color-mix(in srgb, var(--purple) 45%, var(--line));
+  background: var(--ai-bg);
+}
+
+.slotTag {
+  font-family: var(--f-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.slot1 .slotTag { color: var(--guide-ink); }
+.slot2 .slotTag { color: var(--feedback-warn-ink); }
+.slot3 .slotTag { color: var(--ai-ink); }
+
+.slotValue {
+  font-family: var(--f-ui);
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.slotHint {
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+
+.senseFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .senseBoard {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- SlotPicker (.slots / .slot-btn) --- */
+.slotGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-2);
+}
+
+@media (max-width: 540px) {
+  .slotGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.slotBtn {
+  font-family: var(--f-ui);
+  font-size: 0.84rem;
+  font-weight: 700;
+  min-height: 44px;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-md);
+  border: var(--bw) solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.slotBtn:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.slotBtn[aria-pressed="true"] {
+  border-color: var(--cyan);
+  background: var(--guide-bg);
+  color: var(--guide-ink);
+}
+
+.slotBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* --- ClassroomBar (.classroom-bar) --- */
+.classroomBar {
+  background: var(--surface-2);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.classroomMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-family: var(--f-ui);
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: var(--ai-bg);
+  color: var(--ai-ink);
+  border: 1px solid color-mix(in srgb, var(--purple) 30%, transparent);
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--feedback-danger);
+  display: inline-block;
+}
+
+.classroomControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+@media (max-width: 639px) {
+  .classroomBar {
+    padding: var(--s-3);
+  }
+  .classroomControls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* --- Student Portal Widgets --- */
+.daysRow {
+  display: flex;
+  gap: var(--s-2);
+  justify-content: space-between;
+  margin-top: var(--s-2);
+}
+
+.dayCircle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--f-ui);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1.5px solid var(--line);
+  color: var(--ink-2);
+}
+
+.dayDone {
+  background: var(--feedback-success-bg);
+  border-color: var(--feedback-success);
+  color: var(--feedback-success-ink);
+}
+
+.dayToday {
+  background: var(--action-primary);
+  border-color: transparent;
+  color: var(--on-primary);
+}
+
+.audioPlayer {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  background: var(--surface-2);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s-3);
+}
+
+.audioTrack {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.audioDuration {
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  flex: none;
+}

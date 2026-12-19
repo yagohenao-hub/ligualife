@@ -80,7 +80,6 @@ export function InfiniteTriviaModal({
   const [isRefilling, setIsRefilling] = useState(false)
   const [milestoneNotice, setMilestoneNotice] = useState<string | null>(null)
   const [isMusicOn, setIsMusicOn] = useState(false)
-  const [showConfetti, setShowConfetti] = useState(false)
   const [currentTierName, setCurrentTierName] = useState<string>('Unranked')
 
   // Refs sincronizados para evitar cierres obsoletos (stale closures) en timers asíncronos
@@ -358,13 +357,13 @@ export function InfiniteTriviaModal({
   const handleMilestoneReward = useCallback(
     async (newStreak: number) => {
       const tierNames: Record<number, string> = {
-        5: 'Bronce 🥉',
-        10: 'Plata 🥈',
-        15: 'Oro 🏆',
-        20: 'Diamante 💎',
-        25: 'Platino 👑'
+        5: 'Bronce ',
+        10: 'Plata ',
+        15: 'Oro ',
+        20: 'Diamante ',
+        25: 'Platino '
       }
-      const fallbackTier = tierNames[newStreak] || `Maestro (${newStreak}🔥)`
+      const fallbackTier = tierNames[newStreak] || `Maestro (${newStreak})`
 
       if (!studentProfile?.id || contextType !== 'topic') {
         setCurrentTierName(fallbackTier)
@@ -557,8 +556,6 @@ export function InfiniteTriviaModal({
           (updatedStreak > 25 && updatedStreak % 5 === 0)
         if (isMilestone) {
           soundEngine.playMilestoneFanfare()
-          setShowConfetti(true)
-          setTimeout(() => setShowConfetti(false), 3000)
           handleMilestoneReward(updatedStreak)
         } else {
           setMilestoneNotice(null)
@@ -674,21 +671,21 @@ export function InfiniteTriviaModal({
 
   const difficultyBadgeConfig =
     activeDifficulty === 'advanced'
-      ? { label: 'Nivel 3: Master 🔥', color: '#f43f5e', bg: 'rgba(244, 63, 94, 0.14)' }
+      ? { label: 'Nivel 3: Master ', color: '#f43f5e', bg: 'rgba(244, 63, 94, 0.14)' }
       : activeDifficulty === 'intermediate'
-      ? { label: 'Nivel 2: Ágil ⚡', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.14)' }
-      : { label: 'Nivel 1: Base 🌱', color: '#10b981', bg: 'rgba(16, 185, 129, 0.14)' }
+      ? { label: 'Nivel 2: Ágil ', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.14)' }
+      : { label: 'Nivel 1: Base ', color: '#10b981', bg: 'rgba(16, 185, 129, 0.14)' }
 
   const nextMilestoneTarget = Math.floor(streak / 5) * 5 + 5
   const progressInTier = ((streak % 5) / 5) * 100
   const milestoneTierLabels: Record<number, string> = {
-    5: 'Bronce 🥉',
-    10: 'Plata 🥈',
-    15: 'Oro 🏆',
-    20: 'Diamante 💎',
-    25: 'Platino 👑'
+    5: 'Bronce ',
+    10: 'Plata ',
+    15: 'Oro ',
+    20: 'Diamante ',
+    25: 'Platino '
   }
-  const nextTierLabel = milestoneTierLabels[nextMilestoneTarget] || `Racha ${nextMilestoneTarget}🔥`
+  const nextTierLabel = milestoneTierLabels[nextMilestoneTarget] || `Racha ${nextMilestoneTarget}`
 
   return (
     <div
@@ -713,12 +710,12 @@ export function InfiniteTriviaModal({
               title="Volver"
               aria-label="Volver"
             >
-              <ArrowLeft size={18} />
+              <ArrowLeft size={18} strokeWidth={2.1} />
               <span>Volver</span>
             </button>
 
             <span className={styles.topicTag}>
-              <Sparkles size={14} />
+              <Sparkles size={14} strokeWidth={2.1} />
               <span>
                 {contextType === 'vocabulary'
                   ? cleanTopicName
@@ -732,6 +729,7 @@ export function InfiniteTriviaModal({
             <div className={styles.statItem} title="Racha actual consecutiva">
               <Flame
                 size={16}
+                strokeWidth={2.1}
                 className={streak > 0 ? styles.flameActive : styles.flameInactive}
               />
               <span>Racha:</span>
@@ -742,14 +740,14 @@ export function InfiniteTriviaModal({
 
             {/* Récord histórico */}
             <div className={styles.statItem} title="Mejor racha histórica">
-              <Trophy size={15} className={styles.trophyIcon} />
+              <Trophy size={15} className={styles.trophyIcon} strokeWidth={2.1} />
               <span>Récord:</span>
               <span className={styles.statVal}>{bestStreak}</span>
             </div>
 
             {/* Dominadas */}
             <div className={styles.statItem} title="Preguntas dominadas">
-              <Star size={15} className={styles.starIcon} />
+              <Star size={15} className={styles.starIcon} strokeWidth={2.1} />
               <span>Dominio:</span>
               <span className={styles.statVal}>{masteredCount}</span>
             </div>
@@ -766,7 +764,7 @@ export function InfiniteTriviaModal({
                   : 'Encender música de fondo relajante'
               }
             >
-              {isMusicOn ? <Volume2 size={15} /> : <VolumeX size={15} />}
+              {isMusicOn ? <Volume2 size={15} strokeWidth={2.1} /> : <VolumeX size={15} strokeWidth={2.1} />}
               <span>{isMusicOn ? 'Música On' : 'Música Off'}</span>
             </button>
 
@@ -777,7 +775,7 @@ export function InfiniteTriviaModal({
                 onClick={() => setShowHistory(prev => !prev)}
                 title="Repasar explicaciones de las últimas 3 preguntas"
               >
-                <History size={14} />
+                <History size={14} strokeWidth={2.1} />
                 <span>Últimas 3 ({history.length})</span>
               </button>
             )}
@@ -826,7 +824,7 @@ export function InfiniteTriviaModal({
                   borderRadius: '999px'
                 }}
               >
-                <Zap size={12} /> Combo x{Math.min(5, Math.floor(streak / 2) + 1)}
+                <Zap size={12} strokeWidth={2.1} /> Combo x{Math.min(5, Math.floor(streak / 2) + 1)}
               </span>
             )}
           </div>
@@ -872,29 +870,12 @@ export function InfiniteTriviaModal({
           </div>
         </div>
 
-        {/* Micro-Confetti Burst */}
-        {showConfetti && (
-          <div className={styles.confettiOverlay}>
-            {Array.from({ length: 32 }).map((_, idx) => (
-              <div
-                key={idx}
-                className={styles.confettiPiece}
-                style={{
-                  left: `${(idx * 3.1) % 98}%`,
-                  background: ['#38bdf8', '#f59e0b', '#10b981', '#ec4899', '#a855f7', '#3b82f6', '#fbbf24'][idx % 7],
-                  animationDelay: `${(idx * 0.05) % 0.6}s`,
-                  transform: `rotate(${(idx * 45) % 360}deg)`
-                }}
-              />
-            ))}
-          </div>
-        )}
 
         {/* Milestone Banner */}
         {milestoneNotice && (
           <div className={styles.milestoneBanner}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Sparkles size={16} />
+              <Sparkles size={16} strokeWidth={2.1} />
               <span>{milestoneNotice}</span>
             </div>
             <button
@@ -907,9 +888,7 @@ export function InfiniteTriviaModal({
                 cursor: 'pointer',
                 fontSize: '1rem'
               }}
-            >
-              ✕
-            </button>
+            >X</button>
           </div>
         )}
 
@@ -997,7 +976,7 @@ export function InfiniteTriviaModal({
                   <span className={styles.optionText}>{option}</span>
                   {isAnswered && idx === currentQuestion.correctIndex && (
                     <span className={styles.optionStatusCheck}>
-                      <Check size={16} />
+                      <Check size={16} strokeWidth={2.1} />
                     </span>
                   )}
                 </button>
@@ -1010,14 +989,14 @@ export function InfiniteTriviaModal({
             <>
               {isCurrentCorrect ? (
                 <div className={styles.correctFeedbackPulse}>
-                  <CheckCircle2 size={18} color="#34d399" />
+                  <CheckCircle2 size={18} color="#34d399" strokeWidth={2.1} />
                   <span>¡Excelente! Respuesta correcta. Cargando siguiente reto...</span>
                 </div>
               ) : (
                 <div className={styles.correctionCard}>
                   <div className={styles.correctionHeader}>
                     <div className={styles.correctionAlertBadge}>
-                      <AlertCircle size={18} />
+                      <AlertCircle size={18} strokeWidth={2.1} />
                       <span>Respuesta Incorrecta</span>
                     </div>
                     <div className={styles.correctReveal}>
@@ -1050,7 +1029,7 @@ export function InfiniteTriviaModal({
                       autoFocus
                     >
                       <span>Continuar</span>
-                      <ArrowRight size={15} />
+                      <ArrowRight size={15} strokeWidth={2.1} />
                     </button>
                   </div>
                 </div>
@@ -1064,7 +1043,7 @@ export function InfiniteTriviaModal({
           <aside className={styles.historyDrawer}>
             <div className={styles.historyHeader}>
               <div className={styles.historyTitle}>
-                <BookOpen size={16} color="#c084fc" />
+                <BookOpen size={16} color="#c084fc" strokeWidth={2.1} />
                 <span>Últimas 3 Preguntas Respondidas</span>
               </div>
               <button
@@ -1073,7 +1052,7 @@ export function InfiniteTriviaModal({
                 onClick={() => setShowHistory(false)}
                 title="Cerrar historial"
               >
-                <ArrowLeft size={16} />
+                <ArrowLeft size={16} strokeWidth={2.1} />
               </button>
             </div>
 
@@ -1088,12 +1067,12 @@ export function InfiniteTriviaModal({
                     >
                       {item.isCorrect ? (
                         <>
-                          <CheckCircle2 size={12} />
+                          <CheckCircle2 size={12} strokeWidth={2.1} />
                           <span>Acertada</span>
                         </>
                       ) : (
                         <>
-                          <AlertCircle size={12} />
+                          <AlertCircle size={12} strokeWidth={2.1} />
                           <span>Fallada</span>
                         </>
                       )}
@@ -1119,8 +1098,8 @@ export function InfiniteTriviaModal({
                         <div key={optIdx} className={`${styles.historyPill} ${pillClass}`}>
                           <span className={styles.historyPillBadge}>{letter}</span>
                           <span className={styles.historyPillText}>{opt}</span>
-                          {isOptionCorrect && <Check size={12} className={styles.historyPillIcon} />}
-                          {isOptionChosenWrong && <X size={12} className={styles.historyPillIcon} />}
+                          {isOptionCorrect && <Check size={12} className={styles.historyPillIcon} strokeWidth={2.1} />}
+                          {isOptionChosenWrong && <X size={12} className={styles.historyPillIcon} strokeWidth={2.1} />}
                         </div>
                       )
                     })}

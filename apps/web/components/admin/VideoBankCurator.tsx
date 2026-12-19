@@ -162,7 +162,7 @@ export default function VideoBankCurator() {
       {/* ── Header bar ── */}
       <div className={styles.toolbar}>
         <div className={styles.logoGroup}>
-          <Sparkles size={18} />
+          <Sparkles size={18} strokeWidth={2.1} />
           <span className={styles.logoText}>Kurator</span>
           {savedCount > 0 && (
             <span className={styles.savedBadge}>+{savedCount} guardados esta sesión</span>
@@ -171,7 +171,7 @@ export default function VideoBankCurator() {
 
         <div className={styles.controls}>
           <div className={styles.searchRow}>
-            <Search size={15} className={styles.searchIcon} />
+            <Search size={15} className={styles.searchIcon} strokeWidth={2.1} />
             <input
               className={styles.searchInput}
               placeholder="Busca un tema (vlogs, nyc interview...)"
@@ -184,7 +184,7 @@ export default function VideoBankCurator() {
               onClick={() => handleDiscover(false)}
               disabled={loading && !currentVideo}
             >
-              {loading && !currentVideo ? <Loader2 className={styles.spinning} size={15} /> : <RefreshCw size={15} />}
+              {loading && !currentVideo ? <Loader2 className={styles.spinning} size={15} strokeWidth={2.1} /> : <RefreshCw size={15} strokeWidth={2.1} />}
               Descubrir
             </button>
           </div>
@@ -193,7 +193,7 @@ export default function VideoBankCurator() {
             className={`${styles.toggleBtn} ${isOrganic ? styles.toggleActive : ''}`}
             onClick={() => { setIsOrganic(o => !o); handleDiscover(false) }}
           >
-            <User size={15} />
+            <User size={15} strokeWidth={2.1} />
             {isOrganic ? 'Popular' : 'Estricto'}
           </button>
         </div>
@@ -205,7 +205,7 @@ export default function VideoBankCurator() {
         {/* Loading — empty queue */}
         {loading && queue.length === 0 && !error && (
           <div className={styles.stateBox}>
-            <Loader2 className={styles.spinning} size={40} />
+            <Loader2 className={styles.spinning} size={40} strokeWidth={2.1} />
             <p>Escaneando YouTube en busca de contenido nativo...</p>
           </div>
         )}
@@ -213,13 +213,13 @@ export default function VideoBankCurator() {
         {/* Error — no video to show */}
         {error && !currentVideo && (
           <div className={styles.stateBox}>
-            <AlertCircle size={32} style={{ color: '#ef4444' }} />
+            <AlertCircle size={32} style={{ color: '#ef4444' }} strokeWidth={2.1} />
             <p style={{ color: '#f87171' }}>{error}</p>
             <button
               className={styles.discoverBtn}
               onClick={() => { hasFailedOnceRef.current = false; handleDiscover(false) }}
             >
-              <RefreshCw size={15} /> Reintentar búsqueda aleatoria
+              <RefreshCw size={15} strokeWidth={2.1} /> Reintentar búsqueda aleatoria
             </button>
           </div>
         )}
@@ -227,14 +227,14 @@ export default function VideoBankCurator() {
         {/* End of queue */}
         {isEndReached && !loading && (
           <div className={styles.stateBox}>
-            <Video size={40} style={{ opacity: 0.25 }} />
+            <Video size={40} style={{ opacity: 0.25 }} strokeWidth={2.1} />
             <h3 style={{ margin: 0 }}>Cola terminada</h3>
             <p>Ya revisaste todos los videos de este grupo.</p>
             <button
               className={styles.discoverBtn}
               onClick={() => { hasFailedOnceRef.current = false; handleDiscover(false) }}
             >
-              <RefreshCw size={15} /> Cargar más videos
+              <RefreshCw size={15} strokeWidth={2.1} /> Cargar más videos
             </button>
           </div>
         )}
@@ -242,7 +242,7 @@ export default function VideoBankCurator() {
         {/* End of queue — loading more */}
         {isEndReached && loading && (
           <div className={styles.stateBox}>
-            <Loader2 className={styles.spinning} size={40} />
+            <Loader2 className={styles.spinning} size={40} strokeWidth={2.1} />
             <p>Buscando más clips nativos...</p>
           </div>
         )}
@@ -253,12 +253,12 @@ export default function VideoBankCurator() {
             {/* Card header */}
             <div className={styles.cardHeader}>
               <span className={styles.queueBadge}>
-                <Video size={13} style={{ color: '#ff0000' }} />
+                <Video size={13} style={{ color: '#ff0000' }} strokeWidth={2.1} />
                 Video {currentIndex + 1} de {queue.length}
               </span>
               {loading && (
                 <span className={styles.refillBadge}>
-                  <Loader2 className={styles.spinning} size={13} /> Refilling...
+                  <Loader2 className={styles.spinning} size={13} strokeWidth={2.1} /> Refilling...
                 </span>
               )}
             </div>
@@ -300,10 +300,10 @@ export default function VideoBankCurator() {
 
               <div className={styles.actionRow}>
                 <button className={styles.discardBtn} onClick={() => handleAction('discard')}>
-                  <X size={18} /> Descartar
+                  <X size={18} strokeWidth={2.1} /> Descartar
                 </button>
                 <button className={styles.addBtn} onClick={() => handleAction('add')}>
-                  <Check size={18} /> Guardar al Banco
+                  <Check size={18} strokeWidth={2.1} /> Guardar al Banco
                 </button>
               </div>
             </div>

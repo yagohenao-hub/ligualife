@@ -26,6 +26,7 @@ export function PinInput({ onSubmit, loading }: Props) {
           autoComplete="off"
           spellCheck={false}
           placeholder="Ingresa tu PIN"
+          aria-label="PIN de acceso"
           value={pin}
           onChange={(e) => setPin(e.target.value.toUpperCase())}
           onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
@@ -39,13 +40,14 @@ export function PinInput({ onSubmit, loading }: Props) {
           title={showPin ? 'Ocultar PIN' : 'Mostrar PIN'}
           aria-label={showPin ? 'Ocultar PIN' : 'Mostrar PIN'}
         >
-          {showPin ? <EyeOff size={18} /> : <Eye size={18} />}
+          {showPin ? <EyeOff size={18} strokeWidth={2.1} /> : <Eye size={18} strokeWidth={2.1} />}
         </button>
       </div>
       <button
+        type="button"
         onClick={handleSubmit}
         disabled={loading || pin.trim().length < 4}
-        className={styles.button}
+        className="ll-btn ll-btn--block"
       >
         {loading ? 'Validando...' : 'Entrar'}
       </button>

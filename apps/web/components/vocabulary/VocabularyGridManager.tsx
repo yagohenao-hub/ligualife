@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Search, Volume2 } from 'lucide-react';
+import { Lightbulb, Link2, Search, Volume2, X, Zap } from 'lucide-react';
 import { VocabularyWordItem } from '@/lib/vocabulary';
 import styles from '@/styles/Vocabulary.module.css';
 
@@ -78,16 +78,14 @@ export const VocabularyGridManager: React.FC<Props> = ({ words }) => {
             maxWidth: '380px'
           }}
         >
-          <Search
-            size={16}
+          <Search size={16}
             style={{
               position: 'absolute',
               left: '0.85rem',
               top: '50%',
               transform: 'translateY(-50%)',
-              color: 'var(--text-secondary)'
-            }}
-          />
+              color: 'var(--ink-2)'
+            }} strokeWidth={2.1} />
           <input
             type="text"
             value={searchQuery}
@@ -98,9 +96,9 @@ export const VocabularyGridManager: React.FC<Props> = ({ words }) => {
               boxSizing: 'border-box',
               padding: '0.58rem 0.9rem 0.58rem 2.35rem',
               borderRadius: '12px',
-              background: 'var(--surface-1)',
-              border: '1px solid var(--surface-border)',
-              color: 'var(--text-primary)',
+              background: 'var(--card)',
+              border: '1px solid var(--line)',
+              color: 'var(--ink)',
               fontSize: '0.85rem',
               outline: 'none'
             }}
@@ -129,9 +127,9 @@ export const VocabularyGridManager: React.FC<Props> = ({ words }) => {
       </div>
 
       {/* Contador */}
-      <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '0.85rem' }}>
-        Mostrando <strong style={{ color: 'var(--text-primary)' }}>{visibleWords.length}</strong> de{' '}
-        <strong style={{ color: 'var(--brand-cyan, #1AC1E7)' }}>{filteredWords.length}</strong> términos disponibles. Haz clic en cualquier tarjeta para ver su significado, IPA y ejemplos.
+      <div style={{ fontSize: '0.8rem', color: 'var(--ink-2)', marginBottom: '0.85rem' }}>
+        Mostrando <strong style={{ color: 'var(--ink)' }}>{visibleWords.length}</strong> de{' '}
+        <strong style={{ color: 'var(--guide-ink)' }}>{filteredWords.length}</strong> términos disponibles. Haz clic en cualquier tarjeta para ver su significado, IPA y ejemplos.
       </div>
 
       {/* Cuadrícula de Palabras */}
@@ -158,7 +156,7 @@ export const VocabularyGridManager: React.FC<Props> = ({ words }) => {
                   style={{
                     background: 'transparent',
                     border: 'none',
-                    color: 'var(--brand-cyan, #1AC1E7)',
+                    color: 'var(--guide-ink)',
                     cursor: 'pointer',
                     padding: '2px',
                     display: 'inline-flex',
@@ -166,14 +164,14 @@ export const VocabularyGridManager: React.FC<Props> = ({ words }) => {
                   }}
                   title="Escuchar pronunciación"
                 >
-                  <Volume2 size={15} />
+                  <Volume2 size={15} strokeWidth={2.1} />
                 </button>
               </div>
 
               <div
                 style={{
                   fontSize: '0.78rem',
-                  color: 'var(--accent-green, #34D399)',
+                  color: 'var(--feedback-success-ink)',
                   fontWeight: 600,
                   marginTop: '0.2rem',
                   whiteSpace: 'nowrap',
@@ -185,11 +183,11 @@ export const VocabularyGridManager: React.FC<Props> = ({ words }) => {
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.4rem' }}>
-                <span className={styles.chipStatus} style={{ color: 'var(--text-secondary)' }}>
+                <span className={styles.chipStatus} style={{ color: 'var(--ink-2)' }}>
                   {item.partOfSpeech}
                 </span>
                 {item.senses.length > 1 && (
-                  <span style={{ fontSize: '0.65rem', background: 'var(--bg-hover, rgba(255, 255, 255, 0.08))', padding: '0.1rem 0.35rem', borderRadius: '4px', color: 'var(--brand-purple, #8C31C5)', fontWeight: 700 }}>
+                  <span style={{ fontSize: '0.65rem', background: 'var(--surface-2))', padding: '0.1rem 0.35rem', borderRadius: '4px', color: 'var(--ai-ink)', fontWeight: 700 }}>
                     {item.senses.length} acep.
                   </span>
                 )}
@@ -210,7 +208,7 @@ export const VocabularyGridManager: React.FC<Props> = ({ words }) => {
               margin: '0 auto',
               background: 'rgba(26, 193, 231, 0.14)',
               borderColor: 'rgba(26, 193, 231, 0.45)',
-              color: 'var(--brand-cyan, #1AC1E7)',
+              color: 'var(--guide-ink)',
               fontWeight: 800
             }}
           >
@@ -240,27 +238,27 @@ export const VocabularyGridManager: React.FC<Props> = ({ words }) => {
         >
           <div
             style={{
-              background: 'var(--surface-elevated, var(--bg-card))',
-              border: '1px solid var(--surface-border)',
-              boxShadow: 'var(--clay)',
+              background: 'var(--card))',
+              border: '1px solid var(--line)',
+              boxShadow: 'none',
               borderRadius: '20px',
               padding: '1.75rem',
               maxWidth: '540px',
               width: '100%',
               maxHeight: '85vh',
               overflowY: 'auto',
-              color: 'var(--text-primary)'
+              color: 'var(--ink)'
             }}
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-                  <h3 style={{ fontSize: '1.65rem', fontWeight: 900, margin: 0, color: 'var(--text-primary)' }}>
+                  <h3 style={{ fontSize: '1.65rem', fontWeight: 900, margin: 0, color: 'var(--ink)' }}>
                     {inspectWord.word}
                   </h3>
                   {inspectWord.ipa && (
-                    <span style={{ fontSize: '0.9rem', fontFamily: 'monospace', color: 'var(--brand-cyan, #1AC1E7)', background: 'rgba(26, 193, 231, 0.12)', padding: '0.15rem 0.5rem', borderRadius: '6px' }}>
+                    <span style={{ fontSize: '0.9rem', fontFamily: 'monospace', color: 'var(--guide-ink)', background: 'rgba(26, 193, 231, 0.12)', padding: '0.15rem 0.5rem', borderRadius: '6px' }}>
                       {inspectWord.ipa}
                     </span>
                   )}
@@ -270,38 +268,39 @@ export const VocabularyGridManager: React.FC<Props> = ({ words }) => {
                     className={styles.audioBtn}
                     title="Pronunciar"
                   >
-                    🔊
+                    <Volume2 size={18} strokeWidth={2.1} />
                   </button>
                 </div>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                <span style={{ fontSize: '0.8rem', color: 'var(--ink-2)' }}>
                   {inspectWord.partOfSpeech} • Nivel {inspectWord.cefrLevel}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setInspectWord(null)}
-                style={{ background: 'transparent', border: 'none', color: 'var(--text-secondary)', fontSize: '1.2rem', cursor: 'pointer' }}
+                style={{ background: 'transparent', border: 'none', color: 'var(--ink-2)', fontSize: '1.2rem', cursor: 'pointer' }}
               >
-                ✕
+                <X size={18} strokeWidth={2.1} />
               </button>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.25rem' }}>
               {inspectWord.senses.map((s, idx) => (
-                <div key={s.id || idx} style={{ padding: '0.95rem', borderRadius: '14px', background: 'var(--bg-secondary)', border: '1px solid var(--surface-border)' }}>
-                  <div style={{ fontSize: '0.82rem', color: 'var(--brand-purple, #8C31C5)', fontWeight: 800, marginBottom: '0.25rem' }}>
+                <div key={s.id || idx} style={{ padding: '0.95rem', borderRadius: '14px', background: 'var(--surface-2)', border: '1px solid var(--line)' }}>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--ai-ink)', fontWeight: 800, marginBottom: '0.25rem' }}>
                     Acepción #{s.senseIndex} ({s.partOfSpeech} • {s.cefrLevelTarget})
                   </div>
-                  <p style={{ margin: '0 0 0.4rem', color: 'var(--text-primary)', lineHeight: 1.45, fontSize: '0.94rem' }}>
+                  <p style={{ margin: '0 0 0.4rem', color: 'var(--ink)', lineHeight: 1.45, fontSize: '0.94rem' }}>
                     {s.definitionEn}
                   </p>
-                  <div style={{ color: 'var(--accent-green, #34D399)', fontSize: '0.92rem', fontWeight: 700, marginBottom: '0.65rem' }}>
-                    💡 {s.definitionEs}
+                  <div style={{ color: 'var(--feedback-success-ink)', fontSize: '0.92rem', fontWeight: 700, marginBottom: '0.65rem' }}>
+                    <Lightbulb size={15} strokeWidth={2.1} style={{ display: 'inline', verticalAlign: 'middle', marginRight: 6 }} />
+                    {s.definitionEs}
                   </div>
                   {s.exampleSentenceEn && (
                     <div className={styles.cardExample}>
                       <div>&ldquo;{s.exampleSentenceEn}&rdquo;</div>
-                      <div style={{ color: 'var(--text-secondary)', fontSize: '0.82rem', marginTop: '0.25rem' }}>
+                      <div style={{ color: 'var(--ink-2)', fontSize: '0.82rem', marginTop: '0.25rem' }}>
                         {s.exampleSentenceEs}
                       </div>
                     </div>
@@ -319,12 +318,22 @@ export const VocabularyGridManager: React.FC<Props> = ({ words }) => {
                       fontSize: '0.76rem',
                       padding: '0.25rem 0.6rem',
                       borderRadius: '999px',
-                      background: rel.relationType === 'antonym' ? 'rgba(255, 80, 118, 0.14)' : 'rgba(26, 193, 231, 0.14)',
-                      color: rel.relationType === 'antonym' ? 'var(--brand-pink, #FF5076)' : 'var(--brand-cyan, #1AC1E7)',
+                      background: rel.relationType === 'antonym' ? 'var(--feedback-danger-bg)' : 'var(--guide-bg)',
+                      color: rel.relationType === 'antonym' ? 'var(--feedback-danger-ink)' : 'var(--guide-ink)',
                       fontWeight: 700
                     }}
                   >
-                    {rel.relationType === 'antonym' ? '⚡ Antónimo:' : '🔗 Sinónimo:'} {rel.targetWord} ({rel.targetDefinitionEs})
+                    {rel.relationType === 'antonym' ? (
+                      <>
+                        <Zap size={13} strokeWidth={2.1} style={{ display: 'inline', verticalAlign: 'middle', marginRight: 4 }} />
+                        Antónimo:
+                      </>
+                    ) : (
+                      <>
+                        <Link2 size={13} strokeWidth={2.1} style={{ display: 'inline', verticalAlign: 'middle', marginRight: 4 }} />
+                        Sinónimo:
+                      </>
+                    )} {rel.targetWord} ({rel.targetDefinitionEs})
                   </span>
                 ))}
               </div>

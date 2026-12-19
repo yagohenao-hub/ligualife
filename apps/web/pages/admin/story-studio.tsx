@@ -8,6 +8,8 @@ import {
   Plus, Trash2, ArrowRight, Save, Layout,
   Sliders, Globe, Languages
 } from 'lucide-react'
+import { ThemeToggle } from '@/components/ThemeToggle'
+import { Toast } from '@/components/ui'
 import styles from '../../styles/StoryStudio.module.css'
 
 interface Fragment {
@@ -40,6 +42,7 @@ export default function StoryStudio() {
   const [langFilter, setLangFilter] = useState<'all' | 'en' | 'es'>('all')
   const [searchResults, setSearchResults] = useState<any[]>([])
   const [searching, setSearching] = useState(false)
+  const [toast, setToast] = useState<{ msg: string; tone: 'neutral' | 'ok' | 'err' } | null>(null)
   const [previewStory, setPreviewStory] = useState<{title: string, text: string, url: string, wordCount: number} | null>(null)
   
   const fetchStories = async () => {
@@ -106,7 +109,8 @@ export default function StoryStudio() {
           wordCount: story.wordCount || wordCount
         })
     } catch (err) {
-        alert("Error al cargar previa")
+        setToast({ msg: 'Error al cargar previa', tone: 'err' })
+        setTimeout(() => setToast(null), 3500)
     } finally {
         setSearching(false)
     }
@@ -154,7 +158,7 @@ export default function StoryStudio() {
 
   const createNube = () => {
     if (!selection.en || !selection.es) return
-    const colors = ['#7c3aed33', '#10b98133', '#f59e0b33', '#3b82f633', '#ef444433']
+    const colors = ['var(--ai-bg)', 'var(--feedback-success-bg)', 'var(--feedback-warn-bg)', 'var(--guide-bg)', 'var(--feedback-danger-bg)']
     const newFrag: Fragment = {
         id: Math.random().toString(36).substr(2, 9),
         en: selection.en,
@@ -186,12 +190,13 @@ export default function StoryStudio() {
 
       <header className={styles.header}>
         <button className={styles.backBtn} onClick={() => router.push('/admin/')}>
-          <ChevronLeft size={18} /> Admin
+          <ChevronLeft size={18} strokeWidth={2.1} /> Admin
         </button>
-        <h1 className={styles.headerTitle}><BookOpen /> Story Studio</h1>
-        <div className={styles.stepInfo}>
+        <h1 className={styles.headerTitle}><BookOpen size={20} strokeWidth={2.1} /> Story Studio</h1>
+        <div className={styles.stepInfo} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             {step === 'keywords' && <span className={styles.badge}>Módulo 1: Vocabulario</span>}
             {step === 'editor' && <span className={styles.badge}>Módulo 2: Nubes y Layout</span>}
+            <ThemeToggle />
         </div>
       </header>
 
@@ -216,7 +221,7 @@ export default function StoryStudio() {
             
             <div className={styles.filterGrid}>
                 <div className={styles.filterGroup}>
-                    <label><Sliders size={14} /> Máx. Palabras: <strong>{wordMax >= 10000 ? 'Sin límite' : `${wordMax} palabras`}</strong></label>
+                    <label><Sliders size={14} strokeWidth={2.1} /> Máx. Palabras: <strong>{wordMax >= 10000 ? 'Sin límite' : `${wordMax} palabras`}</strong></label>
                     <input 
                         type="range" min="100" max="10000" step="100" 
                         value={wordMax} 
@@ -229,19 +234,19 @@ export default function StoryStudio() {
                       className={langFilter === 'all' ? styles.activeLangTab : ''} 
                       onClick={() => { setLangFilter('all'); setTimeout(fetchStories, 0); }}
                     >
-                      <Globe size={14} /> Todos
+                      <Globe size={14} strokeWidth={2.1} /> Todos
                     </button>
                     <button 
                       className={langFilter === 'es' ? styles.activeLangTab : ''} 
                       onClick={() => { setLangFilter('es'); setTimeout(fetchStories, 0); }}
                     >
-                      <Languages size={14} /> Nativo Español
+                      <Languages size={14} strokeWidth={2.1} /> Nativo Español
                     </button>
                     <button 
                       className={langFilter === 'en' ? styles.activeLangTab : ''} 
                       onClick={() => { setLangFilter('en'); setTimeout(fetchStories, 0); }}
                     >
-                      <Languages size={14} /> Clásicos Inglés
+                      <Languages size={14} strokeWidth={2.1} /> Clásicos Inglés
                     </button>
                 </div>
             </div>
@@ -256,7 +261,7 @@ export default function StoryStudio() {
               <div key={story.id} className={styles.storyCard}>
                 <div className={styles.cardHeader}>
                   <div className={styles.cardIconWrapper}>
-                    <BookOpen size={24} className={styles.cardIcon} />
+                    <BookOpen size={24} className={styles.cardIcon} strokeWidth={2.1} />
                     {story.language === 'es' && <span className={styles.langSmallBadge}>ES</span>}
                   </div>
                   <div className={styles.cardInfo}>
@@ -276,10 +281,10 @@ export default function StoryStudio() {
 
                 <div className={styles.cardActions}>
                    <button className={styles.previewBtnSmall} onClick={() => openPreview(story)}>
-                      <Eye size={14} /> Ver Ficha
+                      <Eye size={14} strokeWidth={2.1} /> Ver Ficha
                    </button>
                    <button className={styles.selectBtnSmall} onClick={() => openPreview(story).then(() => startProcessing())}>
-                      <Sparkles size={14} /> Procesar
+                      <Sparkles size={14} strokeWidth={2.1} /> Procesar
                    </button>
                 </div>
               </div>
@@ -297,7 +302,7 @@ export default function StoryStudio() {
                           </span>
                         </div>
                         <button className={styles.closeModalBtn} onClick={() => setPreviewStory(null)}>
-                           <X size={20} />
+                           <X size={20} strokeWidth={2.1} />
                         </button>
                     </div>
                     <div className={styles.previewContent}>
@@ -312,7 +317,7 @@ export default function StoryStudio() {
                             onClick={startProcessing}
                             disabled={isProcessing}
                         >
-                            {isProcessing ? <Loader2 className={styles.spinning} /> : <><Sparkles size={16} /> Utilizar esta obra</>}
+                            {isProcessing ? <Loader2 className={styles.spinning} /> : <><Sparkles size={16} strokeWidth={2.1} /> Utilizar esta obra</>}
                         </button>
                     </div>
                   </div>
@@ -350,14 +355,14 @@ export default function StoryStudio() {
                                   const up = [...spreads]
                                   up[activePageIndex].keywords.splice(i, 1)
                                   setSpreads(up)
-                              }}><Trash2 size={16} /></button>
+                              }}><Trash2 size={16} strokeWidth={2.1} /></button>
                           </div>
                       ))}
                       <button className={styles.addKwBtn} onClick={() => {
                           const up = [...spreads]
                           up[activePageIndex].keywords.push({ word: '', translation: '', image_prompt: '' })
                           setSpreads(up)
-                      }}><Plus size={16} /> Añadir Palabra</button>
+                      }}><Plus size={16} strokeWidth={2.1} /> Añadir Palabra</button>
                   </div>
 
                   <div className={styles.spreadNav}>
@@ -367,7 +372,7 @@ export default function StoryStudio() {
                           <button onClick={() => setActivePageIndex(v => v + 1)}>Siguiente Página</button>
                       ) : (
                           <button className={styles.primaryBtn} onClick={() => { setActivePageIndex(0); setStep('editor'); }}>
-                              Confirmar Todo y Editar Layout <ArrowRight size={16} />
+                              Confirmar Todo y Editar Layout <ArrowRight size={16} strokeWidth={2.1} />
                           </button>
                       )}
                   </div>
@@ -391,10 +396,10 @@ export default function StoryStudio() {
              </div>
              <div style={{ flex: 1 }} />
              <button className={styles.toolBtn} onClick={() => setStep('keywords')}>
-                <ImageIcon size={18} /> Ajustar Vocabulario
+                <ImageIcon size={18} strokeWidth={2.1} /> Ajustar Vocabulario
              </button>
              <button className={`${styles.toolBtn} ${styles.primaryBtn}`} onClick={() => window.print()}>
-                <Printer size={18} /> Imprimir (PDF)
+                <Printer size={18} strokeWidth={2.1} /> Imprimir (PDF)
              </button>
           </div>
 
@@ -415,7 +420,7 @@ export default function StoryStudio() {
                         onClick={createNube}
                         disabled={!selection.en || !selection.es}
                       >
-                         <Sparkles size={16} /> Crear Nube Unificada
+                         <Sparkles size={16} strokeWidth={2.1} /> Crear Nube Unificada
                       </button>
                   </div>
 
@@ -424,7 +429,7 @@ export default function StoryStudio() {
                       {spreads[activePageIndex].fragments.map(f => (
                           <div key={f.id} className={styles.miniFrag}>
                               <span style={{ borderLeft: `4px solid ${f.color}` }}>{f.en.slice(0, 20)}...</span>
-                              <button onClick={() => removeNube(f.id)}><Trash2 size={12} /></button>
+                              <button onClick={() => removeNube(f.id)}><Trash2 size={12} strokeWidth={2.1} /></button>
                           </div>
                       ))}
                   </div>
@@ -474,12 +479,13 @@ export default function StoryStudio() {
       {isProcessing && (
         <div className={styles.processingOverlay}>
           <div className={styles.loaderBox}>
-            <Sparkles className={styles.spinning} size={48} style={{ color: 'var(--accent)' }} />
+            <Sparkles className={styles.spinning} size={48} style={{ color: 'var(--guide-ink)' }} strokeWidth={2.1} />
             <h2>Procesando con IA...</h2>
             <p>Estructurando página, traduciendo y generando anclas visuales.</p>
           </div>
         </div>
       )}
+      <Toast message={toast?.msg ?? null} tone={toast?.tone ?? 'neutral'} />
     </div>
   )
 }

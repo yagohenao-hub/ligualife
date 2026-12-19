@@ -1,0 +1,383 @@
+/* ============================================================================
+   LinguaLife /student — Resumen del Alumno (UI Design System v2.0)
+   100% Nivel 1 Plano · Desktop 2 cols (1.15fr 1fr) · Mobile 1 col (360px+)
+   ============================================================================ */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+/* ── 1. Saludo y contexto ── */
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+.pageTitle {
+  font-family: var(--f-ui);
+  font-size: clamp(1.5rem, 2.8vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0;
+}
+
+.contextMeta {
+  margin-top: var(--s-1);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+
+.metaDot {
+  color: var(--ink-3);
+}
+
+.headerBadges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+/* ── 2. Grid principal 2 columnas (Desktop) / 1 columna (Mobile) ── */
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: var(--s-4);
+  align-items: start;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+@media (max-width: 899px) {
+  .mainGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Tarjeta Próxima Clase (destacada por borde --cyan) ── */
+.cardTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+}
+
+.kickerGuide {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--guide-ink);
+}
+
+.kickerNeutral {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+
+.nextDate {
+  font-family: var(--f-ui);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 var(--s-1);
+}
+
+.nextTopic {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  line-height: 1.45;
+  margin-bottom: var(--s-3);
+}
+
+.holidayNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--feedback-danger-ink);
+  margin-bottom: var(--s-3);
+}
+
+.actionRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.policyHint {
+  margin-top: var(--s-3);
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  line-height: 1.45;
+}
+
+/* ── Tarjeta Progreso ── */
+.metricsStrip {
+  margin-top: var(--s-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-5);
+  font-size: 0.84rem;
+  color: var(--ink-2);
+}
+
+.metricItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metricNum {
+  font-family: var(--f-mono);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ── Tarjeta Tokens ── */
+.tokenRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  margin: var(--s-2) 0;
+}
+
+.tokenValueWrap {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+}
+
+.tokenNum {
+  font-family: var(--f-mono);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.tokenLabel {
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+
+.tokenDesc {
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+/* ── Accesos rápidos (Solo Desktop >=900px; móvil usa Bottom Tab Bar) ── */
+.desktopQuickGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
+}
+
+@media (max-width: 899px) {
+  .desktopQuickGrid {
+    display: none;
+  }
+}
+
+.quickTileLink {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--card);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-lg);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.quickTileLink:hover {
+  border-color: var(--cyan);
+  background: var(--surface-2);
+}
+
+.quickIconBox {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.quickIconGuide {
+  background: var(--guide-bg);
+  color: var(--guide-ink);
+}
+
+.quickIconAi {
+  background: var(--ai-bg);
+  color: var(--ai-ink);
+}
+
+.quickTitle {
+  display: block;
+  font-family: var(--f-ui);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.quickMeta {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+
+/* ── 3. Continúa practicando ── */
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-4);
+}
+
+.sectionTitleWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--guide-ink);
+}
+
+.sectionTitle {
+  font-family: var(--f-ui);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.viewAllLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-ui);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--guide-ink);
+  text-decoration: none;
+}
+
+.viewAllLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.topicRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  background: var(--surface-2);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  flex-wrap: wrap;
+}
+
+.topicInfo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.topicNum {
+  font-family: var(--f-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: var(--r-sm);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  flex-shrink: 0;
+}
+
+.topicName {
+  font-family: var(--f-ui);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.topicActions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+/* ── Skeletons ── */
+.skeletonStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+@media (max-width: 639px) {
+  .actionRow {
+    width: 100%;
+  }
+  .actionRow > * {
+    flex: 1 1 auto;
+  }
+  .topicRow {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--s-3);
+  }
+  .topicInfo {
+    flex: none;
+  }
+  .topicActions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-2);
+  }
+}

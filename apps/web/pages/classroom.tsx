@@ -1,8 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/router'
+import {
+  BookOpen,
+  Box,
+  ChevronDown,
+  ChevronRight,
+  MessageSquarePlus,
+  PenTool,
+  Play,
+  RefreshCw,
+  Send,
+  SkipForward,
+  Video,
+} from 'lucide-react'
 import { useRequireAuth } from '@/hooks/useRequireAuth'
 import { LinguaLifeLogo } from '@/components/LinguaLifeLogo'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { Toast } from '@/components/ui'
 import type { Student, Topic } from '@/types'
 import type { Slide } from './api/generate-slides'
 import type { TopicProgress } from './api/student-progress'
@@ -18,9 +32,9 @@ const PHASE_DURATIONS: Record<Phase, number> = {
 }
 
 const PHASE_COLORS: Record<Phase, string> = {
-  warmup: '#f59e0b',
-  core: '#3b82f6',
-  download: '#10b981',
+  warmup: 'var(--yellow)',
+  core: 'var(--action-guide)',
+  download: 'var(--feedback-success)',
 }
 
 function PhaseBar({ p, elapsed }: { p: Phase, elapsed: Record<Phase, number> }) {
@@ -51,6 +65,11 @@ export default function ClassroomPage() {
   const router = useRouter()
 
   const [mounted, setMounted] = useState(false)
+  const [toast, setToast] = useState<{ msg: string; tone: 'neutral' | 'ok' | 'err' } | null>(null)
+  const showToast = (msg: string, tone: 'neutral' | 'ok' | 'err' = 'neutral') => {
+    setToast({ msg, tone })
+    setTimeout(() => setToast(prev => (prev?.msg === msg ? null : prev)), 3500)
+  }
   const [student, setStudent] = useState<Student | null>(null)
   const [topic, setTopic] = useState<Topic | null>(null)
   const [curriculumNav, setCurriculumNav] = useState<CurriculumNav | null>(null)
@@ -374,10 +393,10 @@ export default function ClassroomPage() {
         body: JSON.stringify({ sessionId: router.query.sessionId }),
       })
       if (!res.ok) throw new Error('Error al reagendar')
-      alert('Clase reagendada correctamente.')
-      router.push('/dashboard')
+      showToast('Clase reagendada correctamente.', 'ok')
+      setTimeout(() => router.push('/dashboard'), 900)
     } catch (e) {
-      alert('Hubo un error al reagendar')
+      showToast('Hubo un error al reagendar', 'err')
     }
   }
 
@@ -398,10 +417,7 @@ export default function ClassroomPage() {
           <ThemeToggle />
           {meetingLink && (
             <a href={meetingLink} target="_blank" rel="noreferrer" className={styles.joinBtn}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{marginRight: '8px', verticalAlign: 'middle'}}>
-                <path d="M15 10l5-5v14l-5-5"></path>
-                <rect x="2" y="6" width="13" height="12" rx="2" ry="2"></rect>
-              </svg>
+              <Video size={18} strokeWidth={2.1} aria-hidden="true" style={{ marginRight: '8px', verticalAlign: 'middle' }} />
               Unirse a Reunión
             </a>
           )}
@@ -411,29 +427,19 @@ export default function ClassroomPage() {
                 className={styles.nextClassBtn} 
                 onClick={() => router.push(`/classroom?sessionId=${nextSessionInfo.id}`)}
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{marginRight: '6px'}}>
-                  <path d="M5 4l10 8-10 8V4z"></path>
-                  <path d="M19 5v14"></path>
-                </svg>
+                <SkipForward size={18} strokeWidth={2.1} aria-hidden="true" style={{ marginRight: '6px' }} />
                 Siguiente
               </button>
               <div className={styles.tooltipHover}>Próxima: {formatTimeUntil(nextSessionInfo.date)}</div>
             </div>
           )}
           <button className={styles.rescheduleBtn} onClick={handleReschedule}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{marginRight: '6px'}}>
-              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-              <path d="M3 3v5h5"></path>
-              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
-              <path d="M16 16h5v5"></path>
-            </svg>
+            <RefreshCw size={16} strokeWidth={2.1} aria-hidden="true" style={{ marginRight: '6px' }} />
             Reagendar
           </button>
           {!classStarted ? (
             <button className={styles.startBtn} onClick={() => setClassStarted(true)}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style={{marginRight: '6px'}}>
-                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-              </svg>
+              <Play size={16} strokeWidth={2.1} aria-hidden="true" style={{ marginRight: '6px' }} />
               Iniciar Clase
             </button>
           ) : (
@@ -462,12 +468,12 @@ export default function ClassroomPage() {
               onClick={() => setSidebarOpen(o => !o)}
               title={sidebarOpen ? 'Colapsar perfil' : 'Expandir perfil'}
             >
-              <svg 
-                width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"
+              <ChevronRight
+                size={16}
+                strokeWidth={2.1}
+                aria-hidden="true"
                 style={{ transform: sidebarOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.3s' }}
-              >
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
+              />
             </button>
 
             {sidebarOpen && (
@@ -501,10 +507,7 @@ export default function ClassroomPage() {
                 {/* Curriculum Nav */}
                 <div className={styles.sidebarSection}>
                   <div className={styles.sidebarLabel}>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{marginRight: '6px', verticalAlign: 'middle'}}>
-                      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                    </svg>
+                    <BookOpen size={12} strokeWidth={2.1} aria-hidden="true" style={{ marginRight: '6px', verticalAlign: 'middle' }} />
                     Malla Curricular
                   </div>
                   <div className={styles.curriculumNav}>
@@ -542,19 +545,16 @@ export default function ClassroomPage() {
                       className={styles.prevNotesToggle}
                       onClick={() => setShowPrevNotes(o => !o)}
                     >
-                      <span style={{display: 'flex', alignItems: 'center'}}>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{marginRight: '8px'}}>
-                          <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-                          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
-                        </svg>
+                      <span style={{ display: 'flex', alignItems: 'center' }}>
+                        <PenTool size={14} strokeWidth={2.1} aria-hidden="true" style={{ marginRight: '8px' }} />
                         Notas Previas
                       </span>
-                      <svg 
-                        width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"
+                      <ChevronDown
+                        size={14}
+                        strokeWidth={2.1}
+                        aria-hidden="true"
                         style={{ transform: showPrevNotes ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}
-                      >
-                        <polyline points="6 9 12 15 18 9"></polyline>
-                      </svg>
+                      />
                     </button>
                     {showPrevNotes && (
                       <div className={styles.prevNotesContent}>
@@ -579,7 +579,7 @@ export default function ClassroomPage() {
                 onClick={() => handlePhaseChange('warmup')}
               >
                 <div className={styles.phaseTabTop}>
-                  <span style={{ fontSize: '1.4rem', marginRight: '8px' }}>🔥</span>
+                  <span style={{ fontSize: '1.4rem', marginRight: '8px' }}></span>
                   Warm-up
                 </div>
                 <div className={styles.phaseInstruction}>
@@ -592,11 +592,11 @@ export default function ClassroomPage() {
                 onClick={() => handlePhaseChange('core')}
               >
                 <div className={styles.phaseTabTop}>
-                  <span style={{ fontSize: '1.4rem', marginRight: '8px' }}>🧠</span>
+                  <span style={{ fontSize: '1.4rem', marginRight: '8px' }}></span>
                   Core
                 </div>
                 <div className={styles.phaseInstruction}>
-                  <span>⏱ 45 min · Material de Clase (Interactive Slides)</span>
+                  <span>45 min · Material de Clase (Interactive Slides)</span>
                 </div>
                 <PhaseBar p="core" elapsed={elapsed} />
               </button>
@@ -605,11 +605,11 @@ export default function ClassroomPage() {
                 onClick={() => handlePhaseChange('download')}
               >
                 <div className={styles.phaseTabTop}>
-                  <span style={{ fontSize: '1.4rem', marginRight: '8px' }}>🧘</span>
+                  <span style={{ fontSize: '1.4rem', marginRight: '8px' }}></span>
                   Download
                 </div>
                 <div className={styles.phaseInstruction}>
-                  <span>⏱ 8 min · ¡Buen trabajo, <strong>{studentName}</strong>!</span>
+                  <span>8 min · ¡Buen trabajo, <strong>{studentName}</strong>!</span>
                 </div>
                 <PhaseBar p="download" elapsed={elapsed} />
               </button>
@@ -637,7 +637,7 @@ export default function ClassroomPage() {
                     {/* Contextual Question */}
                     <div className={styles.card}>
                       <div className={styles.cardLabel}>
-                        <span style={{ fontSize: '1.2rem', marginRight: '8px' }}>🎈</span>
+                        <span style={{ fontSize: '1.2rem', marginRight: '8px' }}></span>
                         Icebreaker — Conexión Real
                       </div>
                       <p className={styles.warmupQuestion}>{warmupData.icebreaker}</p>
@@ -646,7 +646,7 @@ export default function ClassroomPage() {
                     {/* Spanglish Translation */}
                     <div className={styles.card}>
                       <div className={styles.cardLabel}>
-                        <span style={{ fontSize: '1.2rem', marginRight: '8px' }}>🔄</span>
+                        <span style={{ fontSize: '1.2rem', marginRight: '8px' }}></span>
                         Spanglish Translation — [{doneTopic}]
                       </div>
                       <p className={styles.textSecondary} style={{ marginBottom: '1rem' }}>
@@ -662,9 +662,9 @@ export default function ClassroomPage() {
                     </div>
 
                     {/* Bridge Phrase */}
-                    <div className={styles.card} style={{ borderLeft: '4px solid #f59e0b', background: 'rgba(245, 158, 11, 0.05)' }}>
+                    <div className={styles.card} style={{ borderLeft: '4px solid var(--yellow)', background: 'var(--feedback-warn-bg)' }}>
                       <div className={styles.cardLabel}>
-                        <span style={{ fontSize: '1.2rem', marginRight: '8px' }}>🌉</span>
+                        <span style={{ fontSize: '1.2rem', marginRight: '8px' }}></span>
                         Observation Bridge — Hoy: [{topic?.title}]
                       </div>
                       <div className={styles.bridgeContent}>
@@ -676,7 +676,7 @@ export default function ClassroomPage() {
                     {/* Video Bank Random Links */}
                     <div className={styles.videoBankSection}>
                       <div className={styles.cardLabel}>
-                        <span style={{ fontSize: '1.2rem', marginRight: '8px' }}>📺</span>
+                        <span style={{ fontSize: '1.2rem', marginRight: '8px' }}></span>
                         Video Bank — Recomendados para hoy
                       </div>
                       <p className={styles.textSecondary}>
@@ -699,7 +699,7 @@ export default function ClassroomPage() {
                               style={{ backgroundImage: `url(https://img.youtube.com/vi/${vid.url.split('v=')[1]?.split('&')[0] || vid.url.split('be/')[1]}/hqdefault.jpg)` }}
                             >
                               <div className={styles.videoThumbOverlay}>
-                                <svg width="32" height="32" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                <Play size={28} strokeWidth={2.1} aria-hidden="true" color="var(--canvas)" />
                               </div>
                             </div>
                             <div className={styles.videoInfo}>
@@ -790,7 +790,7 @@ export default function ClassroomPage() {
                     <div className={styles.cardGrid2}>
                       <div className={styles.card}>
                         <div className={styles.cardLabel}>
-                          <span style={{ fontSize: '1.2rem', marginRight: '8px' }}>📚</span>
+                          <span style={{ fontSize: '1.2rem', marginRight: '8px' }}></span>
                           Cultural Byte — Idioms
                         </div>
                         <ul className={styles.idiomList}>
@@ -801,7 +801,7 @@ export default function ClassroomPage() {
                       </div>
                       <div className={styles.card}>
                         <div className={styles.cardLabel}>
-                          <span style={{ fontSize: '1.2rem', marginRight: '8px' }}>🎯</span>
+                          <span style={{ fontSize: '1.2rem', marginRight: '8px' }}></span>
                           Tiny Action Plan
                         </div>
                         <p className={styles.actionText}>{cooldownData.tinyAction}</p>
@@ -810,7 +810,7 @@ export default function ClassroomPage() {
 
                     <div className={styles.card}>
                       <div className={styles.cardLabel}>
-                        <span style={{ fontSize: '1.2rem', marginRight: '8px' }}>👅</span>
+                        <span style={{ fontSize: '1.2rem', marginRight: '8px' }}></span>
                         Phonetic Pivot — Pronunciación
                       </div>
                       <div className={styles.pivotContent}>
@@ -819,9 +819,9 @@ export default function ClassroomPage() {
                       </div>
                     </div>
 
-                    <div className={styles.card} style={{ border: '2px dashed #22c55e', background: 'rgba(34, 197, 94, 0.05)' }}>
-                      <div className={styles.cardLabel} style={{ color: '#22c55e' }}>
-                        <span style={{ fontSize: '1.2rem', marginRight: '8px' }}>⭐</span>
+                    <div className={styles.card} style={{ border: '2px dashed var(--feedback-success)', background: 'var(--feedback-success-bg)' }}>
+                      <div className={styles.cardLabel} style={{ color: 'var(--feedback-success-ink)' }}>
+                        <span style={{ fontSize: '1.2rem', marginRight: '8px' }}></span>
                         Finalizar & Feedback
                       </div>
                       <p>No olvides dar <strong>2 minutos de feedback verbal</strong> a {studentName}.</p>
@@ -846,11 +846,7 @@ export default function ClassroomPage() {
         }}
         title="AI Copilot Chat"
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-          <path d="M12 7v6"></path>
-          <path d="M9 10h6"></path>
-        </svg>
+        <MessageSquarePlus size={22} strokeWidth={2.1} aria-hidden="true" />
       </button>
 
       {/* ── Floating Notes Bubble ── */}
@@ -862,14 +858,14 @@ export default function ClassroomPage() {
         }}
         title="Notas del profesor"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l1.5 14.5L13 18l5-5-1.5-7.5L2 2z"></path><line x1="2" y1="2" x2="11" y2="11"></line></svg>
+        <PenTool size={20} strokeWidth={2.1} aria-hidden="true" />
       </button>
 
       {notesOpen && (
         <div className={styles.notesPanel}>
           <div className={styles.notesPanelHeader}>
-            <span style={{color: '#60a5fa'}}>📋 Notas del Alumno</span>
-            <button className={styles.notesPanelClose} onClick={() => setNotesOpen(false)}>✕</button>
+            <span style={{ color: 'var(--guide-ink)' }}>Notas del Alumno</span>
+            <button className={styles.notesPanelClose} onClick={() => setNotesOpen(false)}>X</button>
           </div>
           <textarea
             className={styles.notesTextarea}
@@ -878,7 +874,7 @@ export default function ClassroomPage() {
             onChange={e => setNotes(e.target.value)}
           />
           <div style={{ marginTop: '0.5rem', marginBottom: '0.5rem' }}>
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Etiquetas de Error (Filtro Colombiano):</span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--ink-2)' }}>Etiquetas de Error (Filtro Colombiano):</span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.4rem' }}>
               {['Pronunciación (TH/R/Vocales)', 'Gramática (Tiempos/Preposiciones)', 'Traducción Literal', 'Vocabulario (Falsos amigos)'].map(tag => (
                 <button
@@ -888,9 +884,9 @@ export default function ClassroomPage() {
                     fontSize: '0.7rem',
                     padding: '0.2rem 0.5rem',
                     borderRadius: '12px',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    background: selectedTags.includes(tag) ? '#3b82f6' : 'transparent',
-                    color: selectedTags.includes(tag) ? '#fff' : 'var(--text-secondary)',
+                    border: '1px solid var(--line)',
+                    background: selectedTags.includes(tag) ? 'var(--action-guide)' : 'transparent',
+                    color: selectedTags.includes(tag) ? 'var(--ink)' : 'var(--ink-2)',
                     cursor: 'pointer'
                   }}
                 >
@@ -910,10 +906,10 @@ export default function ClassroomPage() {
         <div className={styles.chatPanel}>
           <div className={styles.chatHeader}>
             <div className={styles.chatTitle}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              <Box size={18} strokeWidth={2.1} aria-hidden="true" />
               AI Copilot
             </div>
-            <button className={styles.chatClose} onClick={() => setChatOpen(false)}>✕</button>
+            <button className={styles.chatClose} onClick={() => setChatOpen(false)}>X</button>
           </div>
           
           <div className={styles.chatMessages}>
@@ -941,11 +937,12 @@ export default function ClassroomPage() {
               onClick={handleSendChatMessage}
               disabled={sendingChat || !chatInput.trim()}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              <Send size={18} strokeWidth={2.1} aria-hidden="true" />
             </button>
           </div>
         </div>
       )}
+      <Toast message={toast?.msg ?? null} tone={toast?.tone ?? 'neutral'} />
     </div>
   )
 }

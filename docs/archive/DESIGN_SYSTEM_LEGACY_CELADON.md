@@ -1,3 +1,9 @@
+> **DEPRECADO / ARCHIVADO:** Este documento pertenece al sistema visual legado (Celadon Claymorphism) y **no debe usarse** en ninguna feature nueva, componente ni rediseño.
+>
+> **Fuente única de verdad vigente:** [`docs/LINGUALIFE_DESIGN_SYSTEM.md`](../LINGUALIFE_DESIGN_SYSTEM.md) (LinguaLife UI Design System v2.0).
+
+---
+
 # 🏛️ LinguaLife Design System & Arquitectura de Identidad (2 Capas)
 > **Versión:** 2.1.0 (Brand Identity v1.0 + Celadon Product UI Release)  
 > **Propósito:** Unificar la identidad oficial de marca (Logotipo Burbuja `L` + Paleta Vibrante + Tipografía `Andes` del Manual de Marca v1.0) con el lenguaje táctil de la aplicación web (**Celadon Claymorphism & Dual Theme**).

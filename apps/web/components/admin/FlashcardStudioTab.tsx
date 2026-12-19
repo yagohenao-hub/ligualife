@@ -54,7 +54,7 @@ export function FlashcardStudioTab() {
       setEditingPack(data.pack)
       setStep('edit')
     } catch (err: any) {
-      alert(`⚠️ ${err.message || 'Error en la generación'}`)
+      alert(`${err.message || 'Error en la generación'}`)
     } finally {
       setIsGeneratingAI(false)
     }
@@ -68,9 +68,9 @@ export function FlashcardStudioTab() {
       setPacks(fresh)
       setStep('list')
       setEditingPack(null)
-      alert('🎉 ¡Pack de Flashcards guardado y publicado en la plataforma!')
+      alert('¡Pack de Flashcards guardado y publicado en la plataforma!')
     } catch (err) {
-      alert('⚠️ Hubo un detalle al guardar en servidor, pero quedó almacenado en este equipo.')
+      alert('Hubo un detalle al guardar en servidor, pero quedó almacenado en este equipo.')
     }
   }
 
@@ -165,7 +165,7 @@ export function FlashcardStudioTab() {
                           cursor: 'pointer'
                         }}
                       >
-                        🃏 Probador de Tarjetas
+                        Probador de Tarjetas
                       </button>
 
                       <button
@@ -185,7 +185,7 @@ export function FlashcardStudioTab() {
                           cursor: 'pointer'
                         }}
                       >
-                        ✏️ Editar
+                        Editar
                       </button>
                     </div>
 
@@ -202,7 +202,7 @@ export function FlashcardStudioTab() {
                           cursor: 'pointer'
                         }}
                       >
-                        🗑️ Eliminar Pack
+                        Eliminar Pack
                       </button>
                     )}
                   </div>
@@ -280,7 +280,7 @@ export function FlashcardStudioTab() {
                 cursor: 'pointer'
               }}
             >
-              {isGeneratingAI ? '⚡ Generando Tarjetas con IA...' : '✨ Generar Pack de Tarjetas'}
+              {isGeneratingAI ? 'Generando Tarjetas con IA...' : 'Generar Pack de Tarjetas'}
             </button>
           </form>
         </div>
@@ -300,7 +300,7 @@ export function FlashcardStudioTab() {
               onClick={handleSavePack}
               style={{ background: '#10b981', color: '#fff', border: 'none', padding: '0.65rem 1.4rem', borderRadius: '8px', fontWeight: 800, cursor: 'pointer' }}
             >
-              💾 Guardar & Publicar Pack
+              Guardar & Publicar Pack
             </button>
           </div>
 

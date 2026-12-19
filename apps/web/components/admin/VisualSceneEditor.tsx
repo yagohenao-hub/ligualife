@@ -157,8 +157,7 @@ export function VisualSceneEditor({ scene, onChangeScene }: VisualSceneEditorPro
               fontSize: '0.75rem'
             }}
           >
-            ✏️
-          </div>
+            </div>
         ))}
       </div>
 

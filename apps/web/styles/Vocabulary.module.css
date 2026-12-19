@@ -2,9 +2,9 @@
   max-width: 1120px;
   margin: 0 auto;
   padding: 1.5rem 1.25rem 3.5rem;
-  min-height: 100vh;
-  color: var(--text-primary);
-  font-family: var(--font-body);
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: var(--f-body);
   box-sizing: border-box;
   position: relative;
   z-index: 1;
@@ -19,7 +19,7 @@
   flex-wrap: wrap;
   margin-bottom: 1.25rem;
   padding-bottom: 0.9rem;
-  border-bottom: 1px solid var(--surface-border);
+  border-bottom: 1px solid var(--line);
 }
 
 .topLeftGroup {
@@ -40,34 +40,32 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   text-decoration: none;
   font-size: 0.86rem;
   font-weight: 600;
   padding: 0.42rem 0.85rem;
   border-radius: 999px;
-  background: var(--surface-1);
-  border: 1px solid var(--surface-border);
-  box-shadow: var(--clay-sm);
-  transition: all 0.2s var(--ease-spring);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  transition: all 0.2s var(--t-base);
 }
 
 .backLink:hover {
-  color: var(--brand-cyan, #1AC1E7);
-  border-color: var(--brand-cyan, #1AC1E7);
+  color: var(--cyan);
+  border-color: var(--cyan);
   transform: translateY(-1px);
 }
 
 /* ── Compact Single Context Card (Replaces 2 stacked banners + level block) ── */
 .contextCard {
-  background: var(--surface-1);
-  border: 1px solid var(--surface-border);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 20px;
   padding: 1.05rem 1.15rem;
   margin-bottom: 1rem;
-  box-shadow: var(--clay-sm);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -96,25 +94,25 @@
   padding: 0.55rem 0.95rem;
   border-radius: 12px;
   background: var(--surface-2);
-  border: 1px solid var(--surface-border);
-  color: var(--text-secondary);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
   font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s var(--ease-spring);
+  transition: all 0.2s var(--t-base);
 }
 
 .categoryPill:hover {
-  color: var(--text-primary);
-  border-color: var(--brand-cyan, #1AC1E7);
+  color: var(--ink);
+  border-color: var(--cyan);
   transform: translateY(-1px);
 }
 
 .categoryPillActive {
   background: linear-gradient(135deg, rgba(26, 193, 231, 0.2), rgba(140, 49, 197, 0.16)) !important;
-  border-color: var(--brand-cyan, #1AC1E7) !important;
-  color: var(--text-primary) !important;
-  box-shadow: 0 4px 14px rgba(26, 193, 231, 0.18);
+  border-color: var(--cyan) !important;
+  color: var(--ink) !important;
+  box-shadow: none;
 }
 
 .contextMetaGroup {
@@ -127,9 +125,9 @@
 .wordCountBadge {
   font-size: 0.78rem;
   font-weight: 800;
-  color: var(--text-secondary);
-  background: var(--bg-secondary);
-  border: 1px solid var(--surface-border);
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   padding: 0.36rem 0.7rem;
   border-radius: 10px;
   white-space: nowrap;
@@ -143,11 +141,11 @@
   border-radius: 10px;
   background: rgba(26, 193, 231, 0.14);
   border: 1px solid rgba(26, 193, 231, 0.38);
-  color: var(--brand-cyan, #1AC1E7);
+  color: var(--cyan);
   font-size: 0.8rem;
   font-weight: 800;
   cursor: pointer;
-  transition: all 0.2s var(--ease-spring);
+  transition: all 0.2s var(--t-base);
   white-space: nowrap;
 }
 
@@ -163,13 +161,13 @@
   gap: 0.75rem;
   flex-wrap: wrap;
   padding-top: 0.65rem;
-  border-top: 1px solid var(--surface-border);
+  border-top: 1px solid var(--line);
 }
 
 .contextBadge {
   font-size: 0.72rem;
   font-weight: 800;
-  color: var(--brand-cyan, #1AC1E7);
+  color: var(--cyan);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-right: 0.5rem;
@@ -181,7 +179,7 @@
   flex-direction: column;
   gap: 0.7rem;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--surface-border);
+  border-top: 1px solid var(--line);
   width: 100%;
   box-sizing: border-box;
 }
@@ -200,16 +198,16 @@
   gap: 0.5rem;
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .levelPills {
   display: flex;
   gap: 0.35rem;
-  background: var(--bg-secondary);
+  background: var(--surface-2);
   padding: 0.25rem;
   border-radius: 12px;
-  border: 1px solid var(--surface-border);
+  border: 1px solid var(--line);
   flex-wrap: wrap;
   box-sizing: border-box;
 }
@@ -217,24 +215,24 @@
 .levelBtn {
   background: transparent;
   border: none;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   padding: 0.42rem 0.9rem;
   border-radius: 9px;
   font-weight: 800;
   font-size: 0.84rem;
   cursor: pointer;
-  transition: all 0.2s var(--ease-spring);
+  transition: all 0.2s var(--t-base);
 }
 
 .levelBtn:hover {
-  color: var(--text-primary);
-  background: var(--bg-hover);
+  color: var(--ink);
+  background: var(--surface-2);
 }
 
 .levelBtnActive {
-  background: var(--brand-cyan, #1AC1E7) !important;
+  background: var(--cyan) !important;
   color: #090C10 !important;
-  box-shadow: 0 3px 10px rgba(26, 193, 231, 0.28);
+  box-shadow: none;
 }
 
 .switchContainer {
@@ -243,25 +241,25 @@
   justify-content: space-between;
   gap: 0.75rem;
   font-size: 0.82rem;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   cursor: pointer;
   padding: 0.5rem 0.75rem;
   border-radius: 12px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--surface-border);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   width: 100%;
   box-sizing: border-box;
   transition: border-color 0.2s ease;
 }
 
 .switchContainer:hover {
-  border-color: var(--brand-cyan, #1AC1E7);
+  border-color: var(--cyan);
 }
 
 .toggleSwitch {
   width: 42px;
   height: 23px;
-  background: var(--surface-3, rgba(148, 163, 184, 0.35));
+  background: var(--line));
   border-radius: 999px;
   position: relative;
   transition: background 0.25s ease;
@@ -269,7 +267,7 @@
 }
 
 .toggleSwitchActive {
-  background: var(--brand-cyan, #1AC1E7);
+  background: var(--cyan);
 }
 
 .toggleHandle {
@@ -280,8 +278,8 @@
   position: absolute;
   top: 3px;
   left: 3px;
-  transition: transform 0.25s var(--ease-spring);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s var(--t-base);
+  box-shadow: none;
 }
 
 .toggleSwitchActive .toggleHandle {
@@ -303,26 +301,26 @@
   gap: 0.65rem;
   padding: 0.78rem 0.9rem;
   border-radius: 15px;
-  background: var(--surface-1);
-  border: 1px solid var(--surface-border);
-  box-shadow: var(--clay-sm);
-  color: var(--text-primary);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  color: var(--ink);
   cursor: pointer;
   text-align: left;
-  transition: all 0.22s var(--ease-spring);
+  transition: all 0.22s var(--t-base);
   box-sizing: border-box;
 }
 
 .modeBtn:hover {
   transform: translateY(-2px);
-  border-color: var(--brand-cyan, #1AC1E7);
+  border-color: var(--cyan);
   background: var(--surface-2);
 }
 
 .modeBtnActive {
   background: linear-gradient(135deg, rgba(26, 193, 231, 0.16), rgba(140, 49, 197, 0.14)) !important;
-  border-color: var(--brand-cyan, #1AC1E7) !important;
-  box-shadow: 0 8px 22px rgba(26, 193, 231, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  border-color: var(--cyan) !important;
+  box-shadow: none;
 }
 
 .modeBtnIcon {
@@ -339,14 +337,14 @@
 .modeBtnTitle {
   font-size: 0.88rem;
   font-weight: 800;
-  color: var(--text-primary);
+  color: var(--ink);
   display: block;
   line-height: 1.2;
 }
 
 .modeBtnSub {
   font-size: 0.71rem;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   display: block;
   margin-top: 0.15rem;
 }
@@ -360,17 +358,17 @@
   gap: 0.75rem;
   margin-bottom: 1rem;
   padding: 0.65rem 0.9rem;
-  background: var(--surface-1);
-  border: 1px solid var(--surface-border);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 14px;
 }
 
 .subViewSegmented {
   display: inline-flex;
-  background: var(--bg-secondary);
+  background: var(--surface-2);
   padding: 3px;
   border-radius: 11px;
-  border: 1px solid var(--surface-border);
+  border: 1px solid var(--line);
   gap: 4px;
 }
 
@@ -379,7 +377,7 @@
   border-radius: 8px;
   border: none;
   background: transparent;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
@@ -387,11 +385,11 @@
 }
 
 .subViewSegBtn:hover {
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .subViewSegBtnActive {
-  background: var(--brand-cyan, #1AC1E7);
+  background: var(--cyan);
   color: #090C10;
   font-weight: 800;
 }
@@ -407,9 +405,9 @@
 }
 
 .tabBtn {
-  background: var(--surface-1);
-  border: 1px solid var(--surface-border);
-  color: var(--text-primary);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
   padding: 0.72rem 1.05rem;
   border-radius: 12px;
   font-weight: 700;
@@ -419,21 +417,21 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  transition: all 0.2s var(--ease-spring);
-  box-shadow: var(--clay-sm);
+  transition: all 0.2s var(--t-base);
+  box-shadow: none;
   box-sizing: border-box;
 }
 
 .tabBtn:hover {
   background: var(--surface-2);
-  border-color: var(--brand-cyan, #1AC1E7);
+  border-color: var(--cyan);
   transform: translateY(-1px);
 }
 
 .tabBtnActive {
   background: rgba(26, 193, 231, 0.14) !important;
-  border-color: var(--brand-cyan, #1AC1E7) !important;
-  color: var(--brand-cyan, #1AC1E7) !important;
+  border-color: var(--cyan) !important;
+  color: var(--cyan) !important;
 }
 
 /* ── Flashcard / Triage Study Area ── */
@@ -454,32 +452,32 @@
   justify-content: space-between;
   align-items: center;
   font-size: 0.84rem;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   margin-bottom: -0.5rem;
 }
 
 .progressBarTrack {
   width: 100%;
   height: 7px;
-  background: var(--surface-border);
+  background: var(--line);
   border-radius: 999px;
   overflow: hidden;
 }
 
 .progressBarFill {
   height: 100%;
-  background: linear-gradient(90deg, var(--brand-cyan, #1AC1E7), var(--brand-purple, #8C31C5));
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
   border-radius: 999px;
-  transition: width 0.4s var(--ease-spring);
+  transition: width 0.4s var(--t-base);
 }
 
 .studyCard {
   width: 100%;
-  background: var(--surface-elevated, var(--bg-card));
-  border: 1px solid var(--surface-border);
+  background: var(--card));
+  border: 1px solid var(--line);
   border-radius: 22px;
   padding: 2rem;
-  box-shadow: var(--clay);
+  box-shadow: none;
   position: relative;
   box-sizing: border-box;
 }
@@ -493,7 +491,7 @@
 
 .levelTag {
   background: rgba(26, 193, 231, 0.15);
-  color: var(--brand-cyan, #1AC1E7);
+  color: var(--cyan);
   font-size: 0.74rem;
   font-weight: 800;
   padding: 0.25rem 0.65rem;
@@ -502,7 +500,7 @@
 }
 
 .posTag {
-  color: var(--text-secondary);
+  color: var(--ink-2);
   font-size: 0.8rem;
   font-style: italic;
 }
@@ -516,7 +514,7 @@
   font-size: 2.4rem;
   font-weight: 900;
   letter-spacing: -0.02em;
-  color: var(--text-primary);
+  color: var(--ink);
   margin: 0 0 0.35rem 0;
   display: inline-flex;
   align-items: center;
@@ -525,8 +523,8 @@
 }
 
 .audioBtn {
-  background: var(--bg-hover);
-  border: 1px solid var(--surface-border);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -534,21 +532,21 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: var(--text-primary);
+  color: var(--ink);
   transition: all 0.2s ease;
   font-size: 1.1rem;
 }
 
 .audioBtn:hover {
   background: rgba(26, 193, 231, 0.2);
-  border-color: var(--brand-cyan, #1AC1E7);
-  color: var(--brand-cyan, #1AC1E7);
+  border-color: var(--cyan);
+  color: var(--cyan);
   transform: scale(1.06);
 }
 
 .cardIpa {
   font-family: monospace;
-  color: var(--brand-cyan, #1AC1E7);
+  color: var(--cyan);
   font-size: 1rem;
   margin-bottom: 0.9rem;
 }
@@ -556,7 +554,7 @@
 .senseBadge {
   display: inline-block;
   background: rgba(140, 49, 197, 0.15);
-  color: var(--brand-purple, #8C31C5);
+  color: var(--purple);
   font-size: 0.75rem;
   font-weight: 800;
   padding: 0.25rem 0.65rem;
@@ -566,18 +564,18 @@
 
 .definitionText {
   font-size: 1.08rem;
-  color: var(--text-primary);
+  color: var(--ink);
   line-height: 1.5;
   margin: 0 0 1.25rem 0;
   font-weight: 500;
 }
 
 .revealDetailsBtn {
-  background: var(--bg-hover);
-  border: 1px solid var(--surface-border);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 0.55rem 1.05rem;
-  color: var(--brand-purple, #8C31C5);
+  color: var(--purple);
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
@@ -589,12 +587,12 @@
 
 .revealDetailsBtn:hover {
   background: rgba(140, 49, 197, 0.14);
-  border-color: var(--brand-purple, #8C31C5);
+  border-color: var(--purple);
 }
 
 .revealedBox {
-  background: var(--bg-secondary);
-  border: 1px solid var(--surface-border);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 1rem 1.25rem;
   text-align: left;
@@ -604,19 +602,19 @@
 
 .spanishTranslation {
   font-size: 0.95rem;
-  color: var(--accent-green, #34D399);
+  color: var(--feedback-success);
   font-weight: 700;
   margin-bottom: 0.55rem;
 }
 
 .exampleBox,
 .cardExample {
-  background: var(--surface-1);
-  border-left: 3px solid var(--brand-cyan, #1AC1E7);
+  background: var(--card);
+  border-left: 3px solid var(--cyan);
   padding: 0.65rem 0.85rem;
   border-radius: 0 10px 10px 0;
   font-size: 0.9rem;
-  color: var(--text-primary);
+  color: var(--ink);
   line-height: 1.45;
 }
 
@@ -634,12 +632,12 @@
   gap: 1rem;
   padding: 0.9rem 1.15rem;
   border-radius: 14px;
-  border: 1px solid var(--surface-border);
-  background: var(--surface-1);
-  box-shadow: var(--clay-sm);
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: none;
   cursor: pointer;
   text-align: left;
-  transition: all 0.2s var(--ease-spring);
+  transition: all 0.2s var(--t-base);
   width: 100%;
   box-sizing: border-box;
 }
@@ -668,12 +666,12 @@
 .decisionBtnTitle {
   font-weight: 800;
   font-size: 0.96rem;
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .decisionBtnDesc {
   font-size: 0.78rem;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   line-height: 1.35;
 }
 
@@ -682,11 +680,11 @@
 }
 .decisionBtnMastered:hover {
   background: rgba(52, 211, 153, 0.12);
-  border-color: var(--accent-green, #34D399);
+  border-color: var(--feedback-success);
 }
 .decisionBtnMastered .decisionBtnIcon {
   background: rgba(52, 211, 153, 0.16);
-  color: var(--accent-green, #34D399);
+  color: var(--feedback-success);
 }
 
 .decisionBtnPassive {
@@ -694,11 +692,11 @@
 }
 .decisionBtnPassive:hover {
   background: rgba(140, 49, 197, 0.12);
-  border-color: var(--brand-purple, #8C31C5);
+  border-color: var(--purple);
 }
 .decisionBtnPassive .decisionBtnIcon {
   background: rgba(140, 49, 197, 0.16);
-  color: var(--brand-purple, #8C31C5);
+  color: var(--purple);
 }
 
 .decisionBtnToLearn {
@@ -706,11 +704,11 @@
 }
 .decisionBtnToLearn:hover {
   background: rgba(253, 186, 59, 0.12);
-  border-color: var(--brand-yellow, #FDBA3B);
+  border-color: var(--yellow);
 }
 .decisionBtnToLearn .decisionBtnIcon {
   background: rgba(253, 186, 59, 0.18);
-  color: var(--brand-yellow, #FDBA3B);
+  color: var(--yellow);
 }
 
 /* ── Matrix Grid View ── */
@@ -721,9 +719,9 @@
 }
 
 .filterBtn {
-  background: var(--surface-1);
-  border: 1px solid var(--surface-border);
-  color: var(--text-secondary);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
   padding: 0.4rem 0.85rem;
   border-radius: 9px;
   font-size: 0.8rem;
@@ -733,15 +731,15 @@
 }
 
 .filterBtn:hover {
-  border-color: var(--brand-cyan, #1AC1E7);
-  color: var(--text-primary);
+  border-color: var(--cyan);
+  color: var(--ink);
 }
 
 .filterBtnActive {
   background: var(--surface-2);
-  color: var(--text-primary);
-  border-color: var(--brand-cyan, #1AC1E7);
-  box-shadow: 0 2px 10px rgba(26, 193, 231, 0.18);
+  color: var(--ink);
+  border-color: var(--cyan);
+  box-shadow: none;
 }
 
 .gridMatrix {
@@ -754,21 +752,21 @@
 .wordChip {
   padding: 0.9rem;
   border-radius: 14px;
-  background: var(--surface-elevated, var(--bg-card));
-  border: 1px solid var(--surface-border);
-  box-shadow: var(--clay-sm);
+  background: var(--card));
+  border: 1px solid var(--line);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   cursor: pointer;
-  transition: all 0.2s var(--ease-spring);
+  transition: all 0.2s var(--t-base);
   position: relative;
   box-sizing: border-box;
 }
 
 .wordChip:hover {
   transform: translateY(-2px);
-  border-color: var(--brand-cyan, #1AC1E7);
+  border-color: var(--cyan);
 }
 
 .chipMastered {
@@ -789,7 +787,7 @@
 .chipWord {
   font-size: 1.05rem;
   font-weight: 800;
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .chipStatus {
@@ -802,40 +800,40 @@
 
 /* ── Trivia & Speed Linker Cards ── */
 .triviaCard {
-  background: var(--surface-elevated, var(--bg-card));
-  border: 1px solid var(--surface-border);
+  background: var(--card));
+  border: 1px solid var(--line);
   border-radius: 20px;
   padding: 1.65rem;
   max-width: 740px;
   margin: 0 auto;
-  box-shadow: var(--clay);
+  box-shadow: none;
   box-sizing: border-box;
 }
 
 .triviaContext {
   font-size: 1.15rem;
   line-height: 1.6;
-  color: var(--text-primary);
+  color: var(--ink);
   margin-bottom: 1.5rem;
   padding: 1.25rem;
-  background: var(--bg-secondary);
+  background: var(--surface-2);
   border-radius: 12px;
-  border: 1px solid var(--surface-border);
+  border: 1px solid var(--line);
 }
 
 .contextSentence {
   font-size: 1.1rem;
   font-weight: 700;
   line-height: 1.55;
-  color: var(--text-primary);
+  color: var(--ink);
   padding: 1rem 1.15rem;
-  background: var(--bg-secondary);
+  background: var(--surface-2);
   border-radius: 14px;
-  border: 1px solid var(--surface-border);
+  border: 1px solid var(--line);
 }
 
 .contextHighlight {
-  color: var(--brand-purple, #8C31C5);
+  color: var(--purple);
   font-weight: 800;
   text-decoration: underline;
   text-decoration-color: rgba(140, 49, 197, 0.5);
@@ -849,11 +847,11 @@
 }
 
 .optionBtn {
-  background: var(--surface-1);
-  border: 1.5px solid var(--surface-border);
+  background: var(--card);
+  border: 1.5px solid var(--line);
   padding: 0.95rem 1.15rem;
   border-radius: 12px;
-  color: var(--text-primary);
+  color: var(--ink);
   font-size: 0.94rem;
   font-weight: 600;
   cursor: pointer;
@@ -866,19 +864,19 @@
 
 .optionBtn:hover:not(:disabled) {
   background: rgba(26, 193, 231, 0.12);
-  border-color: var(--brand-cyan, #1AC1E7);
+  border-color: var(--cyan);
 }
 
 .optionCorrect {
   background: rgba(52, 211, 153, 0.18) !important;
-  border-color: var(--accent-green, #34D399) !important;
-  color: var(--accent-green, #34D399) !important;
+  border-color: var(--feedback-success) !important;
+  color: var(--feedback-success) !important;
 }
 
 .optionWrong {
   background: rgba(255, 80, 118, 0.18) !important;
-  border-color: var(--brand-pink, #FF5076) !important;
-  color: var(--brand-pink, #FF5076) !important;
+  border-color: var(--pink) !important;
+  color: var(--pink) !important;
 }
 
 /* ── Study Actions Legacy Compat ── */
@@ -897,25 +895,24 @@
   gap: 0.35rem;
   padding: 1rem 1.15rem;
   border-radius: 14px;
-  background: var(--surface-1);
-  border: 1px solid var(--surface-border);
-  color: var(--text-primary);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
   cursor: pointer;
   text-align: left;
   transition: all 0.2s ease;
 }
 
-.btnResumenTheme { border-left: 3px solid var(--brand-cyan, #1AC1E7); }
-.btnRepasoTheme { border-left: 3px solid var(--brand-yellow, #FDBA3B); }
-.btnTriviaTheme { border-left: 3px solid var(--brand-pink, #FF5076); }
-.btnReadingTheme { border-left: 3px solid var(--accent-green, #34D399); }
+.btnResumenTheme { border-left: 3px solid var(--cyan); }
+.btnRepasoTheme { border-left: 3px solid var(--yellow); }
+.btnTriviaTheme { border-left: 3px solid var(--pink); }
+.btnReadingTheme { border-left: 3px solid var(--feedback-success); }
 
 /* ── Modals (Resumen, Repaso, Short Reading) Dual Theme ── */
 .modalOverlay {
   position: fixed;
   inset: 0;
   background: rgba(6, 9, 17, 0.72);
-  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -925,8 +922,8 @@
 }
 
 .modalBox {
-  background: var(--surface-elevated, var(--bg-card));
-  border: 1px solid var(--surface-border);
+  background: var(--card));
+  border: 1px solid var(--line);
   border-radius: 22px;
   width: 100%;
   max-width: 780px;
@@ -934,8 +931,8 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: var(--clay);
-  color: var(--text-primary);
+  box-shadow: none;
+  color: var(--ink);
 }
 
 .modalHeader {
@@ -943,14 +940,14 @@
   align-items: center;
   justify-content: space-between;
   padding: 1.1rem 1.5rem;
-  background: var(--surface-1);
-  border-bottom: 1px solid var(--surface-border);
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
 }
 
 .modalCloseBtn {
-  background: var(--bg-hover);
-  border: 1px solid var(--surface-border);
-  color: var(--text-secondary);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
   width: 34px;
   height: 34px;
   border-radius: 50%;
@@ -964,8 +961,8 @@
 
 .modalCloseBtn:hover {
   background: rgba(255, 80, 118, 0.16);
-  color: var(--brand-pink, #FF5076);
-  border-color: var(--brand-pink, #FF5076);
+  color: var(--pink);
+  border-color: var(--pink);
 }
 
 .wordChipsScroll {
@@ -973,15 +970,15 @@
   gap: 0.45rem;
   padding: 0.75rem 1.5rem;
   overflow-x: auto;
-  background: var(--bg-secondary);
-  border-bottom: 1px solid var(--surface-border);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
   flex-shrink: 0;
 }
 
 .wordChipBtn {
-  background: var(--surface-1);
-  border: 1px solid var(--surface-border);
-  color: var(--text-secondary);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
   font-size: 0.78rem;
@@ -992,14 +989,14 @@
 }
 
 .wordChipBtn:hover {
-  color: var(--text-primary);
-  border-color: var(--brand-cyan, #1AC1E7);
+  color: var(--ink);
+  border-color: var(--cyan);
 }
 
 .wordChipBtnActive {
-  background: var(--brand-cyan, #1AC1E7) !important;
+  background: var(--cyan) !important;
   color: #090C10 !important;
-  border-color: var(--brand-cyan, #1AC1E7) !important;
+  border-color: var(--cyan) !important;
 }
 
 .resumenCardContent {
@@ -1016,7 +1013,7 @@
   gap: 1rem;
   margin-bottom: 1.25rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid var(--surface-border);
+  border-bottom: 1px solid var(--line);
 }
 
 .audioSpeakBtn {
@@ -1025,7 +1022,7 @@
   gap: 0.45rem;
   background: rgba(26, 193, 231, 0.14);
   border: 1px solid rgba(26, 193, 231, 0.35);
-  color: var(--brand-cyan, #1AC1E7);
+  color: var(--cyan);
   padding: 0.5rem 0.9rem;
   border-radius: 10px;
   font-weight: 700;
@@ -1039,26 +1036,26 @@
 }
 
 .senseBox {
-  background: var(--bg-secondary);
-  border: 1px solid var(--surface-border);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 1rem 1.2rem;
 }
 
 .exampleSentenceBox {
-  background: var(--surface-1);
-  border-left: 3px solid var(--brand-cyan, #1AC1E7);
+  background: var(--card);
+  border-left: 3px solid var(--cyan);
   padding: 0.6rem 0.85rem;
   border-radius: 8px;
 }
 
 .collocationPill {
   font-size: 0.75rem;
-  background: var(--surface-1);
-  border: 1px solid var(--surface-border);
+  background: var(--card);
+  border: 1px solid var(--line);
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
-  color: var(--text-secondary);
+  color: var(--ink-2);
 }
 
 .modalFooter {
@@ -1066,14 +1063,14 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.5rem;
-  background: var(--surface-1);
-  border-top: 1px solid var(--surface-border);
+  background: var(--card);
+  border-top: 1px solid var(--line);
 }
 
 .modalNavBtn {
   background: var(--surface-2);
-  border: 1px solid var(--surface-border);
-  color: var(--text-primary);
+  border: 1px solid var(--line);
+  color: var(--ink);
   padding: 0.5rem 1rem;
   border-radius: 10px;
   font-size: 0.85rem;
@@ -1085,7 +1082,7 @@
 }
 
 .modalNavBtn:hover:not(:disabled) {
-  border-color: var(--brand-cyan, #1AC1E7);
+  border-color: var(--cyan);
 }
 
 .modalNavBtn:disabled {
@@ -1103,17 +1100,17 @@
 }
 
 .repasoItemBox {
-  background: var(--bg-secondary);
-  border: 1px solid var(--surface-border);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 1rem;
 }
 
 .repasoInput {
   flex: 1;
-  background: var(--surface-1);
-  border: 1px solid var(--surface-border);
-  color: var(--text-primary);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
   padding: 0.65rem 0.9rem;
   border-radius: 10px;
   font-size: 0.92rem;
@@ -1122,11 +1119,11 @@
 }
 
 .repasoInput:focus {
-  border-color: var(--brand-cyan, #1AC1E7);
+  border-color: var(--cyan);
 }
 
 .repasoCheckBtn {
-  background: var(--brand-cyan, #1AC1E7);
+  background: var(--cyan);
   border: none;
   color: #090C10;
   padding: 0.65rem 1.1rem;
@@ -1148,25 +1145,25 @@
 
 /* Short Reading */
 .readingStoryBox {
-  background: var(--bg-secondary);
-  border: 1px solid var(--surface-border);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 1.25rem;
 }
 
 .readingWordHighlight {
   background: rgba(26, 193, 231, 0.16);
-  color: var(--brand-cyan, #1AC1E7);
+  color: var(--cyan);
   font-weight: 800;
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
-  border-bottom: 2px solid var(--brand-cyan, #1AC1E7);
+  border-bottom: 2px solid var(--cyan);
 }
 
 .translationToggleBtn {
-  background: var(--surface-1);
-  border: 1px solid var(--surface-border);
-  color: var(--text-secondary);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
   padding: 0.45rem 0.85rem;
   border-radius: 8px;
   font-size: 0.8rem;
@@ -1179,7 +1176,7 @@
   align-items: center;
   gap: 0.4rem;
   border: none;
-  background: var(--accent-green, #34D399);
+  background: var(--feedback-success);
   color: #090C10;
   font-weight: 800;
   font-size: 0.82rem;
@@ -1190,9 +1187,9 @@
 }
 
 .readingOptionBtn {
-  background: var(--surface-1);
-  border: 1px solid var(--surface-border);
-  color: var(--text-primary);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
   padding: 0.75rem 1rem;
   border-radius: 10px;
   text-align: left;
@@ -1206,7 +1203,7 @@
 
 .readingOptionBtn:hover:not(:disabled) {
   background: rgba(26, 193, 231, 0.14);
-  border-color: var(--brand-cyan, #1AC1E7);
+  border-color: var(--cyan);
 }
 
 @keyframes fadeIn {
@@ -1235,3 +1232,65 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* === LinguaLife UI v2.0 Surface & Contrast Overrides === */
+
+.contextCard,
+.modeStrip,
+.wordCard,
+.swiperCard {
+  background: var(--card);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: none;
+}
+
+.categoryPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  background: var(--surface-2);
+  border: var(--bw) solid var(--line);
+  color: var(--ink-2);
+  border-radius: var(--r-pill);
+  font-family: var(--f-ui);
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.categoryPillActive {
+  background: var(--guide-bg);
+  border-color: var(--cyan);
+  color: var(--guide-ink);
+  box-shadow: none;
+}
+
+.modeBtn {
+  background: var(--card);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.modeBtnActive {
+  background: var(--guide-bg);
+  border-color: var(--cyan);
+  box-shadow: none;
+}
+
+.subViewSegmented {
+  background: var(--surface-2);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  padding: 4px;
+}
+
+.subViewSegBtnActive {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+

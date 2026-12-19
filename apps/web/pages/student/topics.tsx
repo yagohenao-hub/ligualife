@@ -14,9 +14,10 @@ import {
   Volume2,
   Zap,
 } from 'lucide-react'
-import styles from '@/styles/StudentDashboard.module.css'
+import styles from '@/styles/StudentTopics.module.css'
 import { StudentAppShell } from '@/components/student/StudentAppShell'
 import { getTierVisual } from '@/components/student/TopicStudyModals'
+import { Badge, Button, EmptyState, Skeleton, Tabs, Tile } from '@/components/ui'
 import { useStudentPortal } from '@/context/StudentPortalContext'
 import { getFriendlyTopicName } from '@/lib/friendly-topics'
 import { getCleanTopicTitle } from '@/lib/student-portal-helpers'
@@ -81,243 +82,227 @@ export default function StudentTopicsPage() {
   return (
     <StudentAppShell activeNav="topics">
       <Head>
-        <title>Temario &amp; Práctica — LinguaLife</title>
-        <meta name="description" content="Repasa todos tus temas completados con Ficha de Resumen, Repaso mental, Trivia Infinita y Short Reading." />
+        <title>Temario y Práctica — LinguaLife</title>
+        <meta
+          name="description"
+          content="Repasa todos tus temas completados con Ficha de Resumen, Repaso mental, Trivia y Short Reading."
+        />
       </Head>
 
-      <header className={styles.pageHeader}>
-        <div>
-          <h1 className={styles.pageTitle}>Temario &amp; Práctica</h1>
-          <div className={styles.contextMetaLine}>
-            <span className={styles.metaPillStrong}>
-              {sortedCompleted.length} de {courseTotal} temas vistos
-            </span>
-            <span className={styles.metaDot}>•</span>
-            <span>{masteredCount} en Diamond o Platinum</span>
+      <div className={styles.stack}>
+        <header className={styles.pageHeader}>
+          <div>
+            <h1 className={styles.pageTitle}>Temario y Práctica</h1>
+            <div className={styles.contextMeta}>
+              <Badge variant="guide">
+                {sortedCompleted.length} de {courseTotal} temas vistos
+              </Badge>
+              <span className={styles.metaDot} aria-hidden="true">·</span>
+              <span>{masteredCount} en Diamond o Platinum</span>
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
 
-      <section className={styles.topicsCard}>
-        {/* Banner compacto de Tiers */}
-        <div className={styles.tierStatusBanner} style={{ marginTop: 0 }}>
-          <div className={styles.tierStatusItem}>
-            <span className={styles.tierStatusBadge} style={{ color: '#ea580c' }}>
-              <Award size={13} color="#ea580c" /> Bronze
-            </span>
-            <span className={styles.tierStatusDesc}>Racha 5+</span>
+        <Tile as="section" aria-label="Lista de temas completados">
+          {/* Banner compacto de niveles de maestría */}
+          <div className={styles.tierStrip} aria-label="Niveles de maestría">
+            <div className={styles.tierChip}>
+              <Badge variant="warn" icon={<Award size={13} strokeWidth={2.1} />}>Bronze</Badge>
+              <span className={styles.tierDesc}>5+</span>
+            </div>
+            <div className={styles.tierChip}>
+              <Badge variant="neutral" icon={<Shield size={13} strokeWidth={2.1} />}>Silver</Badge>
+              <span className={styles.tierDesc}>10+</span>
+            </div>
+            <div className={styles.tierChip}>
+              <Badge variant="warn" icon={<Trophy size={13} strokeWidth={2.1} />}>Gold</Badge>
+              <span className={styles.tierDesc}>15+</span>
+            </div>
+            <div className={styles.tierChip}>
+              <Badge variant="guide" icon={<Gem size={13} strokeWidth={2.1} />}>Diamond</Badge>
+              <span className={styles.tierDesc}>20+</span>
+            </div>
+            <div className={styles.tierChip}>
+              <Badge variant="ok" icon={<Crown size={13} strokeWidth={2.1} />}>Platinum</Badge>
+              <span className={styles.tierDesc}>25+</span>
+            </div>
           </div>
-          <div className={styles.tierStatusItem}>
-            <span className={styles.tierStatusBadge} style={{ color: '#94a3b8' }}>
-              <Shield size={13} color="#94a3b8" /> Silver
-            </span>
-            <span className={styles.tierStatusDesc}>Racha 10+</span>
-          </div>
-          <div className={styles.tierStatusItem}>
-            <span className={styles.tierStatusBadge} style={{ color: '#f59e0b' }}>
-              <Trophy size={13} color="#f59e0b" /> Gold
-            </span>
-            <span className={styles.tierStatusDesc}>Racha 15+</span>
-          </div>
-          <div className={styles.tierStatusItem}>
-            <span className={styles.tierStatusBadge} style={{ color: '#38bdf8' }}>
-              <Gem size={13} color="#38bdf8" /> Diamond
-            </span>
-            <span className={styles.tierStatusDesc}>Racha 20+</span>
-          </div>
-          <div className={styles.tierStatusItem}>
-            <span className={styles.tierStatusBadge} style={{ color: '#10b981' }}>
-              <Crown size={13} color="#10b981" /> Platinum
-            </span>
-            <span className={styles.tierStatusDesc}>Racha 25+</span>
-          </div>
-        </div>
 
-        {/* Buscador + Chips de filtro */}
-        <div className={styles.topicsFilterBar}>
-          <div className={styles.topicsSearchWrap}>
-            <Search size={15} className={styles.topicsSearchIcon} />
-            <input
-              type="text"
-              className={styles.topicsSearchInput}
-              placeholder="Buscar tema o número..."
-              value={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.target.value)
+          {/* Buscador + Filtros */}
+          <div className={styles.filterBar}>
+            <div className={styles.searchWrap}>
+              <Search size={16} strokeWidth={2.1} className={styles.searchIcon} />
+              <input
+                type="search"
+                className={styles.searchInput}
+                placeholder="Buscar tema o número..."
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value)
+                  setTopicPage(1)
+                }}
+                aria-label="Buscar tema"
+              />
+            </div>
+
+            <Tabs<TopicFilter>
+              ariaLabel="Filtrar temas por nivel"
+              value={filterMode}
+              onChange={(val) => {
+                setFilterMode(val)
                 setTopicPage(1)
               }}
-              aria-label="Buscar tema"
+              items={[
+                { value: 'all', label: 'Todos', count: sortedCompleted.length },
+                { value: 'pending', label: 'En progreso', count: sortedCompleted.length - masteredCount },
+                { value: 'mastered', label: 'Diamond+', count: masteredCount },
+              ]}
             />
           </div>
 
-          <div className={styles.filterChipsRow}>
-            <button
-              type="button"
-              className={`${styles.filterChip} ${filterMode === 'all' ? styles.filterChipActive : ''}`}
-              onClick={() => {
-                setFilterMode('all')
-                setTopicPage(1)
-              }}
-            >
-              Todos ({sortedCompleted.length})
-            </button>
-            <button
-              type="button"
-              className={`${styles.filterChip} ${filterMode === 'pending' ? styles.filterChipActive : ''}`}
-              onClick={() => {
-                setFilterMode('pending')
-                setTopicPage(1)
-              }}
-            >
-              En progreso ({sortedCompleted.length - masteredCount})
-            </button>
-            <button
-              type="button"
-              className={`${styles.filterChip} ${filterMode === 'mastered' ? styles.filterChipActive : ''}`}
-              onClick={() => {
-                setFilterMode('mastered')
-                setTopicPage(1)
-              }}
-            >
-              Diamond+ ({masteredCount})
-            </button>
-          </div>
-        </div>
+          {/* Paginación */}
+          {filteredTopics.length > TOPICS_PER_PAGE && (
+            <div className={styles.paginationRow}>
+              <div className={styles.paginationGroup}>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={showAllTopics || currentPage <= 1}
+                  onClick={() => setTopicPage((p) => Math.max(1, p - 1))}
+                >
+                  <ChevronLeft size={15} strokeWidth={2.1} />
+                  <span>Anterior</span>
+                </Button>
 
-        {/* Paginación */}
-        {filteredTopics.length > TOPICS_PER_PAGE && (
-          <div className={styles.paginationControls} style={{ marginBottom: '1rem' }}>
-            <button
-              type="button"
-              className={styles.pageBtn}
-              disabled={showAllTopics || currentPage <= 1}
-              onClick={() => setTopicPage((p) => Math.max(1, p - 1))}
-            >
-              <ChevronLeft size={14} />
-              <span>Anterior</span>
-            </button>
+                <select
+                  className={styles.pageSelect}
+                  value={currentPage}
+                  disabled={showAllTopics}
+                  onChange={(e) => setTopicPage(Number(e.target.value))}
+                  aria-label="Cambiar número de página"
+                >
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
+                    <option key={num} value={num}>
+                      Pág. {num} / {totalPages}
+                    </option>
+                  ))}
+                </select>
 
-            <div className={styles.pageSelectWrap}>
-              <span>Pág.</span>
-              <select
-                className={styles.pageSelect}
-                value={currentPage}
-                disabled={showAllTopics}
-                onChange={(e) => setTopicPage(Number(e.target.value))}
-                aria-label="Cambiar número de página"
-              >
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
-                  <option key={num} value={num}>
-                    {num} de {totalPages}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <button
-              type="button"
-              className={styles.pageBtn}
-              disabled={showAllTopics || currentPage >= totalPages}
-              onClick={() => setTopicPage((p) => Math.min(totalPages, p + 1))}
-            >
-              <span>Siguiente</span>
-              <ChevronRight size={14} />
-            </button>
-
-            <button
-              type="button"
-              className={styles.toggleAllBtn}
-              onClick={() => setShowAllTopics((prev) => !prev)}
-            >
-              {showAllTopics ? `Ver ${TOPICS_PER_PAGE} por página` : `Mostrar todo (${filteredTopics.length})`}
-            </button>
-          </div>
-        )}
-
-        {loading && <div className="spinner" />}
-
-        {!loading && sortedCompleted.length === 0 && (
-          <p className={styles.empty}>
-            Aún no has completado ningún tema. ¡Tu primera clase marcará el inicio de tu camino!
-          </p>
-        )}
-
-        {!loading && sortedCompleted.length > 0 && filteredTopics.length === 0 && (
-          <p className={styles.empty}>No se encontraron temas que coincidan con tu búsqueda o filtro.</p>
-        )}
-
-        <div className={styles.topicsList}>
-          {displayedTopics.map((s) => {
-            const order = s.topicOrder ?? 0
-            const currentTier = masteryMap[order]?.tier ?? 0
-            const tierCfg = getTierVisual(currentTier)
-            const cleanTitle = getCleanTopicTitle(s)
-
-            return (
-              <div
-                key={s.id}
-                className={`${styles.topicRowCapsule} ${tierCfg.class}`}
-                style={{ borderColor: tierCfg.color }}
-              >
-                <div className={styles.topicRowInfo}>
-                  <span className={styles.tierBadge}>{tierCfg.icon}</span>
-                  <span
-                    className={styles.topicNum}
-                    style={{ borderColor: `${tierCfg.color}77`, color: tierCfg.color }}
-                  >
-                    {s.topicOrder ? String(s.topicOrder).padStart(2, '0') : '–'}
-                  </span>
-                  <span className={styles.topicName}>
-                    {s.topicOrder ? getFriendlyTopicName(s.topicOrder, s.topicName) : s.topicName ?? 'Clase completada'}
-                  </span>
-                </div>
-
-                <div className={styles.topicRowActions}>
-                  <button
-                    type="button"
-                    className={`${styles.topicActionBtn} ${styles.btnResumen}`}
-                    onClick={() => openTopicModal(s, true, 'resumen')}
-                    title="Ver diapositiva y resumen del concepto esencial"
-                  >
-                    <BookOpen size={14} />
-                    <span>Resumen</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`${styles.topicActionBtn} ${styles.btnAi}`}
-                    onClick={() => openPractice(s)}
-                    title="Sesión de repaso mental con 15 ejercicios"
-                  >
-                    <Zap size={14} />
-                    <span>Repaso</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`${styles.topicActionBtn} ${styles.btnTrivia}`}
-                    onClick={() => openTrivia(order || 1, cleanTitle)}
-                    title="Entrenar con la Trivia Infinita de este tema"
-                  >
-                    <Flame size={14} color="#fde047" />
-                    <span>Trivia</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`${styles.topicActionBtn} ${styles.btnReading}`}
-                    onClick={() => openShortReading(order || 1, cleanTitle)}
-                    title="Escuchar y leer micro-lectura pedagógica con audio"
-                  >
-                    <Volume2 size={14} />
-                    <span>Short Reading</span>
-                  </button>
-                </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={showAllTopics || currentPage >= totalPages}
+                  onClick={() => setTopicPage((p) => Math.min(totalPages, p + 1))}
+                >
+                  <span>Siguiente</span>
+                  <ChevronRight size={15} strokeWidth={2.1} />
+                </Button>
               </div>
-            )
-          })}
-        </div>
-      </section>
+
+              <Button
+                variant="soft"
+                size="sm"
+                onClick={() => setShowAllTopics((prev) => !prev)}
+              >
+                {showAllTopics
+                  ? `Ver ${TOPICS_PER_PAGE} por página`
+                  : `Mostrar todo (${filteredTopics.length})`}
+              </Button>
+            </div>
+          )}
+
+          {loading && (
+            <div className={styles.topicsList}>
+              <Skeleton height={68} radius="md" />
+              <Skeleton height={68} radius="md" />
+              <Skeleton height={68} radius="md" />
+            </div>
+          )}
+
+          {!loading && sortedCompleted.length === 0 && (
+            <EmptyState
+              icon={<BookOpen size={24} strokeWidth={2.1} />}
+              title="Aún no has completado tu primer tema"
+              description="Al terminar tu primera clase 1-a-1, aquí aparecerán tu ficha de resumen, repaso, trivia y lectura."
+            />
+          )}
+
+          {!loading && sortedCompleted.length > 0 && filteredTopics.length === 0 && (
+            <EmptyState
+              icon={<Search size={24} strokeWidth={2.1} />}
+              title="Sin coincidencias"
+              description="Prueba con otro término de búsqueda o cambia el filtro de nivel."
+            />
+          )}
+
+          {!loading && displayedTopics.length > 0 && (
+            <div className={styles.topicsList}>
+              {displayedTopics.map((s) => {
+                const order = s.topicOrder ?? 0
+                const currentTier = masteryMap[order]?.tier ?? 0
+                const tierCfg = getTierVisual(currentTier)
+                const cleanTitle = getCleanTopicTitle(s)
+
+                return (
+                  <div key={s.id} className={styles.topicRow}>
+                    <div className={styles.topicInfo}>
+                      <span className={styles.topicNum}>
+                        {s.topicOrder ? String(s.topicOrder).padStart(2, '0') : '–'}
+                      </span>
+                      <span className={styles.topicName}>
+                        {s.topicOrder
+                          ? getFriendlyTopicName(s.topicOrder, s.topicName)
+                          : s.topicName ?? 'Clase completada'}
+                      </span>
+                      <Badge variant="neutral" icon={tierCfg.icon}>
+                        {tierCfg.name}
+                      </Badge>
+                    </div>
+
+                    <div className={styles.topicActions}>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => openTopicModal(s, true, 'resumen')}
+                      >
+                        <BookOpen size={15} strokeWidth={2.1} />
+                        <span>Resumen</span>
+                      </Button>
+
+                      <Button
+                        variant="soft"
+                        size="sm"
+                        onClick={() => openPractice(s)}
+                      >
+                        <Zap size={15} strokeWidth={2.1} />
+                        <span>Repaso</span>
+                      </Button>
+
+                      <Button
+                        variant="soft"
+                        size="sm"
+                        onClick={() => openTrivia(order || 1, cleanTitle)}
+                      >
+                        <Flame size={15} strokeWidth={2.1} />
+                        <span>Trivia</span>
+                      </Button>
+
+                      <Button
+                        variant="soft"
+                        size="sm"
+                        onClick={() => openShortReading(order || 1, cleanTitle)}
+                      >
+                        <Volume2 size={15} strokeWidth={2.1} />
+                        <span>Lectura</span>
+                      </Button>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </Tile>
+      </div>
     </StudentAppShell>
   )
 }

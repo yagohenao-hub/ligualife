@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react'
 import Head from 'next/head'
+import { ThemeToggle } from '@/components/ThemeToggle'
 
 interface ChecklistItem {
   id: string
@@ -43,9 +44,9 @@ interface ChecklistBlock {
 const CHECKLIST_BLOCKS: ChecklistBlock[] = [
   {
     id: 'b1',
-    icon: '🗄️',
+    icon: '',
     accentBg: 'rgba(6, 182, 212, 0.14)',
-    accentColor: '#22d3ee',
+    accentColor: 'var(--guide-ink)',
     title: 'Bloque 1 — Base de Datos & Auditoría del Currículo',
     subtitle: 'Supabase limpio, 60 temas auditados, diapositivas y vocabulario polisémico listos',
     subgroups: [
@@ -73,7 +74,7 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
           },
           {
             id: 'b1-4-rev',
-            title: '👁️ Revisión: Verificar rutas migradas a lib/database.ts y confirmar que no quede nada apuntando a Airtable real.',
+            title: 'Revisión: Verificar rutas migradas a lib/database.ts y confirmar que no quede nada apuntando a Airtable real.',
             isSubReview: true
           },
           {
@@ -105,7 +106,7 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
           },
           {
             id: 'b1-9-rev',
-            title: '👁️ Revisión: Revisar las lecturas y preguntas sembradas para Temas 10–20 en short-reading-seed.ts y trivia-seed.ts.',
+            title: 'Revisión: Revisar las lecturas y preguntas sembradas para Temas 10–20 en short-reading-seed.ts y trivia-seed.ts.',
             isSubReview: true
           }
         ]
@@ -128,9 +129,9 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
   },
   {
     id: 'b2',
-    icon: '⚙️',
+    icon: '',
     accentBg: 'rgba(139, 92, 246, 0.14)',
-    accentColor: '#c4b5fd',
+    accentColor: 'var(--ai-ink)',
     title: 'Bloque 2 — Revisión Técnica End-to-End de Cada Módulo (QA)',
     subtitle: 'Pruebas completas como usuario real en Alumno, Profesor, Admin y WhatsApp Pocket Coach',
     subgroups: [
@@ -143,7 +144,7 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
           },
           {
             id: 'b2-1-rev',
-            title: '👁️ Revisión: Revisar diseño, textos, precios y configurar NEXT_PUBLIC_WHATSAPP_NUMBER en la Landing Page (/).',
+            title: 'Revisión: Revisar diseño, textos, precios y configurar NEXT_PUBLIC_WHATSAPP_NUMBER en la Landing Page (/).',
             isSubReview: true
           },
           {
@@ -210,9 +211,9 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
   },
   {
     id: 'b3',
-    icon: '🛡️',
+    icon: '',
     accentBg: 'rgba(16, 185, 129, 0.14)',
-    accentColor: '#34d399',
+    accentColor: 'var(--feedback-success-ink)',
     title: 'Bloque 3 — Puntos Ciegos Críticos de Producción',
     subtitle: 'Elementos clave que suelen romper un MVP en vivo si no se validan antes de lanzar',
     subgroups: [
@@ -237,7 +238,7 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
           },
           {
             id: 'b3-4-rev',
-            title: '👁️ Revisión: Conectar tu cuenta de UptimeRobot/BetterStack a /api/health (ya devuelve estado Supabase + WhatsApp).',
+            title: 'Revisión: Conectar tu cuenta de UptimeRobot/BetterStack a /api/health (ya devuelve estado Supabase + WhatsApp).',
             isSubReview: true
           },
           {
@@ -246,7 +247,7 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
           },
           {
             id: 'b3-5-rev',
-            title: '👁️ Revisión: Probar el generador Día 0 en docs/PLAYBOOK_VENTAS_Y_ONBOARDING.html y grabar el video corto de 60s.',
+            title: 'Revisión: Probar el generador Día 0 en docs/PLAYBOOK_VENTAS_Y_ONBOARDING.html y grabar el video corto de 60s.',
             isSubReview: true
           },
           {
@@ -259,9 +260,9 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
   },
   {
     id: 'b4',
-    icon: '👨‍💻',
+    icon: '‍',
     accentBg: 'rgba(244, 63, 94, 0.14)',
-    accentColor: '#fda4af',
+    accentColor: 'var(--feedback-danger-ink)',
     borderColor: 'rgba(244, 63, 94, 0.35)',
     title: 'Bloque 4 — Semana del 15 de Diciembre (Apoyo Técnico → v1.0)',
     subtitle: 'Aprovechar al máximo la visita técnica en seguridad, arquitectura, caché IA y pagos automáticos',
@@ -308,9 +309,9 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
   },
   {
     id: 'b5',
-    icon: '💰',
+    icon: '',
     accentBg: 'rgba(245, 158, 11, 0.14)',
-    accentColor: '#fcd34d',
+    accentColor: 'var(--feedback-warn-ink)',
     title: 'Bloque 5 — Campaña de Marketing Diciembre, Ventas & Legal (Caja)',
     subtitle: 'Meta inmediata: 20 alumnos pagos ($9.0M COP facturados · $2.2M COP libres/mes)',
     subgroups: [
@@ -327,7 +328,7 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
           },
           {
             id: 'b5-2-rev',
-            title: '👁️ Revisión: Exportar PDF de INFOGRAFIA_COMERCIAL_LINGUALIFE.html, capturar el carrusel y sumar testimonios reales.',
+            title: 'Revisión: Exportar PDF de INFOGRAFIA_COMERCIAL_LINGUALIFE.html, capturar el carrusel y sumar testimonios reales.',
             isSubReview: true
           },
           {
@@ -362,7 +363,7 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
           },
           {
             id: 'b5-7-rev',
-            title: '👁️ Revisión: Revisar el tono de los guiones en docs/PLAYBOOK_VENTAS_Y_ONBOARDING.html.',
+            title: 'Revisión: Revisar el tono de los guiones en docs/PLAYBOOK_VENTAS_Y_ONBOARDING.html.',
             isSubReview: true
           },
           {
@@ -371,7 +372,7 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
           },
           {
             id: 'b5-8-rev',
-            title: '👁️ Revisión: Importar CRM_LEADS_DICIEMBRE.csv y HOJA_CAJA_DICIEMBRE.csv a Notion o Google Sheets.',
+            title: 'Revisión: Importar CRM_LEADS_DICIEMBRE.csv y HOJA_CAJA_DICIEMBRE.csv a Notion o Google Sheets.',
             isSubReview: true
           },
           {
@@ -384,7 +385,7 @@ const CHECKLIST_BLOCKS: ChecklistBlock[] = [
           },
           {
             id: 'b5-10-rev',
-            title: '👁️ Revisión: Verificar correo de soporte (NEXT_PUBLIC_SUPPORT_EMAIL) y cláusulas en /terms y /privacy.',
+            title: 'Revisión: Verificar correo de soporte (NEXT_PUBLIC_SUPPORT_EMAIL) y cláusulas en /terms y /privacy.',
             isSubReview: true
           },
           {
@@ -409,7 +410,7 @@ const ROADMAP_WEEKS = [
   {
     week: 'Sem. 1',
     dates: '19 – 24 Nov',
-    color: '#38bdf8',
+    color: 'var(--guide-ink)',
     tech: 'Limpieza Supabase + Temas 1–20 + Celular dedicado Pocket Coach',
     biz: 'Alineación socios + Congelar oferta + Grabar 3 videos + Activar Wompi',
     deliverable: 'DB limpia, Pocket Coach 24/7 y creativos listos'
@@ -417,7 +418,7 @@ const ROADMAP_WEEKS = [
   {
     week: 'Sem. 2',
     dates: '25 Nov – 1 Dic',
-    color: '#fbbf24',
+    color: 'var(--feedback-warn-ink)',
     tech: 'QA móvil (iOS/Android) de 4 botones, Tokens, /dashboard, /admin y legales',
     biz: 'Reenganche antiguos + Encender Meta Ads ($5/día) + CRM WhatsApp',
     deliverable: 'Primeros 5 alumnos cerrados + Pauta corriendo'
@@ -425,15 +426,15 @@ const ROADMAP_WEEKS = [
   {
     week: 'Sem. 3',
     dates: '2 – 13 Dic',
-    color: '#c4b5fd',
+    color: 'var(--ai-ink)',
     tech: 'Auditoría temas 21–60 + Backlog priorizado de bugs reales + Accesos listos',
     biz: 'Optimizar anuncios + Seguimiento receso diciembre + Onboarding Día 0',
     deliverable: '12–15 alumnos activos + Backlog listo para el 15 Dic'
   },
   {
-    week: 'Sem. 4 🔥',
+    week: 'Sem. 4 ',
     dates: '15 – 20 Dic',
-    color: '#fda4af',
+    color: 'var(--feedback-danger-ink)',
     highlight: true,
     tech: 'SPRINT v1.0 (Apoyo Senior): Auth/RLS, Caché IA Supabase, Webhooks Pago, Sentry, v1.0.0',
     biz: 'Cierre meta 20 alumnos pagos + Primer corte financiero ($2.2M libres)',
@@ -537,7 +538,7 @@ export default function LaunchChecklistPage() {
     setEditingNoteId(null)
     setNoteDraft('')
     persistState(checked, nextNotes)
-    showToast('📝 Nota guardada')
+    showToast('Nota guardada')
   }
 
   const handleReset = () => {
@@ -548,7 +549,7 @@ export default function LaunchChecklistPage() {
   }
 
   const handleCopyNotion = () => {
-    const lines: string[] = ['# ✅ Checklist Sprint Lanzamiento MVP & v1.0 (LinguaLife)', '']
+    const lines: string[] = ['# Checklist Sprint Lanzamiento MVP & v1.0 (LinguaLife)', '']
     CHECKLIST_BLOCKS.forEach(block => {
       lines.push(`## ${block.title}`)
       block.subgroups.forEach(sg => {
@@ -564,8 +565,8 @@ export default function LaunchChecklistPage() {
 
     navigator.clipboard
       .writeText(lines.join('\n'))
-      .then(() => showToast('✅ Markdown copiado — pégalo directo en Notion'))
-      .catch(() => showToast('⚠️ No se pudo copiar automáticamente'))
+      .then(() => showToast('Markdown copiado — pégalo directo en Notion'))
+      .catch(() => showToast('No se pudo copiar automáticamente'))
   }
 
   const allItems = CHECKLIST_BLOCKS.flatMap(b => b.subgroups.flatMap(sg => sg.items))
@@ -610,10 +611,10 @@ export default function LaunchChecklistPage() {
                 }
               >
                 {isCloudSynced === null
-                  ? '⏳ Conectando...'
+                  ? 'Conectando...'
                   : isCloudSynced
-                  ? '🟢 Sync en vivo (Nube)'
-                  : '🟡 Guardado local'}
+                  ? 'Sync en vivo (Nube)'
+                  : 'Guardado local'}
               </span>
               <button type="button" className="btn" onClick={toggleAllBlocks}>
                 {allCollapsed ? '↓ Expandir todo' : '↑ Plegar todo'}
@@ -622,15 +623,16 @@ export default function LaunchChecklistPage() {
                 ↺ Reiniciar
               </button>
               <button type="button" className="btn btn-primary" onClick={handleCopyNotion}>
-                📋 Copiar para Notion
+                Copiar para Notion
               </button>
+              <ThemeToggle />
             </div>
           </div>
         </header>
 
         <main className="wrap">
           <section className="hero">
-            <span className="eyebrow">🚀 Plan Maestro de Lanzamiento · Ejecución en Paralelo</span>
+            <span className="eyebrow">Plan Maestro de Lanzamiento · Ejecución en Paralelo</span>
             <h2>Checklist Completa para Sacar el MVP al Mercado y Cerrar v1.0</h2>
             <p>
               Desglose granular de todo lo que debe quedar verificado —desde Supabase y los 60 temas
@@ -639,8 +641,8 @@ export default function LaunchChecklistPage() {
 
             <div className="milestones-grid">
               <div className="milestone-card" style={{ borderColor: 'rgba(245, 158, 11, 0.35)' }}>
-                <span className="label" style={{ color: '#fbbf24' }}>
-                  💰 Hito Comercial (Diciembre)
+                <span className="label" style={{ color: 'var(--feedback-warn-ink)' }}>
+                  Hito Comercial (Diciembre)
                 </span>
                 <span className="val">20 Alumnos Pagos</span>
                 <span className="sub">
@@ -648,8 +650,8 @@ export default function LaunchChecklistPage() {
                 </span>
               </div>
               <div className="milestone-card" style={{ borderColor: 'rgba(244, 63, 94, 0.35)' }}>
-                <span className="label" style={{ color: '#fda4af' }}>
-                  👨‍💻 Hito Técnico Crítico
+                <span className="label" style={{ color: 'var(--feedback-danger-ink)' }}>
+                  ‍Hito Técnico Crítico
                 </span>
                 <span className="val">Semana del 15 Dic</span>
                 <span className="sub">
@@ -657,8 +659,8 @@ export default function LaunchChecklistPage() {
                 </span>
               </div>
               <div className="milestone-card" style={{ borderColor: 'rgba(16, 185, 129, 0.35)' }}>
-                <span className="label" style={{ color: '#34d399' }}>
-                  🎯 Core MVP en Producción
+                <span className="label" style={{ color: 'var(--feedback-success-ink)' }}>
+                  Core MVP en Producción
                 </span>
                 <span className="val">4 Botones + Clases 1-1</span>
                 <span className="sub">
@@ -756,8 +758,8 @@ export default function LaunchChecklistPage() {
                     style={{
                       color:
                         blockDone === blockItems.length && blockItems.length > 0
-                          ? '#34d399'
-                          : '#cbd5e1'
+                          ? 'var(--feedback-success-ink)'
+                          : 'var(--ink-2)'
                     }}
                   >
                     {blockDone} / {blockItems.length}
@@ -789,7 +791,7 @@ export default function LaunchChecklistPage() {
                                 <div
                                   key={item.id}
                                   className={`task-item ${isDone ? 'done' : ''}`}
-                                  style={item.isSubReview ? { marginLeft: '1.85rem', borderLeft: '3px solid #f59e0b', background: 'rgba(245, 158, 11, 0.05)' } : undefined}
+                                  style={item.isSubReview ? { marginLeft: '1.85rem', borderLeft: '3px solid var(--yellow)', background: 'rgba(245, 158, 11, 0.05)' } : undefined}
                                 >
                                   <input
                                     type="checkbox"
@@ -805,7 +807,7 @@ export default function LaunchChecklistPage() {
                                     </div>
                                     {item.detail && <div className="task-sub">{item.detail}</div>}
                                     {existingNote && !isEditing && (
-                                      <div className="note-box">📝 {existingNote}</div>
+                                      <div className="note-box">{existingNote}</div>
                                     )}
                                     {isEditing && (
                                       <div className="note-editor">
@@ -846,7 +848,7 @@ export default function LaunchChecklistPage() {
                                       setNoteDraft(existingNote || '')
                                     }}
                                   >
-                                    {existingNote ? '✏️' : '+ Nota'}
+                                    {existingNote ? '' : '+ Nota'}
                                   </button>
                                 </div>
                               )
@@ -883,10 +885,9 @@ export default function LaunchChecklistPage() {
               <div className="block-header-left">
                 <div
                   className="block-icon"
-                  style={{ background: 'rgba(56, 189, 248, 0.14)', color: '#38bdf8' }}
+                  style={{ background: 'rgba(56, 189, 248, 0.14)', color: 'var(--guide-ink)' }}
                 >
-                  🗓️
-                </div>
+                  </div>
                 <div className="block-title">
                   <h3>Bloque 6 — Cronograma Semanal (19 Nov → 20 Dic)</h3>
                   <p>Sincronización en paralelo de Producto y Flujo de Caja hasta el lanzamiento v1.0</p>
@@ -911,7 +912,7 @@ export default function LaunchChecklistPage() {
                       style={r.highlight ? { background: 'rgba(244, 63, 94, 0.08)' } : undefined}
                     >
                       <td>
-                        <strong style={{ color: r.highlight ? '#fda4af' : '#fff' }}>{r.week}</strong>
+                        <strong style={{ color: r.highlight ? 'var(--feedback-danger-ink)' : 'var(--card)' }}>{r.week}</strong>
                       </td>
                       <td style={{ fontFamily: 'monospace', color: r.color, whiteSpace: 'nowrap' }}>
                         {r.dates}
@@ -919,7 +920,7 @@ export default function LaunchChecklistPage() {
                       <td>{r.tech}</td>
                       <td>{r.biz}</td>
                       <td>
-                        <strong style={{ color: r.highlight ? '#34d399' : '#f8fafc' }}>
+                        <strong style={{ color: r.highlight ? 'var(--feedback-success-ink)' : 'var(--ink)' }}>
                           {r.deliverable}
                         </strong>
                       </td>
@@ -937,13 +938,13 @@ export default function LaunchChecklistPage() {
       <style jsx>{`
         .ll-checklist-root {
           min-height: 100vh;
-          background-color: #07090e;
+          background-color: var(--canvas);
           background-image:
             radial-gradient(circle at 10% 10%, rgba(139, 92, 246, 0.14) 0%, transparent 40%),
             radial-gradient(circle at 90% 15%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
             radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.1) 0%, transparent 45%);
           background-attachment: fixed;
-          color: #f8fafc;
+          color: var(--ink);
           font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
           padding-bottom: 5rem;
         }
@@ -974,12 +975,12 @@ export default function LaunchChecklistPage() {
           width: 34px;
           height: 34px;
           border-radius: 9px;
-          background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+          background: linear-gradient(135deg, var(--action-ai), var(--action-guide));
           display: flex;
           align-items: center;
           justify-content: center;
           font-weight: 900;
-          color: #fff;
+          color: var(--card);
           font-size: 1.1rem;
         }
         .brand h1 {
@@ -989,7 +990,7 @@ export default function LaunchChecklistPage() {
         }
         .brand span {
           font-size: 0.72rem;
-          color: #94a3b8;
+          color: var(--ink-2);
           display: block;
         }
         .topbar-actions {
@@ -1005,12 +1006,12 @@ export default function LaunchChecklistPage() {
           border-radius: 999px;
           background: rgba(255, 255, 255, 0.05);
           border: 1px solid rgba(255, 255, 255, 0.1);
-          color: #e2e8f0;
+          color: var(--ink);
         }
         .btn {
           background: rgba(255, 255, 255, 0.05);
           border: 1px solid rgba(255, 255, 255, 0.16);
-          color: #f8fafc;
+          color: var(--ink);
           padding: 0.45rem 0.85rem;
           border-radius: 8px;
           font-size: 0.8rem;
@@ -1019,12 +1020,12 @@ export default function LaunchChecklistPage() {
         }
         .btn:hover {
           background: rgba(139, 92, 246, 0.18);
-          border-color: #8b5cf6;
+          border-color: var(--action-ai);
         }
         .btn-primary {
-          background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+          background: linear-gradient(135deg, var(--action-ai), var(--action-ai));
           border: none;
-          color: #fff;
+          color: var(--card);
         }
         .wrap {
           max-width: 1180px;
@@ -1040,7 +1041,7 @@ export default function LaunchChecklistPage() {
           font-weight: 800;
           text-transform: uppercase;
           letter-spacing: 0.1em;
-          color: #38bdf8;
+          color: var(--guide-ink);
           margin-bottom: 0.5rem;
         }
         .hero h2 {
@@ -1048,10 +1049,10 @@ export default function LaunchChecklistPage() {
           font-weight: 900;
           line-height: 1.15;
           margin: 0 0 0.5rem 0;
-          color: #fff;
+          color: var(--card);
         }
         .hero p {
-          color: #94a3b8;
+          color: var(--ink-2);
           font-size: 0.96rem;
           max-width: 820px;
           margin: 0;
@@ -1080,11 +1081,11 @@ export default function LaunchChecklistPage() {
         .milestone-card .val {
           font-size: 1.25rem;
           font-weight: 900;
-          color: #fff;
+          color: var(--card);
         }
         .milestone-card .sub {
           font-size: 0.8rem;
-          color: #94a3b8;
+          color: var(--ink-2);
         }
         .progress-panel {
           background: rgba(15, 19, 30, 0.88);
@@ -1109,7 +1110,7 @@ export default function LaunchChecklistPage() {
           font-family: monospace;
           font-size: 0.9rem;
           font-weight: 700;
-          color: #34d399;
+          color: var(--feedback-success-ink);
         }
         .bar-track {
           width: 100%;
@@ -1121,7 +1122,7 @@ export default function LaunchChecklistPage() {
         }
         .bar-fill {
           height: 100%;
-          background: linear-gradient(90deg, #8b5cf6, #06b6d4, #10b981);
+          background: linear-gradient(90deg, var(--action-ai), var(--action-guide), var(--feedback-success));
           border-radius: 999px;
           transition: width 0.35s ease;
         }
@@ -1140,13 +1141,13 @@ export default function LaunchChecklistPage() {
         }
         .filter-label {
           font-size: 0.75rem;
-          color: #94a3b8;
+          color: var(--ink-2);
           font-weight: 700;
         }
         .filter-pill {
           background: rgba(255, 255, 255, 0.04);
           border: 1px solid rgba(255, 255, 255, 0.09);
-          color: #cbd5e1;
+          color: var(--ink-2);
           padding: 0.32rem 0.7rem;
           border-radius: 999px;
           font-size: 0.76rem;
@@ -1154,9 +1155,9 @@ export default function LaunchChecklistPage() {
           cursor: pointer;
         }
         .filter-pill.active {
-          background: #8b5cf6;
-          border-color: #8b5cf6;
-          color: #fff;
+          background: var(--action-ai);
+          border-color: var(--action-ai);
+          color: var(--card);
         }
         .block-card {
           background: rgba(15, 19, 30, 0.88);
@@ -1193,12 +1194,12 @@ export default function LaunchChecklistPage() {
         .block-title h3 {
           font-size: 1.1rem;
           font-weight: 800;
-          color: #fff;
+          color: var(--card);
           margin: 0;
         }
         .block-title p {
           font-size: 0.8rem;
-          color: #94a3b8;
+          color: var(--ink-2);
           margin: 0.15rem 0 0 0;
         }
         .block-progress-badge {
@@ -1219,7 +1220,7 @@ export default function LaunchChecklistPage() {
           font-weight: 800;
           text-transform: uppercase;
           letter-spacing: 0.08em;
-          color: #94a3b8;
+          color: var(--ink-2);
           margin: 1.15rem 0 0.65rem;
           padding-bottom: 0.35rem;
           border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
@@ -1249,7 +1250,7 @@ export default function LaunchChecklistPage() {
         .task-item input[type='checkbox'] {
           width: 19px;
           height: 19px;
-          accent-color: #10b981;
+          accent-color: var(--feedback-success);
           cursor: pointer;
           margin-top: 2px;
           flex-shrink: 0;
@@ -1259,18 +1260,18 @@ export default function LaunchChecklistPage() {
         }
         .task-text {
           font-size: 0.9rem;
-          color: #f1f5f9;
+          color: var(--ink);
           cursor: pointer;
         }
         .task-sub {
           font-size: 0.8rem;
-          color: #94a3b8;
+          color: var(--ink-2);
           margin-top: 0.2rem;
         }
         .note-box {
           margin-top: 0.4rem;
           font-size: 0.8rem;
-          color: #fde68a;
+          color: var(--feedback-warn-ink);
           background: rgba(245, 158, 11, 0.1);
           border: 1px solid rgba(245, 158, 11, 0.25);
           padding: 0.35rem 0.6rem;
@@ -1289,13 +1290,13 @@ export default function LaunchChecklistPage() {
           border: 1px solid rgba(139, 92, 246, 0.45);
           border-radius: 6px;
           padding: 0.35rem 0.6rem;
-          color: #fff;
+          color: var(--card);
           font-size: 0.82rem;
         }
         .mini-btn {
           background: rgba(255, 255, 255, 0.08);
           border: 1px solid rgba(255, 255, 255, 0.14);
-          color: #e2e8f0;
+          color: var(--ink);
           padding: 0.3rem 0.65rem;
           border-radius: 6px;
           font-size: 0.75rem;
@@ -1303,14 +1304,14 @@ export default function LaunchChecklistPage() {
           cursor: pointer;
         }
         .mini-btn.save {
-          background: #10b981;
-          border-color: #10b981;
-          color: #022c22;
+          background: var(--feedback-success);
+          border-color: var(--feedback-success);
+          color: var(--ink);
         }
         .note-trigger {
           background: transparent;
           border: 1px solid rgba(255, 255, 255, 0.1);
-          color: #94a3b8;
+          color: var(--ink-2);
           font-size: 0.72rem;
           font-weight: 700;
           padding: 0.2rem 0.5rem;
@@ -1319,8 +1320,8 @@ export default function LaunchChecklistPage() {
           flex-shrink: 0;
         }
         .note-trigger:hover {
-          color: #fff;
-          border-color: #8b5cf6;
+          color: var(--card);
+          border-color: var(--action-ai);
         }
         .senior-grid {
           display: grid;
@@ -1338,13 +1339,13 @@ export default function LaunchChecklistPage() {
           font-family: monospace;
           font-size: 0.72rem;
           font-weight: 800;
-          color: #fda4af;
+          color: var(--feedback-danger-ink);
           display: block;
           margin-bottom: 0.3rem;
         }
         .day-card h4 {
           font-size: 0.86rem;
-          color: #fff;
+          color: var(--card);
           margin: 0 0 0.4rem 0;
         }
         .day-card ul {
@@ -1352,7 +1353,7 @@ export default function LaunchChecklistPage() {
           padding: 0;
           margin: 0;
           font-size: 0.77rem;
-          color: #cbd5e1;
+          color: var(--ink-2);
           display: flex;
           flex-direction: column;
           gap: 0.25rem;
@@ -1368,7 +1369,7 @@ export default function LaunchChecklistPage() {
           text-align: left;
           font-size: 0.75rem;
           text-transform: uppercase;
-          color: #94a3b8;
+          color: var(--ink-2);
           padding: 0.8rem 1rem;
           background: rgba(255, 255, 255, 0.03);
           border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -1376,7 +1377,7 @@ export default function LaunchChecklistPage() {
         .roadmap-table td {
           padding: 0.9rem 1rem;
           font-size: 0.85rem;
-          color: #cbd5e1;
+          color: var(--ink-2);
           border-bottom: 1px solid rgba(255, 255, 255, 0.04);
           vertical-align: top;
         }
@@ -1384,8 +1385,8 @@ export default function LaunchChecklistPage() {
           position: fixed;
           bottom: 1.5rem;
           right: 1.5rem;
-          background: #10b981;
-          color: #022c22;
+          background: var(--feedback-success);
+          color: var(--ink);
           font-weight: 800;
           font-size: 0.85rem;
           padding: 0.7rem 1.1rem;

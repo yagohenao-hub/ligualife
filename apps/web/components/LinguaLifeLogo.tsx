@@ -2,13 +2,13 @@ import React, { useId } from 'react'
 import {
   BRAND_LOGO_PATHS,
   BRAND_LOGO_VIEWBOX_FULL,
-  BRAND_LOGO_VIEWBOX_ISO
+  BRAND_LOGO_VIEWBOX_ISO,
 } from '@/lib/brand-logo-paths'
 
 interface LogoProps {
   size?: 'sm' | 'md' | 'lg'
   showText?: boolean
-  variant?: 'default' | 'mono-dark' | 'mono-light' | 'accent-cyan' | 'accent-pink' | 'accent-amber'
+  variant?: 'default' | 'mono-dark' | 'mono-light'
   className?: string
 }
 
@@ -16,7 +16,7 @@ export function LinguaLifeLogo({
   size = 'md',
   showText = true,
   variant = 'default',
-  className
+  className,
 }: LogoProps) {
   const uid = useId().replace(/:/g, '')
   const heights = { sm: 28, md: 36, lg: 46 }
@@ -25,65 +25,11 @@ export function LinguaLifeLogo({
   const isMonoDark = variant === 'mono-dark'
   const isMonoLight = variant === 'mono-light'
 
-  const linguaColor =
-    isMonoDark ? '#333333' :
-    isMonoLight ? '#FFFFFF' :
-    'var(--text-primary, #333333)'
-
-  const lifeColor =
-    variant === 'accent-cyan' ? '#1AC1E7' :
-    variant === 'accent-pink' ? '#FF5076' :
-    variant === 'accent-amber' ? '#FDBA3B' :
-    linguaColor
-
-  const renderBubble = () => {
-    if (isMonoDark || isMonoLight) {
-      return (
-        <path
-          d={BRAND_LOGO_PATHS.monoBubbleD}
-          fill={isMonoLight ? '#FFFFFF' : '#333333'}
-          fillRule="evenodd"
-        />
-      )
-    }
-
-    if (variant === 'accent-cyan') {
-      return (
-        <>
-          <path d={BRAND_LOGO_PATHS.monoBubbleD} fill={`url(#llCyanOnly-${uid})`} fillRule="evenodd" />
-        </>
-      )
-    }
-    if (variant === 'accent-pink') {
-      return (
-        <>
-          <path d={BRAND_LOGO_PATHS.monoBubbleD} fill={`url(#llPinkOnly-${uid})`} fillRule="evenodd" />
-        </>
-      )
-    }
-    if (variant === 'accent-amber') {
-      return (
-        <>
-          <path d={BRAND_LOGO_PATHS.monoBubbleD} fill={`url(#llYellowOnly-${uid})`} fillRule="evenodd" />
-        </>
-      )
-    }
-
-    return (
-      <>
-        <path d={BRAND_LOGO_PATHS.shape1D} fill={`url(#llY-${uid})`} />
-        <path d={BRAND_LOGO_PATHS.shape2D} fill={`url(#llPC-${uid})`} />
-        <path d={BRAND_LOGO_PATHS.shape3D} fill={`url(#llPM-${uid})`} />
-        <path
-          d={BRAND_LOGO_PATHS.shadowD}
-          fill={`url(#llSh-${uid})`}
-          opacity={0.32}
-          style={{ mixBlendMode: 'multiply' }}
-        />
-        <path d={BRAND_LOGO_PATHS.letterLD} fill="#FFFFFF" />
-      </>
-    )
-  }
+  const wordmarkColor = isMonoDark
+    ? 'var(--charcoal, #26292E)'
+    : isMonoLight
+      ? '#FFFFFF'
+      : 'var(--ink, #1E242B)'
 
   const gY = BRAND_LOGO_PATHS.gradients.gYellow
   const gPC = BRAND_LOGO_PATHS.gradients.gPurpleCyan
@@ -129,30 +75,37 @@ export function LinguaLifeLogo({
           <stop offset="99.44%" stopColor="#000000" stopOpacity={1} />
           <stop offset="100%" stopColor="#000000" stopOpacity={1} />
         </linearGradient>
-        <linearGradient id={`llCyanOnly-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#1AC1E7" />
-          <stop offset="100%" stopColor="#8C31C5" />
-        </linearGradient>
-        <linearGradient id={`llPinkOnly-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FF5076" />
-          <stop offset="100%" stopColor="#80A4C3" />
-        </linearGradient>
-        <linearGradient id={`llYellowOnly-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FDBA3B" />
-          <stop offset="100%" stopColor="#E6F07F" />
-        </linearGradient>
       </defs>
 
-      {renderBubble()}
+      {isMonoDark || isMonoLight ? (
+        <path
+          d={BRAND_LOGO_PATHS.monoBubbleD}
+          fill={isMonoLight ? '#FFFFFF' : '#26292E'}
+          fillRule="evenodd"
+        />
+      ) : (
+        <>
+          <path d={BRAND_LOGO_PATHS.shape1D} fill={`url(#llY-${uid})`} />
+          <path d={BRAND_LOGO_PATHS.shape2D} fill={`url(#llPC-${uid})`} />
+          <path d={BRAND_LOGO_PATHS.shape3D} fill={`url(#llPM-${uid})`} />
+          <path
+            d={BRAND_LOGO_PATHS.shadowD}
+            fill={`url(#llSh-${uid})`}
+            opacity={0.32}
+            style={{ mixBlendMode: 'multiply' }}
+          />
+          <path d={BRAND_LOGO_PATHS.letterLD} fill="#FFFFFF" />
+        </>
+      )}
 
       {showText && (
         <>
-          <g fill={linguaColor}>
+          <g fill={wordmarkColor}>
             {BRAND_LOGO_PATHS.linguaPaths.map((d, idx) => (
               <path key={`lg-${idx}`} d={d} />
             ))}
           </g>
-          <g fill={lifeColor}>
+          <g fill={wordmarkColor}>
             {BRAND_LOGO_PATHS.lifePaths.map((d, idx) => (
               <path key={`lf-${idx}`} d={d} />
             ))}

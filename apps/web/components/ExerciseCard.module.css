@@ -4,12 +4,12 @@
 
 .example {
   font-size: 0.9rem;
-  color: var(--text-primary);
+  color: var(--ink);
   margin-bottom: 0.25rem;
   font-style: italic;
 }
 
 .solution {
-  color: var(--text-secondary);
+  color: var(--ink-2);
   font-size: 0.78rem;
 }

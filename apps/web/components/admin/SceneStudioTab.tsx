@@ -59,7 +59,7 @@ export function SceneStudioTab() {
     }
   }
 
-  // ✨ Generate Scene via AI Scraper & Prompt Pipeline
+  // Generate Scene via AI Scraper & Prompt Pipeline
   async function handleGenerateWithAI(e?: React.FormEvent) {
     if (e) e.preventDefault()
     setIsGeneratingAI(true)
@@ -87,7 +87,7 @@ export function SceneStudioTab() {
       setSelectedHotspot(data.scene.hotspots[0] || null)
       setStep('step2')
     } catch (err: any) {
-      alert(`⚠️ ${err.message || 'Error en la generación por IA'}`)
+      alert(`${err.message || 'Error en la generación por IA'}`)
     } finally {
       setIsGeneratingAI(false)
     }
@@ -212,9 +212,9 @@ export function SceneStudioTab() {
       setScenes(fresh)
       setStep('list')
       setEditingScene(null)
-      alert('🎉 ¡Escena interactiva guardada y publicada en la biblioteca!')
+      alert('¡Escena interactiva guardada y publicada en la biblioteca!')
     } catch (e) {
-      alert('⚠️ Hubo un detalle al guardar en el servidor, pero se guardó localmente.')
+      alert('Hubo un detalle al guardar en el servidor, pero se guardó localmente.')
     } finally {
       setIsSaving(false)
     }
@@ -301,7 +301,7 @@ export function SceneStudioTab() {
                           cursor: 'pointer'
                         }}
                       >
-                        👁️ Probar Escena
+                        Probar Escena
                       </button>
 
                       <button
@@ -318,7 +318,7 @@ export function SceneStudioTab() {
                           cursor: 'pointer'
                         }}
                       >
-                        ✏️ Editar
+                        Editar
                       </button>
                     </div>
 
@@ -336,7 +336,7 @@ export function SceneStudioTab() {
                           width: '100%'
                         }}
                       >
-                        🗑️ Eliminar Escena
+                        Eliminar Escena
                       </button>
                     )}
                   </div>
@@ -378,7 +378,7 @@ export function SceneStudioTab() {
 
             <div style={{ marginBottom: '1.25rem' }}>
               <label style={{ display: 'block', color: '#7c3aed', fontSize: '0.875rem', fontWeight: 700, marginBottom: '0.5rem' }}>
-                🔗 URL de Artículo o Web de Vocabulario (Recomendado)
+                URL de Artículo o Web de Vocabulario (Recomendado)
               </label>
               <input
                 type="url"
@@ -388,7 +388,7 @@ export function SceneStudioTab() {
                 style={{ width: '100%', background: 'rgba(124, 58, 237, 0.1)', border: '1px solid rgba(124, 58, 237, 0.4)', color: '#c4b5fd', padding: '0.75rem', borderRadius: '8px', outline: 'none' }}
               />
               <span style={{ fontSize: '0.75rem', color: '#a78bfa', marginTop: '0.2rem', display: 'block' }}>
-                ✨ Si pegas un enlace aquí, Gemini analizará la web y extraerá automáticamente los 10 verbos B2 con oraciones y traducción.
+                Si pegas un enlace aquí, Gemini analizará la web y extraerá automáticamente los 10 verbos B2 con oraciones y traducción.
               </span>
             </div>
 
@@ -452,7 +452,7 @@ export function SceneStudioTab() {
                 gap: '0.5rem'
               }}
             >
-              {isGeneratingAI ? '🧠 Analizando URL y Generando Ilustración con IA...' : '✨ Generar Ilustración con IA & Extraer Vocabulario ➔'}
+              {isGeneratingAI ? 'Analizando URL y Generando Ilustración con IA...' : 'Generar Ilustración con IA & Extraer Vocabulario '}
             </button>
           </form>
         </div>
@@ -472,12 +472,12 @@ export function SceneStudioTab() {
               onClick={handleSaveFinal}
               style={{ background: '#10b981', color: '#fff', border: 'none', padding: '0.65rem 1.4rem', borderRadius: '8px', fontWeight: 800, cursor: 'pointer' }}
             >
-              💾 Guardar & Publicar Escena
+              Guardar & Publicar Escena
             </button>
           </div>
 
           <p style={{ color: '#a1a1aa', fontSize: '0.85rem', marginBottom: '1.5rem' }}>
-            👇 <strong>Haz clic en cualquier parte de la imagen</strong> para agregar un nuevo punto de interés, o haz clic sobre un punto existente para editar su verbo, frase y traducción.
+            <strong>Haz clic en cualquier parte de la imagen</strong> para agregar un nuevo punto de interés, o haz clic sobre un punto existente para editar su verbo, frase y traducción.
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: '1.5rem', alignItems: 'start' }}>
@@ -626,12 +626,12 @@ export function SceneStudioTab() {
                     onClick={() => playAudio(selectedHotspot.sentence)}
                     style={{ width: '100%', background: 'rgba(59, 130, 246, 0.15)', border: '1px solid rgba(59, 130, 246, 0.3)', color: '#60a5fa', padding: '0.6rem', borderRadius: '8px', fontWeight: 700, cursor: 'pointer' }}
                   >
-                    {isPlayingAudio ? '🔊 Reproduciendo Voz Nativa...' : '▶ Probar Audio Sintético WebSpeech'}
+                    {isPlayingAudio ? 'Reproduciendo Voz Nativa...' : '▶ Probar Audio Sintético WebSpeech'}
                   </button>
                 </div>
               ) : (
                 <div style={{ textAlign: 'center', padding: '2rem 0', color: '#9ca3af' }}>
-                  👆 Haz clic en cualquier parte de la imagen a la izquierda para crear un nuevo punto o selecciona uno existente para editar.
+                  Haz clic en cualquier parte de la imagen a la izquierda para crear un nuevo punto o selecciona uno existente para editar.
                 </div>
               )}
             </div>

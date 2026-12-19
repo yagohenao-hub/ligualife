@@ -1,5 +1,5 @@
 .container {
-  min-height: 100vh;
+  min-height: 100dvh;
   padding: 2rem;
   max-width: 1200px;
   margin: 0 auto;
@@ -13,15 +13,15 @@
 }
 
 .greeting {
-  font-family: var(--font-heading);
+  font-family: var(--f-ui);
   font-size: 1.5rem;
   font-weight: 600;
 }
 
 .logoutBtn {
   background: transparent;
-  border: 1px solid var(--border-glass);
-  color: var(--text-secondary);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
   padding: 0.5rem 1rem;
   border-radius: 8px;
   cursor: pointer;
@@ -30,8 +30,8 @@
 }
 
 .logoutBtn:hover {
-  border-color: var(--accent-red);
-  color: var(--accent-red);
+  border-color: var(--feedback-danger-ink);
+  color: var(--feedback-danger-ink);
 }
 
 .sessionGrid {
@@ -41,7 +41,7 @@
 
 .emptyState {
   text-align: center;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   padding: 3rem;
 }
 
@@ -49,7 +49,7 @@
 .tabs {
   display: flex;
   gap: 0;
-  border-bottom: 1px solid var(--border-glass);
+  border-bottom: 1px solid var(--line);
   margin-bottom: 1.5rem;
 }
 
@@ -58,7 +58,7 @@
   background: transparent;
   border: none;
   border-bottom: 2px solid transparent;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 500;
@@ -78,18 +78,18 @@
   opacity: 1;
 }
 
-.iconBlue { color: #3b82f6; }
-.iconPurple { color: #8b5cf6; }
-.iconGreen { color: #22c55e; }
-.iconAmber { color: #f59e0b; }
-.iconRed { color: #ef4444; }
-.iconCyan { color: #06b6d4; }
+.iconBlue { color: var(--guide-ink); }
+.iconPurple { color: var(--ai-ink); }
+.iconGreen { color: var(--feedback-success-ink); }
+.iconAmber { color: var(--feedback-warn-ink); }
+.iconRed { color: var(--feedback-danger-ink); }
+.iconCyan { color: var(--guide-ink); }
 
-.tab:hover { color: var(--text-primary); }
+.tab:hover { color: var(--ink); }
 
 .tabActive {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+  color: var(--guide-ink);
+  border-bottom-color: var(--guide-ink);
 }
 
 /* ── Studio ── */
@@ -116,7 +116,7 @@
 
 .statCard:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  box-shadow: none;
 }
 
 .statGreen {
@@ -139,7 +139,7 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 700;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   margin-bottom: 0.75rem;
   display: flex;
   align-items: center;
@@ -154,17 +154,17 @@
 .statValue {
   font-size: 2rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--ink);
   line-height: 1;
   margin-bottom: 0.4rem;
 }
 
-.statAmberVal { color: #f59e0b; }
+.statAmberVal { color: var(--feedback-warn-ink); }
 .statPurpleVal { color: #a78bfa; }
 
 .statSub {
   font-size: 0.8rem;
-  color: var(--text-secondary);
+  color: var(--ink-2);
 }
 
 /* ── Mid Row ── */
@@ -175,12 +175,12 @@
 }
 
 .midCard {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid var(--border-glass);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 1.25rem;
   background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  box-shadow: none;
 }
 
 .midCardLabel {
@@ -188,7 +188,7 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 700;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   margin-bottom: 0.85rem;
   display: flex;
   align-items: center;
@@ -197,7 +197,7 @@
 
 .tokensEmpty {
   font-size: 0.88rem;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   padding: 0.5rem 0;
 }
 
@@ -217,7 +217,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  background: linear-gradient(135deg, var(--guide-ink), var(--ai-ink));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -230,22 +230,22 @@
 .studentName {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .studentSub {
   font-size: 0.78rem;
-  color: var(--text-secondary);
+  color: var(--ink-2);
 }
 
 /* ── Availability ── */
 .availCard {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid var(--border-glass);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 1.25rem;
   background: linear-gradient(165deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  box-shadow: none;
 }
 
 .availHeader {
@@ -257,13 +257,13 @@
 
 .availSub {
   font-size: 0.82rem;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   margin-top: 0.25rem;
 }
 
 .saveBtn {
-  background: var(--accent-purple);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: var(--action-ai);
+  border: 1px solid var(--line);
   color: white;
   padding: 0.6rem 1.25rem;
   border-radius: 8px;
@@ -271,13 +271,13 @@
   font-weight: 600;
   font-size: 0.85rem;
   transition: all 0.2s;
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+  box-shadow: none;
 }
 
 .saveBtn:hover {
-  background: #8b5cf6;
+  background: var(--ai-ink);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+  box-shadow: none;
 }
 
 .saveBtn:disabled {
@@ -286,12 +286,12 @@
 }
 
 .saveBtnSaved {
-  background: #22c55e;
+  background: var(--feedback-success-ink);
   color: white;
 }
 
 .saveBtnError {
-  background: #ef4444;
+  background: var(--feedback-danger-ink);
   color: white;
 }
 
@@ -313,7 +313,7 @@
   width: 42px;
   flex-shrink: 0;
   font-size: 0.72rem;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   text-align: right;
   padding-right: 6px;
 }
@@ -324,7 +324,7 @@
   text-align: center;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   padding-bottom: 4px;
 }
 
@@ -332,14 +332,14 @@
   flex: 1;
   min-width: 36px;
   height: 24px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid var(--border-glass);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 4px;
   cursor: pointer;
   transition: background 0.1s;
 }
 
-.availCell:hover { background: rgba(255,255,255,0.08); }
+.availCell:hover { background: var(--surface-2); }
 
 /* Verdes: Disponibilidad marcada por profesor */
 .availCellAvailable {
@@ -373,7 +373,7 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.7rem;
-  color: var(--text-secondary);
+  color: var(--ink-2);
 }
 .legendBox {
   width: 10px;
@@ -409,8 +409,8 @@
 
 .searchInputWrapMinimal.expanded {
   width: 280px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-glass);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   padding-right: 2.5rem;
 }
 
@@ -418,9 +418,9 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid var(--border-glass);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text-primary);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -431,8 +431,8 @@
 }
 
 .searchToggleBtn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: var(--accent-purple);
+  background: var(--surface-2);
+  border-color: var(--action-ai);
 }
 
 .expanded .searchToggleBtn {
@@ -445,7 +445,7 @@
   opacity: 0;
   background: transparent;
   border: none;
-  color: var(--text-primary);
+  color: var(--ink);
   font-size: 0.85rem;
   padding: 0;
   transition: all 0.2s;
@@ -465,19 +465,19 @@
   transform: translateY(-50%);
   background: transparent;
   border: none;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   cursor: pointer;
   font-size: 0.75rem;
   padding: 0.25rem;
   z-index: 3;
 }
 
-.clearSearchMinimal:hover { color: var(--text-primary); }
+.clearSearchMinimal:hover { color: var(--ink); }
 
 /* ── Session Date Grouping ── */
 .sessionCardWrapper {
   margin-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--line);
   padding-bottom: 0.25rem;
 }
 
@@ -580,5 +580,49 @@
     min-width: 28px;
     font-size: 0.65rem;
   }
+}
+
+
+/* === LinguaLife UI v2.0 Overrides === */
+.statCard, .midCard, .availCard { background: var(--card); border: var(--bw) solid var(--line); border-radius: var(--r-lg); box-shadow: none; }
+.tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-md); background: var(--surface-2); border: var(--bw) solid var(--line); border-bottom: var(--bw) solid var(--line); }
+.tab { min-height: 38px; border-radius: var(--r-sm); border: 1px solid transparent; padding: 0 var(--s-4); font-family: var(--f-ui); font-weight: 700; }
+.tabActive { background: var(--card); color: var(--ink); border-color: var(--line); }
+.logoutBtn { min-height: 38px; border-radius: var(--r-md); border: var(--bw) solid var(--line-strong); background: var(--card); color: var(--ink-2); font-family: var(--f-ui); font-weight: 700; }
+.logoutBtn:hover { border-color: var(--feedback-danger); color: var(--feedback-danger-ink); background: var(--feedback-danger-bg); }
+
+/* === LinguaLife UI v2.0 Light/Dark Contrast Safety === */
+
+.statCard,
+.midCard,
+.availCard {
+  background: var(--card) !important;
+  background-image: none !important;
+  border: var(--bw) solid var(--line) !important;
+}
+.studentName,
+.statValue {
+  color: var(--ink) !important;
+}
+.saveBtn {
+  background: var(--action-primary) !important;
+  color: var(--on-primary) !important;
+  border: var(--bw) solid transparent !important;
+  border-radius: var(--r-md) !important;
+  font-family: var(--f-ui) !important;
+  font-weight: 700 !important;
+}
+.availCell {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.availCell:hover {
+  border-color: var(--cyan);
+}
+.availHourLabel {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--card);
 }
 

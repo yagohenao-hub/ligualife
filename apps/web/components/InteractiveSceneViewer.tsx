@@ -211,7 +211,7 @@ export function InteractiveSceneViewer({ scene: customScene }: InteractiveSceneV
                 outline: 'none'
               }}
             >
-              {isDiscovered ? '✓' : '?'}
+              {isDiscovered ? '' : '?'}
             </button>
           )
         })}
@@ -261,9 +261,7 @@ export function InteractiveSceneViewer({ scene: customScene }: InteractiveSceneV
                 cursor: 'pointer',
                 fontSize: '1rem'
               }}
-            >
-              ✕
-            </button>
+            >X</button>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
               <span style={{ background: 'rgba(124, 58, 237, 0.2)', border: '1px solid #7c3aed', color: '#c4b5fd', padding: '0.25rem 0.75rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 700 }}>
@@ -294,7 +292,7 @@ export function InteractiveSceneViewer({ scene: customScene }: InteractiveSceneV
                 className={styles.btnPrimary}
                 style={{ fontSize: '0.85rem', padding: '0.55rem 1rem' }}
               >
-                {isPlayingAudio ? '🔊 Reproduciendo Voz Nativa...' : '▶ Escuchar Pronunciación'}
+                {isPlayingAudio ? 'Reproduciendo Voz Nativa...' : '▶ Escuchar Pronunciación'}
               </button>
 
               <button
@@ -302,7 +300,7 @@ export function InteractiveSceneViewer({ scene: customScene }: InteractiveSceneV
                 className={styles.btnSecondary}
                 style={{ fontSize: '0.85rem', padding: '0.55rem 1rem' }}
               >
-                {showTranslation ? 'Ocultar Traducción' : 'Ver Traducción 🇪🇸'}
+                {showTranslation ? 'Ocultar Traducción' : 'Ver Traducción '}
               </button>
             </div>
 

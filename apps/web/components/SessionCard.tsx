@@ -1,3 +1,4 @@
+import { Calendar, Check, Clock, RotateCcw } from 'lucide-react'
 import type { Session } from '@/types'
 import styles from './SessionCard.module.css'
 
@@ -15,11 +16,27 @@ export function SessionCard({ session, onClick, onReschedule, onConfirmHoliday, 
   const isGhost = isHoliday && session.status === 'Canceled'
 
   return (
-    <div className={`glass ${styles.card} ${isGhost ? styles.ghost : ''}`} onClick={() => !isGhost && onClick(session)} role="button">
+    <div
+      className={`${styles.card} ${isGhost ? styles.ghost : ''}`}
+      onClick={() => !isGhost && onClick(session)}
+      onKeyDown={(e) => {
+        if (!isGhost && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault()
+          onClick(session)
+        }
+      }}
+      role={isGhost ? undefined : 'button'}
+      tabIndex={isGhost ? undefined : 0}
+    >
       <div className={styles.info}>
         <div className={styles.headerRow}>
           <h4 className={styles.name}>{session.sessionName || 'Sesión'}</h4>
-          {isHoliday && <span className={styles.holidayBadge}>Festivo 🇨🇴</span>}
+          {isHoliday && (
+            <span className="ll-badge ll-badge--err">
+              <Calendar size={13} strokeWidth={2.1} />
+              <span>Festivo</span>
+            </span>
+          )}
         </div>
         <div className={styles.meta}>
           <span className={styles.time}>{session.time}</span>
@@ -27,40 +44,60 @@ export function SessionCard({ session, onClick, onReschedule, onConfirmHoliday, 
         </div>
         {isGhost && (
           <div className={styles.holidayWarning}>
-            <div className={styles.ghostStatus}>✧ Sesión en espera de confirmación</div>
-            <p className={styles.ghostText}>Esta clase solo se activará si tú y el {role === 'teacher' ? 'alumno' : 'profesor'} confirman interés.</p>
+            <div className={styles.ghostStatus}>
+              <Clock size={14} strokeWidth={2.1} />
+              <span>Sesión en espera de confirmación</span>
+            </div>
+            <p className={styles.ghostText}>
+              Esta clase solo se activará si tú y el {role === 'teacher' ? 'alumno' : 'profesor'} confirman asistencia.
+            </p>
             {onConfirmHoliday && (
-              <button 
-                className={styles.confirmBtn} 
-                onClick={(e) => { e.stopPropagation(); onConfirmHoliday(session); }}
+              <button
+                type="button"
+                className="ll-btn ll-btn--purple ll-btn--sm"
+                onClick={(e) => { e.stopPropagation(); onConfirmHoliday(session) }}
                 disabled={isConfirmedByMe}
               >
-                {isConfirmedByMe ? '✓ Esperando al otro...' : 'Confirmar asistencia'}
+                {isConfirmedByMe ? (
+                  <>
+                    <Check size={14} strokeWidth={2.1} />
+                    <span>Esperando confirmación</span>
+                  </>
+                ) : (
+                  <span>Confirmar asistencia</span>
+                )}
               </button>
             )}
             <div className={styles.statusConfirm}>
-              Participantes: {session.holidayConfirmedTeacher ? '✅ Prof' : '⏳ Prof'} | {session.holidayConfirmedStudent ? '✅ Alum' : '⏳ Alum'}
+              <span className={styles.statusBadgeInline}>
+                {session.holidayConfirmedTeacher
+                  ? <Check size={13} strokeWidth={2.1} color="var(--feedback-success-ink)" />
+                  : <Clock size={13} strokeWidth={2.1} />}
+                Prof
+              </span>
+              <span className={styles.statusBadgeInline}>
+                {session.holidayConfirmedStudent
+                  ? <Check size={13} strokeWidth={2.1} color="var(--feedback-success-ink)" />
+                  : <Clock size={13} strokeWidth={2.1} />}
+                Alumno
+              </span>
             </div>
           </div>
         )}
       </div>
       <div className={styles.actions}>
         {!isGhost && session.status === 'Scheduled' && onReschedule && (
-          <button 
-// ... (rest of buttons)
+          <button
+            type="button"
             className={styles.rescheduleBtn}
             onClick={(e) => {
               e.stopPropagation()
               onReschedule(session)
             }}
             title="Reagendar sesión"
+            aria-label="Reagendar sesión"
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-              <path d="M3 3v5h5"></path>
-              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
-              <path d="M16 16h5v5"></path>
-            </svg>
+            <RotateCcw size={16} strokeWidth={2.1} />
           </button>
         )}
       </div>

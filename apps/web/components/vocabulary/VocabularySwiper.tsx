@@ -22,7 +22,7 @@ export const VocabularySwiper: React.FC<Props> = ({ words }) => {
   if (deck.length === 0) {
     return (
       <div className={styles.classifierArea} style={{ textAlign: 'center', padding: '3rem 1rem' }}>
-        <p style={{ color: 'var(--text-secondary)' }}>No hay tarjetas disponibles para esta selección.</p>
+        <p style={{ color: 'var(--ink-2)' }}>No hay tarjetas disponibles para esta selección.</p>
       </div>
     );
   }
@@ -73,7 +73,7 @@ export const VocabularySwiper: React.FC<Props> = ({ words }) => {
             background: 'rgba(26, 193, 231, 0.14)',
             border: '1px solid rgba(26, 193, 231, 0.35)',
             borderRadius: '999px',
-            color: 'var(--brand-cyan, #1AC1E7)',
+            color: 'var(--guide-ink)',
             cursor: 'pointer',
             fontWeight: 700,
             fontSize: '0.78rem',
@@ -83,7 +83,7 @@ export const VocabularySwiper: React.FC<Props> = ({ words }) => {
             gap: '0.35rem'
           }}
         >
-          <Shuffle size={13} /> Saltar a palabra aleatoria
+          <Shuffle size={13} strokeWidth={2.1} /> Saltar a palabra aleatoria
         </button>
       </div>
 
@@ -111,7 +111,7 @@ export const VocabularySwiper: React.FC<Props> = ({ words }) => {
               onClick={() => playNativeAudio(currentItem.word.split('/')[0].trim())}
               title="Escuchar pronunciación nativa"
             >
-              <Volume2 size={18} />
+              <Volume2 size={18} strokeWidth={2.1} />
             </button>
           </div>
 
@@ -133,24 +133,24 @@ export const VocabularySwiper: React.FC<Props> = ({ words }) => {
               className={styles.revealDetailsBtn}
               onClick={() => setShowDetails(true)}
             >
-              <span>👁️ Ver traducción al español y ejemplos reales</span>
+              <span>Ver traducción al español y ejemplos reales</span>
             </button>
           ) : (
             <div className={styles.revealedBox}>
               {currentItem.senses.map((s, idx) => (
                 <div key={s.id || idx} style={{ marginBottom: idx + 1 < currentItem.senses.length ? '0.9rem' : 0 }}>
                   {currentItem.senses.length > 1 && (
-                    <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--brand-purple, #8C31C5)', marginBottom: '0.2rem' }}>
+                    <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--ai-ink)', marginBottom: '0.2rem' }}>
                       Acepción #{s.senseIndex} ({s.partOfSpeech})
                     </div>
                   )}
                   <div className={styles.spanishTranslation}>
-                    💡 {s.definitionEs}
+                    {s.definitionEs}
                   </div>
                   {s.exampleSentenceEn && (
                     <div className={styles.exampleBox}>
                       <div style={{ fontWeight: 600 }}>&ldquo;{s.exampleSentenceEn}&rdquo;</div>
-                      <div style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', marginTop: '0.25rem' }}>
+                      <div style={{ color: 'var(--ink-2)', fontSize: '0.8rem', marginTop: '0.25rem' }}>
                         {s.exampleSentenceEs}
                       </div>
                     </div>
@@ -177,7 +177,7 @@ export const VocabularySwiper: React.FC<Props> = ({ words }) => {
           className={styles.tabBtn}
           style={{ justifyContent: 'center' }}
         >
-          <ChevronLeft size={17} /> Anterior
+          <ChevronLeft size={17} strokeWidth={2.1} /> Anterior
         </button>
         <button
           type="button"
@@ -186,11 +186,11 @@ export const VocabularySwiper: React.FC<Props> = ({ words }) => {
           style={{
             background: 'rgba(140, 49, 197, 0.14)',
             borderColor: 'rgba(140, 49, 197, 0.4)',
-            color: 'var(--brand-purple, #8C31C5)'
+            color: 'var(--ai-ink)'
           }}
           title="Escuchar oración de ejemplo"
         >
-          <Volume2 size={17} /> Escuchar frase
+          <Volume2 size={17} strokeWidth={2.1} /> Escuchar frase
         </button>
         <button
           type="button"
@@ -198,13 +198,13 @@ export const VocabularySwiper: React.FC<Props> = ({ words }) => {
           className={styles.tabBtn}
           style={{
             justifyContent: 'center',
-            background: 'var(--brand-cyan, #1AC1E7)',
+            background: 'var(--guide-ink)',
             color: '#090C10',
             borderColor: 'transparent',
             fontWeight: 800
           }}
         >
-          Siguiente <ChevronRight size={17} />
+          Siguiente <ChevronRight size={17} strokeWidth={2.1} />
         </button>
       </div>
     </div>

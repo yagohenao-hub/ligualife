@@ -5,7 +5,7 @@ import type { AppProps } from 'next/app'
 import { AppProvider } from '@/context/AppContext'
 import { StudentPortalProvider } from '@/context/StudentPortalContext'
 import '@/styles/globals.css'
-import '@/styles/celadon.css'
+import '@/styles/design-system-v2.css'
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter()

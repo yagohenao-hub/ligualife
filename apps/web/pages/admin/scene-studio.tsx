@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { InteractiveScene, saveScene, getAllScenes } from '@/lib/interactive-scenes'
 import { SceneGeneratorForm } from '@/components/admin/SceneGeneratorForm'
 import { VisualSceneEditor } from '@/components/admin/VisualSceneEditor'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import styles from '@/styles/Landing.module.css'
 
 export default function SceneStudio() {
@@ -57,16 +58,19 @@ export default function SceneStudio() {
       </Head>
 
       <main className={styles.main} style={{ padding: '2rem 1rem' }}>
-        <div style={{ width: '100%', maxWidth: '1200px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+        <div style={{ width: '100%', maxWidth: '1200px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
             <h1 className={styles.title} style={{ fontSize: '2.5rem', margin: 0, textAlign: 'left' }}>
-              Scene <span style={{ color: '#10b981' }}>Studio</span>
+              Scene <span style={{ color: 'var(--feedback-success-ink)' }}>Studio</span>
             </h1>
-            <p style={{ color: '#9ca3af', margin: '0.5rem 0 0 0' }}>Gestor de Vocabulario Visual Interactivo</p>
+            <p style={{ color: 'var(--ink-2)', margin: '0.5rem 0 0 0' }}>Gestor de Vocabulario Visual Interactivo</p>
           </div>
-          <Link href="/admin" style={{ color: '#9ca3af', textDecoration: 'none', background: 'rgba(255,255,255,0.05)', padding: '0.5rem 1rem', borderRadius: '8px' }}>
-            ← Volver a Admin
-          </Link>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <ThemeToggle />
+            <Link href="/admin" style={{ color: 'var(--ink-2)', textDecoration: 'none', background: 'var(--surface-2)', border: '1.5px solid var(--line)', padding: '0.5rem 1rem', borderRadius: 'var(--r-sm)' }}>
+              ← Volver a Admin
+            </Link>
+          </div>
         </div>
 
         {mode === 'list' && (
@@ -84,11 +88,11 @@ export default function SceneStudio() {
                   <div style={{ height: '160px', background: `url(${scene.imageSrc}) center/cover` }} />
                   <div style={{ padding: '1.5rem' }}>
                     <h3 style={{ fontSize: '1.1rem', margin: '0 0 0.5rem 0' }}>{scene.title}</h3>
-                    <p style={{ color: '#9ca3af', fontSize: '0.85rem', margin: '0 0 1rem 0' }}>{scene.hotspots.length} puntos interactivos</p>
+                    <p style={{ color: 'var(--ink-2)', fontSize: '0.85rem', margin: '0 0 1rem 0' }}>{scene.hotspots.length} puntos interactivos</p>
                     <button 
                       onClick={() => handleEditScene(scene)}
                       className={styles.btnSecondary}
-                      style={{ width: '100%', background: 'rgba(16,185,129,0.1)', color: '#10b981', border: '1px solid rgba(16,185,129,0.3)' }}
+                      style={{ width: '100%', background: 'var(--feedback-success-bg)', color: 'var(--feedback-success-ink)', border: '1.5px solid color-mix(in srgb, var(--feedback-success) 35%, transparent)' }}
                     >
                       Editar Escena
                     </button>
@@ -102,7 +106,7 @@ export default function SceneStudio() {
         {mode === 'generate' && (
           <div style={{ width: '100%', maxWidth: '1000px' }}>
             <div style={{ marginBottom: '1.5rem' }}>
-              <button onClick={() => setMode('list')} style={{ background: 'none', border: 'none', color: '#9ca3af', cursor: 'pointer' }}>
+              <button onClick={() => setMode('list')} style={{ background: 'none', border: 'none', color: 'var(--ink-2)', cursor: 'pointer' }}>
                 ← Cancelar
               </button>
             </div>

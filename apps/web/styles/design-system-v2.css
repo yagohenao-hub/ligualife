@@ -1,0 +1,616 @@
+/* ============================================================================
+   LinguaLife — UI Design System v2.0 (Single Source of Truth)
+   Spec: docs/LINGUALIFE_DESIGN_SYSTEM.md
+   85% Flat Level-1 Surfaces + 15% Optical Liquid Glass (Floating Only)
+   WCAG AA >= 4.5:1 in Light & Dark Modes
+   ============================================================================ */
+
+:root {
+  /* 1. Primitivos de marca (Manual Oficial v1.0) */
+  --yellow: #FDBA3B;
+  --yellow-hover: #F2AA24;
+  --cyan: #1AC1E7;
+  --cyan-hover: #10B0D6;
+  --pink: #FF5076;
+  --purple: #8C31C5;
+  --purple-hover: #7926AE;
+  --jade: #7CCFB0;
+  --jade-hover: #68C1A0;
+  --cream: #E7D7B3;
+  --charcoal: #26292E;
+
+  /* 2. Neutros y superficies (Modo claro) */
+  --canvas: #F4F6FB;
+  --card: #FFFFFF;
+  --surface-2: #EAEFF8;
+  --line: #DCE3EF;
+  --line-strong: #C4CFE2;
+  --ink: #1E242B;
+  --ink-2: #4E596B;
+  --ink-3: #647084;
+
+  /* 3. Tokens semánticos WCAG AA (Modo claro) */
+  --action-primary: var(--yellow);
+  --action-primary-hover: var(--yellow-hover);
+  --on-primary: var(--charcoal);
+
+  --action-guide: var(--cyan);
+  --action-guide-hover: var(--cyan-hover);
+  --on-guide: var(--charcoal);
+  --guide-ink: #076B88;
+  --guide-bg: #E6F7FC;
+
+  --action-ai: var(--purple);
+  --action-ai-hover: var(--purple-hover);
+  --on-ai: #FFFFFF;
+  --ai-ink: #7223A5;
+  --ai-bg: #F4EBFA;
+
+  --feedback-success: var(--jade);
+  --feedback-success-hover: var(--jade-hover);
+  --on-success: var(--charcoal);
+  --feedback-success-ink: #135340;
+  --feedback-success-bg: #E7F7F0;
+
+  --feedback-danger: #D62853;
+  --feedback-danger-hover: #BE1F47;
+  --on-danger: #FFFFFF;
+  --feedback-danger-ink: #B91C47;
+  --feedback-danger-bg: #FDECEF;
+
+  --feedback-warn-ink: #8C5500;
+  --feedback-warn-bg: #FEF6E4;
+
+  /* 4. Vidrio líquido puro (15% — solo capas flotantes) */
+  --glass-bg: rgba(255, 255, 255, 0.76);
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --glass-blur: blur(20px) saturate(1.6);
+  --glass-tint-ok: rgba(231, 247, 240, 0.86);
+  --glass-tint-err: rgba(253, 236, 239, 0.88);
+
+  /* 5. Tipografía (2 sans + 1 mono) */
+  --f-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --f-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* 6. Forma, espacio, movimiento y capas */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+  --bw: 1.5px;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  --t-fast: 120ms ease;
+  --t-base: 200ms ease;
+  --t-sheet: 320ms cubic-bezier(0.2, 0.85, 0.25, 1);
+
+  --z-nav: 20;
+  --z-drawer: 30;
+  --z-sheet: 40;
+  --z-toast: 50;
+
+  --ambient: 14%;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --jade: #34D399;
+    --jade-hover: #26C089;
+    --canvas: #0B0F15;
+    --card: #141A24;
+    --surface-2: #1C2432;
+    --line: #273142;
+    --line-strong: #3A475E;
+    --ink: #F1F5F9;
+    --ink-2: #9AA7BC;
+    --ink-3: #7E8CA3;
+
+    --guide-ink: #56D4F2;
+    --guide-bg: rgba(26, 193, 231, 0.14);
+    --ai-ink: #D49BFF;
+    --ai-bg: rgba(140, 49, 197, 0.18);
+
+    --feedback-success: var(--jade);
+    --feedback-success-hover: var(--jade-hover);
+    --feedback-success-ink: #6EE7B7;
+    --feedback-success-bg: rgba(52, 211, 153, 0.14);
+
+    --feedback-danger: #D62853;
+    --feedback-danger-hover: #E63560;
+    --feedback-danger-ink: #FF7A97;
+    --feedback-danger-bg: rgba(255, 80, 118, 0.16);
+
+    --feedback-warn-ink: #FDC860;
+    --feedback-warn-bg: rgba(253, 186, 59, 0.14);
+
+    --glass-bg: rgba(20, 26, 36, 0.78);
+    --glass-edge: rgba(255, 255, 255, 0.14);
+    --glass-shadow: 0 16px 38px -8px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+    --glass-tint-ok: rgba(16, 46, 38, 0.86);
+    --glass-tint-err: rgba(56, 18, 29, 0.88);
+
+    --ambient: 10%;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --jade: #34D399;
+  --jade-hover: #26C089;
+  --canvas: #0B0F15;
+  --card: #141A24;
+  --surface-2: #1C2432;
+  --line: #273142;
+  --line-strong: #3A475E;
+  --ink: #F1F5F9;
+  --ink-2: #9AA7BC;
+  --ink-3: #7E8CA3;
+
+  --guide-ink: #56D4F2;
+  --guide-bg: rgba(26, 193, 231, 0.14);
+  --ai-ink: #D49BFF;
+  --ai-bg: rgba(140, 49, 197, 0.18);
+
+  --feedback-success: var(--jade);
+  --feedback-success-hover: var(--jade-hover);
+  --feedback-success-ink: #6EE7B7;
+  --feedback-success-bg: rgba(52, 211, 153, 0.14);
+
+  --feedback-danger: #D62853;
+  --feedback-danger-hover: #E63560;
+  --feedback-danger-ink: #FF7A97;
+  --feedback-danger-bg: rgba(255, 80, 118, 0.16);
+
+  --feedback-warn-ink: #FDC860;
+  --feedback-warn-bg: rgba(253, 186, 59, 0.14);
+
+  --glass-bg: rgba(20, 26, 36, 0.78);
+  --glass-edge: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 16px 38px -8px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --glass-tint-ok: rgba(16, 46, 38, 0.86);
+  --glass-tint-err: rgba(56, 18, 29, 0.88);
+
+  --ambient: 10%;
+  color-scheme: dark;
+}
+
+/* ============================================================================
+   Base Global Focus & Typography
+   ============================================================================ */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2.5px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   Primitivas Reutilizables LinguaLife v2.0
+   ============================================================================ */
+
+/* --- 1. Botones 100% planos (.ll-btn) --- */
+.ll-btn {
+  --btn-bg: var(--action-primary);
+  --btn-hover: var(--action-primary-hover);
+  --btn-ink: var(--on-primary);
+  --btn-border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 46px;
+  padding: 0.78rem 1.3rem;
+  border-radius: var(--r-md);
+  border: var(--bw) solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font-family: var(--f-ui);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), transform var(--t-fast);
+}
+
+.ll-btn:hover:not(:disabled) {
+  background: var(--btn-hover);
+}
+
+.ll-btn:active:not(:disabled) {
+  transform: scale(0.982);
+}
+
+.ll-btn:disabled {
+  background: var(--surface-2);
+  color: var(--ink-3);
+  border-color: var(--line);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ll-btn--sm {
+  min-height: 38px;
+  padding: 0.52rem 0.95rem;
+  font-size: 0.84rem;
+}
+
+.ll-btn--block {
+  width: 100%;
+}
+
+.ll-btn--icon {
+  min-height: 40px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--r-pill);
+}
+
+.ll-btn--cyan {
+  --btn-bg: var(--action-guide);
+  --btn-hover: var(--action-guide-hover);
+  --btn-ink: var(--on-guide);
+}
+
+.ll-btn--jade {
+  --btn-bg: var(--feedback-success);
+  --btn-hover: var(--feedback-success-hover);
+  --btn-ink: var(--on-success);
+}
+
+.ll-btn--purple {
+  --btn-bg: var(--action-ai);
+  --btn-hover: var(--action-ai-hover);
+  --btn-ink: var(--on-ai);
+}
+
+.ll-btn--danger {
+  --btn-bg: var(--feedback-danger);
+  --btn-hover: var(--feedback-danger-hover);
+  --btn-ink: var(--on-danger);
+}
+
+.ll-btn--ghost {
+  --btn-bg: var(--card);
+  --btn-hover: var(--surface-2);
+  --btn-ink: var(--ink);
+  --btn-border: var(--line-strong);
+}
+
+.ll-btn--soft {
+  --btn-bg: var(--surface-2);
+  --btn-hover: var(--line);
+  --btn-ink: var(--ink);
+  --btn-border: transparent;
+}
+
+/* --- 2. Nivel 1: Superficie plana (.ll-tile) --- */
+.ll-tile {
+  background: var(--card);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 1.35rem;
+  box-shadow: none;
+}
+
+.ll-tile--featured {
+  border-color: var(--cyan);
+}
+
+/* --- 3. Nivel 2: Vidrio líquido (.ll-glass — solo capas flotantes, máx 2/viewport) --- */
+.ll-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+.ll-glass--ok {
+  background: var(--glass-tint-ok);
+  border-color: color-mix(in srgb, var(--feedback-success) 45%, var(--glass-edge));
+  color: var(--feedback-success-ink);
+}
+
+.ll-glass--err {
+  background: var(--glass-tint-err);
+  border-color: color-mix(in srgb, var(--feedback-danger) 40%, var(--glass-edge));
+  color: var(--feedback-danger-ink);
+}
+
+.ll-glass--scrim {
+  background: rgba(15, 20, 29, 0.62);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* --- 4. Insignias semánticas (.ll-badge) --- */
+.ll-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  font-family: var(--f-ui);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.25;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.ll-badge--warn {
+  background: var(--feedback-warn-bg);
+  color: var(--feedback-warn-ink);
+  border-color: color-mix(in srgb, var(--yellow) 35%, transparent);
+}
+
+.ll-badge--ok {
+  background: var(--feedback-success-bg);
+  color: var(--feedback-success-ink);
+  border-color: color-mix(in srgb, var(--feedback-success) 35%, transparent);
+}
+
+.ll-badge--guide {
+  background: var(--guide-bg);
+  color: var(--guide-ink);
+  border-color: color-mix(in srgb, var(--cyan) 35%, transparent);
+}
+
+.ll-badge--ai {
+  background: var(--ai-bg);
+  color: var(--ai-ink);
+  border-color: color-mix(in srgb, var(--purple) 35%, transparent);
+}
+
+.ll-badge--err {
+  background: var(--feedback-danger-bg);
+  color: var(--feedback-danger-ink);
+  border-color: color-mix(in srgb, var(--feedback-danger) 35%, transparent);
+}
+
+/* --- 5. Campos de formulario (.ll-field) --- */
+.ll-label {
+  display: block;
+  font-family: var(--f-ui);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: var(--s-2);
+}
+
+.ll-field {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--r-md);
+  border: var(--bw) solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.ll-field::placeholder {
+  color: var(--ink-3);
+}
+
+.ll-field:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cyan) 22%, transparent);
+}
+
+.ll-field--err {
+  border-color: var(--feedback-danger);
+}
+
+.ll-field--ok {
+  border-color: var(--feedback-success);
+}
+
+.ll-help {
+  margin-top: var(--s-1);
+  font-size: 0.84rem;
+  color: var(--ink-2);
+}
+
+.ll-help--err {
+  color: var(--feedback-danger-ink);
+  font-weight: 500;
+}
+
+.ll-help--ok {
+  color: var(--feedback-success-ink);
+  font-weight: 500;
+}
+
+/* --- 6. Progreso plano (.ll-bar) --- */
+.ll-bar {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.ll-bar__fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--feedback-success);
+  transition: width var(--t-base);
+}
+
+.ll-bar__fill--ai {
+  background: var(--action-ai);
+}
+
+/* --- 7. Tabs Nivel 1 (.ll-tabs) --- */
+.ll-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: var(--s-1);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: var(--bw) solid var(--line);
+}
+
+.ll-tab {
+  min-height: 38px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--f-ui);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.ll-tab:hover {
+  color: var(--ink);
+}
+
+.ll-tab--active {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+/* --- 8. Tabla Nivel 1 (.ll-table) --- */
+.ll-table-wrap {
+  background: var(--card);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-lg);
+  overflow-x: auto;
+}
+
+.ll-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.ll-table th {
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-family: var(--f-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.ll-table td {
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  vertical-align: middle;
+}
+
+.ll-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ll-table tbody tr:hover td {
+  background: var(--surface-2);
+}
+
+/* --- 9. Modal Nivel 1 sobre backdrop oscuro (.ll-dialog) --- */
+.ll-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(11, 15, 21, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-4);
+}
+
+.ll-dialog {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--card);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-xl);
+  padding: var(--s-6);
+  color: var(--ink);
+}
+
+/* --- 10. Skeleton loader (.ll-skeleton) --- */
+.ll-skeleton {
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+  animation: llPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes llPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* --- 11. Preferencias de accesibilidad del usuario --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ll-glass,
+  .glass {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--card) !important;
+    border-color: var(--line-strong) !important;
+  }
+  .ll-glass--ok {
+    background: var(--feedback-success-bg) !important;
+  }
+  .ll-glass--err {
+    background: var(--feedback-danger-bg) !important;
+  }
+  .ll-glass--scrim {
+    background: var(--charcoal) !important;
+  }
+}

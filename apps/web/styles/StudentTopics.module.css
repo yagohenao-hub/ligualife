@@ -1,0 +1,222 @@
+/* ============================================================================
+   LinguaLife /student/topics — Temario y Práctica (UI Design System v2.0)
+   100% Nivel 1 Plano · Desktop + Mobile/PWA (360px+)
+   ============================================================================ */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+.pageTitle {
+  font-family: var(--f-ui);
+  font-size: clamp(1.5rem, 2.8vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.contextMeta {
+  margin-top: var(--s-1);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+
+.metaDot {
+  color: var(--ink-3);
+}
+
+/* ── Banner de Tiers ── */
+.tierStrip {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  overflow-x: auto;
+  padding-bottom: var(--s-1);
+  margin-bottom: var(--s-4);
+  scrollbar-width: none;
+}
+
+.tierStrip::-webkit-scrollbar {
+  display: none;
+}
+
+.tierChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tierDesc {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+/* ── Buscador + Filtros ── */
+.filterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-4);
+}
+
+.searchWrap {
+  position: relative;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--s-4) 0 40px;
+  border-radius: var(--r-md);
+  border: var(--bw) solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1rem;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.searchInput::placeholder {
+  color: var(--ink-3);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cyan) 22%, transparent);
+}
+
+/* ── Paginación ── */
+.paginationRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-4);
+}
+
+.paginationGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.pageSelect {
+  min-height: 38px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-md);
+  border: var(--bw) solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* ── Lista de Temas ── */
+.topicsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.topicRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  background: var(--surface-2);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  flex-wrap: wrap;
+}
+
+.topicInfo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.topicNum {
+  font-family: var(--f-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: var(--r-sm);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  flex-shrink: 0;
+}
+
+.topicName {
+  font-family: var(--f-ui);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.topicActions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 639px) {
+  .topicRow {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--s-3);
+  }
+  .topicInfo {
+    flex: none;
+  }
+  .topicActions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-2);
+  }
+}

@@ -56,6 +56,10 @@ React SPA for processing PDFs and organizing learning content. Uses `pdfjs-dist`
 
 This project uses Next.js 16 which has breaking changes from earlier versions. **Always read `node_modules/next/dist/docs/` before writing Next.js code.** Do not assume APIs or conventions match your training data.
 
+## Design System (Mandatory)
+
+All new features, UI components, screens, and visual redesigns **must** follow `docs/LINGUALIFE_DESIGN_SYSTEM.md` (v2.0) and the mandatory rules defined in `AGENTS.md`. Do **not** use the archived `docs/archive/DESIGN_SYSTEM_LEGACY_CELADON.md` or legacy Claymorphism styles (`--clay`, `--well`, `celadon.css`) in new work.
+
 ## Documentation
 
 Spanish-language project docs in `_docs_md/` cover requirements, pedagogy architecture, and project status.

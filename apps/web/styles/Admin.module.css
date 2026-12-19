@@ -1,22 +1,22 @@
 /* ─── Admin Layout ─────────────────────────────────────────────────────────── */
 .adminWrap {
   display: flex;
-  min-height: 100vh;
-  background: var(--bg-primary);
+  min-height: 100dvh;
+  background: var(--canvas);
 }
 
 /* ─── Sidebar ───────────────────────────────────────────────────────────────── */
 .sidebar {
   width: 220px;
   flex-shrink: 0;
-  background: var(--bg-secondary);
-  border-right: 1px solid var(--surface-border);
+  background: var(--card);
+  border-right: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   padding: 1.5rem 1rem;
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: 100dvh;
 }
 
 .sidebarLogo {
@@ -30,7 +30,7 @@
 .logoBadge {
   width: 38px;
   height: 38px;
-  background: linear-gradient(135deg, var(--brand-cyan, #1AC1E7), var(--brand-purple, #8C31C5));
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -43,10 +43,10 @@
 }
 
 .logoText {
-  font-family: var(--font-heading);
+  font-family: var(--f-ui);
   font-weight: 800;
   font-size: 0.9rem;
-  color: var(--text-primary);
+  color: var(--ink);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -66,8 +66,8 @@
   border-radius: 10px;
   border: none;
   background: transparent;
-  color: var(--text-secondary);
-  font-family: var(--font-body);
+  color: var(--ink-2);
+  font-family: var(--f-body);
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
@@ -77,13 +77,13 @@
 }
 
 .navItem:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-primary);
+  background: var(--surface-2);
+  color: var(--ink);
 }
 
 .navItemActive {
   background: rgba(124, 58, 237, 0.15);
-  color: #a78bfa;
+  color: var(--ai-ink);
   border: 1px solid rgba(124, 58, 237, 0.25);
 }
 
@@ -93,12 +93,12 @@
 
 .sidebarFooter {
   padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--surface-2);
 }
 
 .footerVersion {
   font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.2);
+  color: var(--ink-3);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -131,10 +131,10 @@
 }
 
 .pageTitle {
-  font-family: var(--font-heading);
+  font-family: var(--f-ui);
   font-size: 1.75rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--ink);
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -143,38 +143,38 @@
 .countBadge {
   font-size: 0.9rem;
   background: rgba(124, 58, 237, 0.2);
-  color: #a78bfa;
+  color: var(--ai-ink);
   border: 1px solid rgba(124, 58, 237, 0.3);
   border-radius: 20px;
   padding: 0.2rem 0.75rem;
   font-weight: 600;
-  font-family: var(--font-body);
+  font-family: var(--f-body);
 }
 
 .refreshBtn {
   padding: 0.5rem 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  color: var(--text-secondary);
-  font-family: var(--font-body);
+  color: var(--ink-2);
+  font-family: var(--f-body);
   font-size: 0.8rem;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .refreshBtn:hover {
-  background: rgba(255, 255, 255, 0.09);
-  color: var(--text-primary);
+  background: var(--surface-2);
+  color: var(--ink);
 }
 
 .addBtn {
   padding: 0.625rem 1.25rem;
-  background: linear-gradient(135deg, #7c3aed, #3b82f6);
+  background: linear-gradient(135deg, #7c3aed, var(--guide-ink));
   border: none;
   border-radius: 10px;
   color: #fff;
-  font-family: var(--font-body);
+  font-family: var(--f-body);
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
@@ -188,11 +188,11 @@
 
 .addBtnSecondary {
   padding: 0.625rem 1.25rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 10px;
-  color: var(--text-primary);
-  font-family: var(--font-body);
+  color: var(--ink);
+  font-family: var(--f-body);
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
@@ -203,8 +203,8 @@
 }
 
 .addBtnSecondary:hover {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: var(--surface-2);
+  border-color: var(--ink-3);
 }
 
 /* ─── Metrics Grid ─────────────────────────────────────────────────────────── */
@@ -216,8 +216,8 @@
 }
 
 .metricCard {
-  background: var(--bg-glass);
-  border: 1px solid var(--border-glass);
+  background: var(--glass-bg);
+  border: 1px solid var(--line);
   border-radius: 16px;
   padding: 1.5rem 1.25rem;
   text-align: center;
@@ -234,15 +234,15 @@
   border-radius: 16px 16px 0 0;
 }
 
-.metricBlue::before { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
-.metricPurple::before { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
-.metricGreen::before { background: linear-gradient(90deg, #10b981, #34d399); }
-.metricAmber::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
-.metricRed::before { background: linear-gradient(90deg, #ef4444, #f87171); }
+.metricBlue::before { background: linear-gradient(90deg, var(--guide-ink), var(--guide-ink)); }
+.metricPurple::before { background: linear-gradient(90deg, #7c3aed, var(--ai-ink)); }
+.metricGreen::before { background: linear-gradient(90deg, var(--feedback-success-ink), var(--feedback-success-ink)); }
+.metricAmber::before { background: linear-gradient(90deg, var(--feedback-warn-ink), var(--feedback-warn-ink)); }
+.metricRed::before { background: linear-gradient(90deg, var(--feedback-danger-ink), var(--feedback-danger-ink)); }
 
 .metricCard:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  box-shadow: none;
 }
 
 .metricIcon {
@@ -251,17 +251,17 @@
 }
 
 .metricValue {
-  font-family: var(--font-heading);
+  font-family: var(--f-ui);
   font-size: 2.25rem;
   font-weight: 800;
-  color: var(--text-primary);
+  color: var(--ink);
   line-height: 1;
   margin-bottom: 0.4rem;
 }
 
 .metricLabel {
   font-size: 0.72rem;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -269,17 +269,17 @@
 
 /* ─── Quick Actions ─────────────────────────────────────────────────────────── */
 .quickActions {
-  background: var(--bg-glass);
-  border: 1px solid var(--border-glass);
+  background: var(--glass-bg);
+  border: 1px solid var(--line);
   border-radius: 16px;
   padding: 1.5rem;
 }
 
 .sectionTitle {
-  font-family: var(--font-heading);
+  font-family: var(--f-ui);
   font-size: 1rem;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 1.25rem;
@@ -296,11 +296,11 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1.25rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 10px;
-  color: var(--text-primary);
-  font-family: var(--font-body);
+  color: var(--ink);
+  font-family: var(--f-body);
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
@@ -310,7 +310,7 @@
 .quickBtn:hover {
   background: rgba(124, 58, 237, 0.12);
   border-color: rgba(124, 58, 237, 0.3);
-  color: #a78bfa;
+  color: var(--ai-ink);
   transform: translateY(-1px);
 }
 
@@ -326,11 +326,11 @@
   flex: 1;
   min-width: 200px;
   padding: 0.625rem 1rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 10px;
-  color: var(--text-primary);
-  font-family: var(--font-body);
+  color: var(--ink);
+  font-family: var(--f-body);
   font-size: 0.875rem;
   outline: none;
   transition: border-color 0.2s;
@@ -342,11 +342,11 @@
 
 .filterSelect {
   padding: 0.625rem 1rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 10px;
-  color: var(--text-primary);
-  font-family: var(--font-body);
+  color: var(--ink);
+  font-family: var(--f-body);
   font-size: 0.875rem;
   outline: none;
   cursor: pointer;
@@ -358,8 +358,8 @@
 
 /* ─── Data Table ──────────────────────────────────────────────────────────── */
 .tableWrap {
-  background: var(--bg-glass);
-  border: 1px solid var(--border-glass);
+  background: var(--glass-bg);
+  border: 1px solid var(--line);
   border-radius: 16px;
   overflow: auto;
 }
@@ -371,7 +371,7 @@
 }
 
 .dataTable thead tr {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--surface-2);
 }
 
 .dataTable th {
@@ -381,12 +381,12 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   white-space: nowrap;
 }
 
 .tableRow {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--surface-2);
   transition: background 0.15s;
 }
 
@@ -395,18 +395,18 @@
 }
 
 .tableRow:hover {
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--surface-2);
 }
 
 .dataTable td {
   padding: 0.875rem 1.25rem;
   vertical-align: middle;
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .emptyRow {
   text-align: center;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   padding: 3rem !important;
   font-style: italic;
 }
@@ -421,7 +421,7 @@
 .avatar {
   width: 36px;
   height: 36px;
-  background: linear-gradient(135deg, #7c3aed, #3b82f6);
+  background: linear-gradient(135deg, #7c3aed, var(--guide-ink));
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -433,28 +433,28 @@
 }
 
 .avatarTeacher {
-  background: linear-gradient(135deg, #10b981, #3b82f6);
+  background: linear-gradient(135deg, var(--feedback-success-ink), var(--guide-ink));
 }
 
 .nameText {
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--ink);
   white-space: nowrap;
 }
 
 .subText {
   font-size: 0.75rem;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   margin-top: 0.1rem;
 }
 
 .emailCell {
-  color: var(--text-secondary) !important;
+  color: var(--ink-2) !important;
   font-size: 0.8rem !important;
 }
 
 .tzCell {
-  color: var(--text-secondary) !important;
+  color: var(--ink-2) !important;
   font-size: 0.78rem !important;
   white-space: nowrap;
 }
@@ -468,10 +468,10 @@
 .tokenBtn {
   width: 26px;
   height: 26px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 6px;
-  color: var(--text-primary);
+  color: var(--ink);
   font-size: 1rem;
   cursor: pointer;
   display: flex;
@@ -496,7 +496,7 @@
   font-size: 0.95rem;
   min-width: 20px;
   text-align: center;
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .pinBadge {
@@ -505,7 +505,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   background: rgba(124, 58, 237, 0.12);
-  color: #a78bfa;
+  color: var(--ai-ink);
   border: 1px solid rgba(124, 58, 237, 0.25);
   border-radius: 6px;
   padding: 0.2rem 0.6rem;
@@ -517,7 +517,7 @@
   border-radius: 6px;
   border-width: 1px;
   border-style: solid;
-  font-family: var(--font-body);
+  font-family: var(--f-body);
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
@@ -526,16 +526,16 @@
 
 .statusSelect option {
   background: #1a1a2e;
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .editBtn {
   padding: 0.35rem 0.8rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 7px;
-  color: var(--text-secondary);
-  font-family: var(--font-body);
+  color: var(--ink-2);
+  font-family: var(--f-body);
   font-size: 0.78rem;
   cursor: pointer;
   transition: all 0.15s;
@@ -553,14 +553,14 @@
   padding: 0.2rem 0.7rem;
   background: rgba(16, 185, 129, 0.12);
   border: 1px solid rgba(16, 185, 129, 0.25);
-  color: #34d399;
+  color: var(--feedback-success-ink);
   border-radius: 20px;
   font-size: 0.8rem;
   font-weight: 700;
 }
 
 .meetLink {
-  color: #60a5fa;
+  color: var(--guide-ink);
   text-decoration: none;
   font-size: 0.82rem;
   font-weight: 500;
@@ -575,7 +575,6 @@
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -585,7 +584,7 @@
 
 .modal {
   background: #141420;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--line);
   border-radius: 20px;
   width: 100%;
   max-width: 480px;
@@ -606,20 +605,20 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--surface-2);
   font-weight: 700;
   font-size: 0.95rem;
-  color: var(--text-primary);
-  font-family: var(--font-heading);
+  color: var(--ink);
+  font-family: var(--f-ui);
 }
 
 .modalClose {
   width: 30px;
   height: 30px;
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--surface-2);
   border: none;
   border-radius: 8px;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   cursor: pointer;
   font-size: 0.9rem;
   display: flex;
@@ -629,7 +628,7 @@
 }
 
 .modalClose:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--line);
 }
 
 .modalBody {
@@ -644,7 +643,7 @@
   gap: 0.75rem;
   justify-content: flex-end;
   padding: 1rem 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid var(--surface-2);
 }
 
 /* ─── Form Fields ──────────────────────────────────────────────────────────── */
@@ -653,17 +652,17 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   margin-bottom: -0.35rem;
 }
 
 .fieldInput {
   padding: 0.625rem 0.9rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 10px;
-  color: var(--text-primary);
-  font-family: var(--font-body);
+  color: var(--ink);
+  font-family: var(--f-body);
   font-size: 0.875rem;
   outline: none;
   transition: border-color 0.2s;
@@ -683,11 +682,11 @@
 
 .fieldTextarea {
   padding: 0.625rem 0.9rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 10px;
-  color: var(--text-primary);
-  font-family: var(--font-body);
+  color: var(--ink);
+  font-family: var(--f-body);
   font-size: 0.875rem;
   outline: none;
   resize: vertical;
@@ -705,7 +704,7 @@
   border-radius: 10px;
   padding: 0.75rem 1rem;
   font-size: 0.8rem;
-  color: #a78bfa;
+  color: var(--ai-ink);
   line-height: 1.5;
 }
 
@@ -713,27 +712,27 @@
 .cancelBtn {
   padding: 0.6rem 1.25rem;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--line);
   border-radius: 10px;
-  color: var(--text-secondary);
-  font-family: var(--font-body);
+  color: var(--ink-2);
+  font-family: var(--f-body);
   font-size: 0.875rem;
   cursor: pointer;
   transition: all 0.15s;
 }
 
 .cancelBtn:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-primary);
+  background: var(--surface-2);
+  color: var(--ink);
 }
 
 .submitBtn {
   padding: 0.6rem 1.5rem;
-  background: linear-gradient(135deg, #7c3aed, #3b82f6);
+  background: linear-gradient(135deg, #7c3aed, var(--guide-ink));
   border: none;
   border-radius: 10px;
   color: #fff;
-  font-family: var(--font-body);
+  font-family: var(--f-body);
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
@@ -770,14 +769,14 @@
 }
 
 .pinModalTitle {
-  font-family: var(--font-heading);
+  font-family: var(--f-ui);
   font-size: 1.4rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .pinModalName {
-  color: var(--text-secondary);
+  color: var(--ink-2);
   font-size: 0.9rem;
   margin-top: -0.5rem;
 }
@@ -787,7 +786,7 @@
   font-size: 2.5rem;
   font-weight: 800;
   letter-spacing: 0.25em;
-  color: #a78bfa;
+  color: var(--ai-ink);
   background: rgba(124, 58, 237, 0.12);
   border: 2px solid rgba(124, 58, 237, 0.35);
   border-radius: 16px;
@@ -797,24 +796,24 @@
 
 .pinModalSub {
   font-size: 0.8rem;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   line-height: 1.6;
   max-width: 300px;
 }
 
 /* ─── Login Screen ─────────────────────────────────────────────────────────── */
 .loginWrap {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg-primary);
+  background: var(--canvas);
   background-image: radial-gradient(ellipse at 50% 30%, rgba(124, 58, 237, 0.08) 0%, transparent 70%);
 }
 
 .loginCard {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: var(--surface-2);
+  border: 1px solid var(--surface-2);
   border-radius: 24px;
   padding: 3rem 2.5rem;
   width: 100%;
@@ -832,14 +831,14 @@
 }
 
 .loginTitle {
-  font-family: var(--font-heading);
+  font-family: var(--f-ui);
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .loginSub {
-  color: var(--text-secondary);
+  color: var(--ink-2);
   font-size: 0.85rem;
   margin-top: -0.5rem;
 }
@@ -847,11 +846,11 @@
 .tokenInput {
   width: 100%;
   padding: 0.875rem 1rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  color: var(--text-primary);
-  font-family: var(--font-body);
+  color: var(--ink);
+  font-family: var(--f-body);
   font-size: 1rem;
   text-align: center;
   letter-spacing: 0.1em;
@@ -865,7 +864,7 @@
 }
 
 .loginError {
-  color: var(--accent-red);
+  color: var(--feedback-danger-ink);
   background: rgba(239, 68, 68, 0.08);
   border: 1px solid rgba(239, 68, 68, 0.25);
   border-radius: 8px;
@@ -877,11 +876,11 @@
 .loginBtn {
   width: 100%;
   padding: 0.875rem;
-  background: linear-gradient(135deg, #7c3aed, #3b82f6);
+  background: linear-gradient(135deg, #7c3aed, var(--guide-ink));
   border: none;
   border-radius: 12px;
   color: #fff;
-  font-family: var(--font-heading);
+  font-family: var(--f-ui);
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
@@ -897,8 +896,8 @@
 /* ─── Secretary Pending Inbox ────────────────────────────────────────────────── */
 .pendingSection {
   margin-top: 2rem;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--surface-2);
+  border: 1px solid var(--surface-2);
   border-radius: 16px;
   padding: 1.75rem;
 }
@@ -919,7 +918,7 @@
 }
 
 .pendingBadge {
-  background: #ef4444;
+  background: var(--feedback-danger-ink);
   color: #fff;
   font-size: 0.75rem;
   font-weight: 700;
@@ -937,9 +936,9 @@
 .filterChip {
   padding: 0.4rem 0.85rem;
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text-secondary);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-2);
   font-size: 0.8rem;
   font-weight: 500;
   cursor: pointer;
@@ -947,14 +946,14 @@
 }
 
 .filterChip:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text-primary);
+  background: var(--surface-2);
+  color: var(--ink);
 }
 
 .filterChipActive {
   background: rgba(124, 58, 237, 0.2);
   border-color: rgba(124, 58, 237, 0.5);
-  color: #a78bfa;
+  color: var(--ai-ink);
   font-weight: 600;
 }
 
@@ -974,7 +973,7 @@
 
 .emptyPending h3 {
   font-size: 1rem;
-  color: #34d399;
+  color: var(--feedback-success-ink);
   font-weight: 500;
   margin: 0;
 }
@@ -986,8 +985,8 @@
 }
 
 .pendingCard {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-2);
+  border: 1px solid var(--surface-2);
   border-radius: 14px;
   padding: 1.25rem;
   display: flex;
@@ -999,12 +998,12 @@
 
 .pendingCard:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: none;
 }
 
-.pendingCardAmber { border-left: 4px solid #f59e0b; }
-.pendingCardBlue { border-left: 4px solid #3b82f6; }
-.pendingCardRed { border-left: 4px solid #ef4444; }
+.pendingCardAmber { border-left: 4px solid var(--feedback-warn-ink); }
+.pendingCardBlue { border-left: 4px solid var(--guide-ink); }
+.pendingCardRed { border-left: 4px solid var(--feedback-danger-ink); }
 .pendingCardPurple { border-left: 4px solid #8b5cf6; }
 
 .pendingCardTop {
@@ -1030,12 +1029,12 @@
   font-size: 1rem;
   font-weight: 600;
   margin: 0 0 0.25rem 0;
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 .pendingSub {
   font-size: 0.8rem;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   margin: 0;
   line-height: 1.4;
 }
@@ -1049,7 +1048,7 @@
 
 .actionBtnPrimary {
   padding: 0.45rem 0.85rem;
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: linear-gradient(135deg, var(--feedback-success-ink), #059669);
   border: none;
   border-radius: 8px;
   color: #fff;
@@ -1065,10 +1064,10 @@
 
 .actionBtnSecondary {
   padding: 0.45rem 0.85rem;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  color: var(--text-primary);
+  color: var(--ink);
   font-size: 0.78rem;
   font-weight: 500;
   cursor: pointer;
@@ -1076,7 +1075,7 @@
 }
 
 .actionBtnSecondary:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--line);
 }
 
 .actionBtnWa {
@@ -1112,8 +1111,8 @@
   border-radius: 8px;
   border: none;
   background: transparent;
-  color: var(--text-secondary);
-  font-family: var(--font-body);
+  color: var(--ink-2);
+  font-family: var(--f-body);
   font-size: 0.8rem;
   font-weight: 500;
   cursor: pointer;
@@ -1123,13 +1122,13 @@
 }
 
 .subNavItem:hover {
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text-primary);
+  background: var(--surface-2);
+  color: var(--ink);
 }
 
 .subNavItemActive {
   background: rgba(124, 58, 237, 0.1);
-  color: #c084fc;
+  color: var(--ai-ink);
   border: 1px solid rgba(124, 58, 237, 0.15);
 }
 
@@ -1153,3 +1152,297 @@
 .categoryArrowExpanded {
   transform: rotate(90deg);
 }
+
+/* === LinguaLife UI v2.0 Admin Overrides === */
+.adminWrap {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.loginWrap {
+  background: var(--canvas);
+}
+
+.loginCard {
+  background: var(--card);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-xl);
+  padding: var(--s-6);
+  box-shadow: none;
+}
+
+.tokenInput {
+  min-height: 46px;
+  background: var(--card);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-md);
+  color: var(--ink);
+  font-family: var(--f-mono);
+}
+
+.tokenInput:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cyan) 22%, transparent);
+}
+
+.loginBtn {
+  min-height: 46px;
+  background: var(--action-primary);
+  color: var(--on-primary);
+  border: var(--bw) solid transparent;
+  border-radius: var(--r-md);
+  font-family: var(--f-ui);
+  font-weight: 700;
+}
+
+.loginBtn:hover {
+  background: var(--action-primary-hover);
+}
+
+.loginError {
+  background: var(--feedback-danger-bg);
+  color: var(--feedback-danger-ink);
+  border: 1px solid color-mix(in srgb, var(--feedback-danger) 35%, transparent);
+  border-radius: var(--r-md);
+}
+
+.sidebar {
+  background: var(--card);
+  border-right: var(--bw) solid var(--line);
+}
+
+.navItem {
+  min-height: 42px;
+  border-radius: var(--r-md);
+  font-family: var(--f-ui);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.navItem:hover,
+.subNavItem:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.navItemActive,
+.subNavItemActive {
+  background: var(--guide-bg);
+  color: var(--guide-ink);
+  border: var(--bw) solid var(--cyan);
+}
+
+.navIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.metricCard,
+.pendingSection,
+.pendingCard,
+.tableWrap,
+.groupCard {
+  background: var(--card);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: none;
+}
+
+.metricIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--guide-ink);
+  margin-bottom: var(--s-2);
+}
+
+.metricValue {
+  font-family: var(--f-mono);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table th {
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-family: var(--f-ui);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+}
+
+.table td {
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.table tbody tr:hover td {
+  background: var(--surface-2);
+}
+
+.addBtn,
+.submitBtn,
+.actionBtnPrimary {
+  min-height: 40px;
+  background: var(--action-primary);
+  color: var(--on-primary);
+  border: var(--bw) solid transparent;
+  border-radius: var(--r-md);
+  font-family: var(--f-ui);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.addBtn:hover,
+.submitBtn:hover,
+.actionBtnPrimary:hover {
+  background: var(--action-primary-hover);
+}
+
+.addBtnSecondary,
+.refreshBtn,
+.editBtn,
+.actionBtnSecondary,
+.filterChip {
+  min-height: 38px;
+  background: var(--card);
+  color: var(--ink);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-md);
+  font-family: var(--f-ui);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.addBtnSecondary:hover,
+.refreshBtn:hover,
+.editBtn:hover,
+.actionBtnSecondary:hover,
+.filterChip:hover {
+  background: var(--surface-2);
+}
+
+.filterChipActive {
+  background: var(--guide-bg);
+  color: var(--guide-ink);
+  border-color: var(--cyan);
+}
+
+.actionBtnWa {
+  min-height: 38px;
+  background: var(--feedback-success);
+  color: var(--on-success);
+  border: none;
+  border-radius: var(--r-md);
+  font-family: var(--f-ui);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pendingTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--r-pill);
+  padding: 4px 10px;
+  font-family: var(--f-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+.modalOverlay {
+  background: rgba(11, 15, 21, 0.55);
+}
+
+.modal {
+  background: var(--card);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-xl);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.input,
+.searchInput,
+.statusSelect,
+.textarea {
+  background: var(--card);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-md);
+  color: var(--ink);
+}
+
+.input:focus,
+.searchInput:focus,
+.statusSelect:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cyan) 22%, transparent);
+}
+
+.mobileAdminBar {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .adminWrap {
+    flex-direction: column;
+  }
+  .mobileAdminBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav);
+    padding: calc(var(--s-2) + env(safe-area-inset-top, 0px)) var(--s-4) var(--s-2);
+    border-bottom: 1px solid var(--glass-edge);
+  }
+  .sidebar {
+    display: none;
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: var(--bw) solid var(--line);
+    padding: var(--s-4);
+  }
+  .sidebarOpen {
+    display: flex;
+  }
+  .mainContent {
+    padding: var(--s-4);
+  }
+}
+
+/* === LinguaLife UI v2.0 Light/Dark Contrast Safety === */
+
+.metricCard,
+.pendingSection,
+.pendingCard,
+.groupCard {
+  background: var(--card) !important;
+  background-image: none !important;
+}
+

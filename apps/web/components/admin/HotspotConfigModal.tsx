@@ -73,12 +73,10 @@ export function HotspotConfigModal({ hotspot, onSave, onCancel, onDelete }: Hots
             cursor: 'pointer',
             fontSize: '1rem'
           }}
-        >
-          ✕
-        </button>
+        >X</button>
 
         <h2 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', color: 'white' }}>
-          {isNew ? '✨ Nuevo Punto Interactivo' : '✏️ Editar Punto Interactivo'}
+          {isNew ? 'Nuevo Punto Interactivo' : 'Editar Punto Interactivo'}
         </h2>
 
         <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>

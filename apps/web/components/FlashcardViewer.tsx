@@ -202,7 +202,7 @@ export function FlashcardViewer({ pack: customPack }: FlashcardViewerProps) {
                   cursor: 'pointer'
                 }}
               >
-                {masteredIds.has(currentCard.id) ? '✓ Dominada' : '⭐ Marcar como Dominada'}
+                {masteredIds.has(currentCard.id) ? 'Dominada' : 'Marcar como Dominada'}
               </button>
 
               <button
@@ -218,7 +218,7 @@ export function FlashcardViewer({ pack: customPack }: FlashcardViewerProps) {
                   cursor: 'pointer'
                 }}
               >
-                🔀 Mezclar
+                Mezclar
               </button>
             </div>
           </div>
@@ -247,12 +247,11 @@ export function FlashcardViewer({ pack: customPack }: FlashcardViewerProps) {
                     title={`Escuchar pronunciación de "${currentCard.word}"`}
                     aria-label={`Escuchar pronunciación de ${currentCard.word}`}
                   >
-                    🔊
-                  </button>
+                    </button>
                 </div>
 
                 <div className={styles.cardFrontHint}>
-                  👆 Clic para voltear y ver definición en inglés & traducción
+                  Clic para voltear y ver definición en inglés & traducción
                 </div>
               </div>
 
@@ -269,8 +268,7 @@ export function FlashcardViewer({ pack: customPack }: FlashcardViewerProps) {
                     onClick={(e) => handlePlayAudio(e, currentCard.word)}
                     title="Escuchar Pronunciación"
                   >
-                    🔊
-                  </button>
+                    </button>
                 </div>
 
                 <div className={styles.definitionSection}>
@@ -286,7 +284,7 @@ export function FlashcardViewer({ pack: customPack }: FlashcardViewerProps) {
                       setShowTranslation(!showTranslation)
                     }}
                   >
-                    {showTranslation ? '👁️ Ocultar Traducción' : '👁️ Mostrar Traducción Oculta'}
+                    {showTranslation ? 'Ocultar Traducción' : 'Mostrar Traducción Oculta'}
                   </button>
 
                   {showTranslation && (
@@ -299,7 +297,7 @@ export function FlashcardViewer({ pack: customPack }: FlashcardViewerProps) {
 
                 <div className={styles.cardBackFooter}>
                   <span>Pack: {activePack.category}</span>
-                  <span>🔄 Haz clic para volver al frente</span>
+                  <span>Haz clic para volver al frente</span>
                 </div>
               </div>
             </div>
@@ -337,7 +335,7 @@ export function FlashcardViewer({ pack: customPack }: FlashcardViewerProps) {
                 fontSize: '0.9rem'
               }}
             >
-              🔄 Voltear Tarjeta
+              Voltear Tarjeta
             </button>
 
             <button

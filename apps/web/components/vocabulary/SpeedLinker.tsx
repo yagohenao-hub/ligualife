@@ -219,7 +219,7 @@ export const SpeedLinker: React.FC<Props> = ({
   }
 
   const allMatched = cards.length > 0 && cards.every(c => c.matched);
-  const modeAccent = linkMode === 'synonym' ? 'var(--brand-cyan, #1AC1E7)' : 'var(--brand-pink, #FF5076)';
+  const modeAccent = linkMode === 'synonym' ? 'var(--guide-ink)' : 'var(--feedback-danger-ink)';
 
   return (
     <div className={styles.triviaCard}>
@@ -234,10 +234,10 @@ export const SpeedLinker: React.FC<Props> = ({
         }}
       >
         <div>
-          <h3 style={{ fontSize: '1.3rem', fontWeight: 800, margin: 0, color: 'var(--text-primary)' }}>
-            ⚡ Conector Semántico
+          <h3 style={{ fontSize: '1.3rem', fontWeight: 800, margin: 0, color: 'var(--ink)' }}>
+            Conector Semántico
           </h3>
-          <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+          <span style={{ fontSize: '0.82rem', color: 'var(--ink-2)' }}>
             {linkMode === 'synonym'
               ? 'Encuentra cada palabra con su sinónimo equivalente sin pistas.'
               : 'Encuentra cada palabra con su antónimo u opuesto directo.'}
@@ -253,8 +253,8 @@ export const SpeedLinker: React.FC<Props> = ({
               display: 'inline-flex',
               padding: '4px',
               borderRadius: '12px',
-              background: 'var(--bg-secondary)',
-              border: '1px solid var(--surface-border)',
+              background: 'var(--surface-2)',
+              border: '1px solid var(--line)',
               gap: '4px'
             }}
           >
@@ -269,11 +269,11 @@ export const SpeedLinker: React.FC<Props> = ({
                 fontWeight: 700,
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
-                background: linkMode === 'synonym' ? 'var(--brand-cyan, #1AC1E7)' : 'transparent',
-                color: linkMode === 'synonym' ? '#090C10' : 'var(--text-secondary)'
+                background: linkMode === 'synonym' ? 'var(--guide-ink)' : 'transparent',
+                color: linkMode === 'synonym' ? '#090C10' : 'var(--ink-2)'
               }}
             >
-              🔗 Sinónimos
+              Sinónimos
             </button>
             <button
               type="button"
@@ -286,11 +286,11 @@ export const SpeedLinker: React.FC<Props> = ({
                 fontWeight: 700,
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
-                background: linkMode === 'antonym' ? 'var(--brand-pink, #FF5076)' : 'transparent',
-                color: linkMode === 'antonym' ? '#ffffff' : 'var(--text-secondary)'
+                background: linkMode === 'antonym' ? 'var(--feedback-danger-ink)' : 'transparent',
+                color: linkMode === 'antonym' ? '#ffffff' : 'var(--ink-2)'
               }}
             >
-              ⚡ Antónimos
+              Antónimos
             </button>
           </div>
 
@@ -298,13 +298,13 @@ export const SpeedLinker: React.FC<Props> = ({
             style={{
               fontSize: '1.05rem',
               fontWeight: 800,
-              color: timeLeft < 10 ? 'var(--brand-pink, #FF5076)' : 'var(--brand-yellow, #FDBA3B)'
+              color: timeLeft < 10 ? 'var(--feedback-danger-ink)' : 'var(--feedback-warn-ink)'
             }}
           >
-            ⏱ {timeLeft}s
+            {timeLeft}s
           </div>
-          <div style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--accent-green, #34D399)' }}>
-            ★ {score} pts
+          <div style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--feedback-success-ink)' }}>
+            {score} pts
           </div>
         </div>
       </div>
@@ -312,9 +312,9 @@ export const SpeedLinker: React.FC<Props> = ({
       {!isPlaying && !allMatched && (
         <div style={{ textAlign: 'center', padding: '2.5rem 1rem' }}>
           <div style={{ fontSize: '2.6rem', marginBottom: '0.75rem' }}>
-            {linkMode === 'synonym' ? '🔗' : '⚖️'}
+            {linkMode === 'synonym' ? '' : ''}
           </div>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: '450px', margin: '0 auto 1.35rem', lineHeight: 1.55, fontSize: '0.94rem' }}>
+          <p style={{ color: 'var(--ink-2)', maxWidth: '450px', margin: '0 auto 1.35rem', lineHeight: 1.55, fontSize: '0.94rem' }}>
             {linkMode === 'synonym'
               ? 'Modo Sinónimos activo: conecta pares con significado equivalente sin pistas entre paréntesis.'
               : 'Modo Antónimos activo: conecta cada término con su significado opuesto antes de que termine el tiempo.'}
@@ -342,15 +342,15 @@ export const SpeedLinker: React.FC<Props> = ({
         <>
           {allMatched ? (
             <div style={{ textAlign: 'center', padding: '2rem' }}>
-              <div style={{ fontSize: '2.8rem', marginBottom: '0.5rem' }}>🌟</div>
-              <h4 style={{ fontSize: '1.25rem', color: 'var(--accent-green, #34D399)', fontWeight: 800 }}>
+              <div style={{ fontSize: '2.8rem', marginBottom: '0.5rem' }}></div>
+              <h4 style={{ fontSize: '1.25rem', color: 'var(--feedback-success-ink)', fontWeight: 800 }}>
                 ¡Excelente! Despejaste toda la red de {linkMode === 'synonym' ? 'sinónimos' : 'antónimos'}
               </h4>
-              <p style={{ color: 'var(--text-secondary)', marginBottom: '1.35rem' }}>
-                Puntaje obtenido: <strong style={{ color: 'var(--text-primary)' }}>{score} puntos</strong>
+              <p style={{ color: 'var(--ink-2)', marginBottom: '1.35rem' }}>
+                Puntaje obtenido: <strong style={{ color: 'var(--ink)' }}>{score} puntos</strong>
               </p>
               <button type="button" onClick={() => startGame(linkMode)} className={styles.tabBtn} style={{ margin: '0 auto' }}>
-                🔄 Jugar otra ronda
+                Jugar otra ronda
               </button>
             </div>
           ) : (
@@ -364,19 +364,19 @@ export const SpeedLinker: React.FC<Props> = ({
               {cards.map(item => {
                 const isSelected = selectedFirst?.id === item.id;
                 const isWrong = errorPairIds.includes(item.id);
-                let bg = 'var(--surface-elevated, var(--bg-card))';
-                let border = 'var(--surface-border)';
-                let textColor = 'var(--text-primary)';
+                let bg = 'var(--card))';
+                let border = 'var(--line)';
+                let textColor = 'var(--ink)';
                 let opacity = 1;
 
                 if (item.matched) {
                   bg = 'rgba(52, 211, 153, 0.16)';
-                  border = 'var(--accent-green, #34D399)';
-                  textColor = 'var(--accent-green, #34D399)';
+                  border = 'var(--feedback-success-ink)';
+                  textColor = 'var(--feedback-success-ink)';
                   opacity = 0.42;
                 } else if (isWrong) {
                   bg = 'rgba(255, 80, 118, 0.18)';
-                  border = 'var(--brand-pink, #FF5076)';
+                  border = 'var(--feedback-danger-ink)';
                 } else if (isSelected) {
                   bg = linkMode === 'synonym' ? 'rgba(26, 193, 231, 0.2)' : 'rgba(255, 80, 118, 0.2)';
                   border = modeAccent;

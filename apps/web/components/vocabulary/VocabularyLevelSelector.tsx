@@ -19,11 +19,11 @@ export const VocabularyLevelSelector: React.FC<Props> = ({
     <div className={styles.headerBar}>
       <div className={styles.levelSelectorTop}>
         <div className={styles.levelSelectorLabel}>
-          <span>🎯 Nivel MCER:</span>
+          <span>Nivel MCER:</span>
           <span
             style={{
               fontSize: '0.76rem',
-              color: 'var(--brand-cyan, #1AC1E7)',
+              color: 'var(--guide-ink)',
               fontWeight: 800,
               background: 'rgba(26, 193, 231, 0.12)',
               padding: '0.15rem 0.55rem',

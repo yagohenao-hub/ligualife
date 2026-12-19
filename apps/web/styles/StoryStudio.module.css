@@ -1,5 +1,5 @@
 .container {
-  min-height: 100vh;
+  min-height: 100dvh;
   background: #0a0a0b;
   color: white;
   padding: 2rem;
@@ -20,12 +20,12 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  color: var(--accent);
+  color: var(--guide-ink);
 }
 
 .backBtn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   color: white;
   padding: 0.5rem 1rem;
   border-radius: 8px;
@@ -42,12 +42,11 @@
 }
 
 .searchBar {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 16px;
   padding: 1.5rem;
   margin-bottom: 3rem;
-  backdrop-filter: blur(10px);
 }
 
 .searchForm {
@@ -70,7 +69,7 @@
 }
 
 .searchBtn {
-  background: var(--accent);
+  background: var(--guide-ink);
   color: white;
   border: none;
   padding: 0.75rem 2rem;
@@ -87,8 +86,8 @@
 }
 
 .storyCard {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 18px;
   padding: 1.5rem;
   cursor: pointer;
@@ -98,7 +97,7 @@
 }
 
 .storyCard:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--surface-2);
   border-color: var(--accent-glow);
   transform: translateY(-5px);
 }
@@ -125,7 +124,7 @@
 
 .tag {
     font-size: 0.7rem;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--surface-2);
     padding: 0.2rem 0.6rem;
     border-radius: 4px;
     color: rgba(255, 255, 255, 0.4);
@@ -133,7 +132,7 @@
 
 .selectBtn {
     background: rgba(124, 58, 237, 0.2);
-    color: var(--accent);
+    color: var(--guide-ink);
     border: 1px solid rgba(124, 58, 237, 0.3);
     padding: 0.6rem;
     border-radius: 8px;
@@ -154,8 +153,8 @@
 }
 
 .toolBtn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   color: white;
   padding: 0.6rem 1.25rem;
   border-radius: 8px;
@@ -167,8 +166,8 @@
 }
 
 .primaryBtn {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--guide-ink);
+  border-color: var(--guide-ink);
   font-weight: 700;
 }
 
@@ -177,7 +176,7 @@
   gap: 2px; /* Center spine */
   background: #dbd3c9; /* Paper base color */
   border-radius: 4px;
-  box-shadow: 0 50px 100px rgba(0,0,0,0.5);
+  box-shadow: none;
   overflow: hidden;
   min-height: 800px;
 }
@@ -277,7 +276,7 @@
 
 .activeNube {
     background: rgba(124, 58, 237, 0.15);
-    box-shadow: 0 0 15px rgba(124, 58, 237, 0.1);
+    box-shadow: none;
 }
 
 .textStack {
@@ -338,7 +337,6 @@
     position: fixed;
     inset: 0;
     background: rgba(0,0,0,0.85);
-    backdrop-filter: blur(10px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -372,14 +370,14 @@
   justify-content: center;
   gap: 0.4rem;
   cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
   color: white;
 }
 
 .selectBtnSmall {
   background: rgba(124, 58, 237, 0.2);
-  color: var(--accent);
+  color: var(--guide-ink);
   border-color: rgba(124, 58, 237, 0.3);
 }
 
@@ -388,7 +386,6 @@
   position: fixed;
   inset: 0;
   background: rgba(0,0,0,0.8);
-  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -402,7 +399,7 @@
   max-width: 800px;
   max-height: 90vh;
   border-radius: 20px;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   padding: 2rem;
@@ -434,7 +431,7 @@
 }
 
 .processBtnModal {
-  background: var(--accent);
+  background: var(--guide-ink);
   color: white;
   border: none;
   padding: 0.8rem 2rem;
@@ -448,8 +445,8 @@
 
 /* Keyword Setup Módulo 1 */
 .setupCard {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
     border-radius: 20px;
     padding: 2.5rem;
     max-width: 900px;
@@ -471,7 +468,7 @@
 
 .kwRow input {
     background: rgba(0,0,0,0.2);
-    border: 1px solid rgba(255,255,255,0.1);
+    border: 1px solid var(--line);
     color: white;
     padding: 0.6rem;
     border-radius: 6px;
@@ -483,8 +480,8 @@
 
 .addKwBtn {
     background: transparent;
-    color: var(--accent);
-    border: 1px dashed var(--accent);
+    color: var(--guide-ink);
+    border: 1px dashed var(--guide-ink);
     padding: 1rem;
     border-radius: 10px;
     cursor: pointer;
@@ -500,7 +497,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top: 1px solid rgba(255,255,255,0.05);
+    border-top: 1px solid var(--line);
     padding-top: 1.5rem;
 }
 
@@ -513,8 +510,8 @@
 }
 
 .nubeBuilder {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
     border-radius: 16px;
     padding: 1.5rem;
 }
@@ -533,7 +530,7 @@
     font-size: 0.85rem;
 }
 
-.selBox label { color: var(--accent); font-weight: 700; margin-bottom: 0.4rem; display: block; }
+.selBox label { color: var(--guide-ink); font-weight: 700; margin-bottom: 0.4rem; display: block; }
 
 .createNubeBtn {
     background: #0ea5e9;
@@ -560,7 +557,7 @@
     padding: 0.4rem;
     border-radius: 4px;
     margin-bottom: 0.4rem;
-    background: rgba(255,255,255,0.02);
+    background: var(--surface-2);
 }
 
 /* Book Spread Modifications */
@@ -610,7 +607,7 @@
 }
 
 .pageTabs button {
-    background: rgba(255,255,255,0.05);
+    background: var(--surface-2);
     border: none;
     color: white;
     padding: 0.5rem 1rem;
@@ -621,7 +618,7 @@
 .filterBar {
     margin-top: 1.5rem;
     padding-top: 1rem;
-    border-top: 1px solid rgba(255,255,255,0.05);
+    border-top: 1px solid var(--line);
 }
 
 .filterGroup {
@@ -640,13 +637,13 @@
 
 .filterGroup input[type="range"] {
     width: 100%;
-    accent-color: var(--accent);
+    accent-color: var(--guide-ink);
     cursor: pointer;
 }
 
 .wordBadge {
     background: rgba(124, 58, 237, 0.15);
-    color: var(--accent);
+    color: var(--guide-ink);
     padding: 0.2rem 0.6rem;
     border-radius: 4px;
     font-size: 0.75rem;
@@ -670,8 +667,8 @@
 
 .exploreBtn {
     background: rgba(124, 58, 237, 0.2);
-    border: 1px solid var(--accent);
-    color: var(--accent);
+    border: 1px solid var(--guide-ink);
+    color: var(--guide-ink);
     padding: 0.5rem 1rem;
     border-radius: 8px;
     font-size: 0.85rem;
@@ -683,7 +680,7 @@
 }
 
 .exploreBtn:hover {
-    background: var(--accent);
+    background: var(--guide-ink);
     color: white;
 }
 
@@ -694,7 +691,7 @@
     gap: 2rem;
     margin-top: 1.5rem;
     padding-top: 1rem;
-    border-top: 1px solid rgba(255,255,255,0.05);
+    border-top: 1px solid var(--line);
 }
 
 .filterGroup {
@@ -706,7 +703,7 @@
 
 .langTabs {
     display: flex;
-    background: rgba(255,255,255,0.05);
+    background: var(--surface-2);
     padding: 4px;
     border-radius: 10px;
     gap: 4px;
@@ -731,9 +728,9 @@
 }
 
 .langTabs .activeLangTab {
-    background: var(--accent);
+    background: var(--guide-ink);
     color: white;
-    box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+    box-shadow: none;
 }
 
 .sourceBadge {
@@ -749,7 +746,7 @@
     position: absolute;
     bottom: -5px;
     right: -5px;
-    background: var(--accent);
+    background: var(--guide-ink);
     color: white;
     font-size: 0.6rem;
     padding: 2px 5px;
@@ -765,7 +762,7 @@
 }
 
 .cardIcon {
-   color: var(--accent);
+   color: var(--guide-ink);
 }
 
 .cardMetadata {
@@ -799,7 +796,7 @@
 .closeModalBtn:hover { opacity: 1; }
 
 .confirmProcessBtn {
-    background: var(--accent);
+    background: var(--guide-ink);
     color: white;
     border: none;
     padding: 0.8rem 2rem;
@@ -814,7 +811,7 @@
 .cancelBtn {
     background: transparent;
     color: rgba(255,255,255,0.5);
-    border: 1px solid rgba(255,255,255,0.1);
+    border: 1px solid var(--line);
     padding: 0.8rem 1.5rem;
     border-radius: 12px;
     cursor: pointer;

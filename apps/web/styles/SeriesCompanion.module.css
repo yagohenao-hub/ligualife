@@ -1,5 +1,5 @@
 .container {
-  min-height: 100vh;
+  min-height: 100dvh;
   padding: 2rem;
   background: var(--bg-dark);
   color: white;
@@ -18,9 +18,9 @@
 }
 
 .backBtn {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-2);
   color: white;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--line);
   padding: 0.5rem 1rem;
   border-radius: 8px;
   cursor: pointer;
@@ -48,8 +48,8 @@
 }
 
 .dropzone {
-  border: 2px dashed rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.02);
+  border: 2px dashed var(--line);
+  background: var(--surface-2);
   padding: 4rem;
   border-radius: 24px;
   text-align: center;
@@ -62,12 +62,12 @@
 }
 
 .dropzone:hover {
-  border-color: var(--accent);
-  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--guide-ink);
+  background: var(--surface-2);
 }
 
 .dropzoneIcon {
-  color: var(--accent);
+  color: var(--guide-ink);
   opacity: 0.6;
 }
 
@@ -89,11 +89,10 @@
 }
 
 .episodeCard {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(10px);
+  background: var(--surface-2);
   padding: 1.5rem;
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -102,7 +101,7 @@
 }
 
 .activeCard {
-  border-color: var(--accent);
+  border-color: var(--guide-ink);
   background: rgba(255, 78, 80, 0.05);
 }
 
@@ -120,7 +119,7 @@
 }
 
 .fileIcon {
-  color: var(--accent);
+  color: var(--guide-ink);
   flex-shrink: 0;
 }
 
@@ -151,7 +150,7 @@
   font-size: 0.75rem;
   padding: 0.4rem 0.6rem;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-2);
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -159,8 +158,8 @@
 }
 
 .pdfDownloadBtn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   color: white;
   padding: 0.6rem;
   border-radius: 10px;
@@ -175,8 +174,8 @@
 }
 
 .pdfDownloadBtn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--guide-ink);
+  border-color: var(--guide-ink);
 }
 
 .previewInfo {
@@ -196,8 +195,8 @@
 
 .requestSection {
   margin: 2rem 0;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 20px;
   padding: 1.5rem;
 }
@@ -261,7 +260,7 @@
   display: flex;
   gap: 1rem;
   margin: 1.5rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--line);
   padding-bottom: 0.5rem;
 }
 
@@ -282,7 +281,7 @@
 }
 
 .activeTab {
-  color: var(--accent);
+  color: var(--guide-ink);
 }
 
 .activeTab::after {
@@ -292,8 +291,8 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: var(--accent);
-  box-shadow: 0 0 10px var(--accent);
+  background: var(--guide-ink);
+  box-shadow: none;
 }
 
 .processedContext {
@@ -352,7 +351,7 @@
 
 .waBtn:hover {
   transform: scale(1.05);
-  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+  box-shadow: none;
 }
 
 .waLink {
@@ -373,9 +372,9 @@
 
 .resultArea {
   margin-top: 2rem;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-2);
   border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
   padding: 2.5rem;
 }
 
@@ -385,7 +384,7 @@
   align-items: center;
   margin-bottom: 2rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--line);
 }
 
 .actions {
@@ -406,12 +405,12 @@
 }
 
 .copyBtn {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-2);
   color: white;
 }
 
 .pdfBtn {
-  background: var(--accent);
+  background: var(--guide-ink);
   color: white;
 }
 
@@ -430,7 +429,7 @@
   width: 100%;
   border-collapse: collapse;
   margin: 1.5rem 0;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-2);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -438,13 +437,18 @@
 .markdownBody th, .markdownBody td {
   padding: 1rem;
   text-align: left;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--line);
 }
 
 .markdownBody th {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-2);
   font-weight: 700;
   text-transform: uppercase;
   font-size: 0.75rem;
   letter-spacing: 0.05em;
+}
+
+@media (max-width: 760px) {
+  .container { padding: var(--s-4); }
+  .grid, .mainGrid { grid-template-columns: 1fr; }
 }

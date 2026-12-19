@@ -17,12 +17,28 @@ import { VocabResumenModal } from '@/components/vocabulary/VocabResumenModal';
 import { VocabRepasoModal } from '@/components/vocabulary/VocabRepasoModal';
 import { VocabReadingModal } from '@/components/vocabulary/VocabReadingModal';
 import { StudentAppShell } from '@/components/student/StudentAppShell';
-import { BookOpen, Zap, Flame, Volume2, Layers, Link2 } from 'lucide-react';
+import {
+  BookOpen,
+  Clock,
+  Flame,
+  GalleryHorizontalEnd,
+  Globe,
+  HelpCircle,
+  Layers,
+  LayoutGrid,
+  Link2,
+  MapPin,
+  Rocket,
+  Sparkles,
+  Volume2,
+  Zap,
+} from 'lucide-react';
 import styles from '@/styles/Vocabulary.module.css';
 
 interface CategoryConfig {
   id: VocabCategory;
   title: string;
+  icon: React.ReactNode;
   badge: string;
   description: string;
 }
@@ -30,37 +46,43 @@ interface CategoryConfig {
 const CATEGORIES: CategoryConfig[] = [
   {
     id: 'time_words',
-    title: '⏱️ Palabras del Tiempo (13)',
+    title: 'Palabras del Tiempo (13)',
+    icon: <Clock size={15} strokeWidth={2.1} />,
     badge: '13 Modales & Auxiliares',
     description: 'Auxiliares y modales esenciales (can, could, will, would, should, must, might, may, do, did, be, have, shall).'
   },
   {
     id: 'prepositions_in_on_at',
-    title: '📍 In / On / At',
+    title: 'In / On / At',
+    icon: <MapPin size={15} strokeWidth={2.1} />,
     badge: 'Preposiciones Clave',
     description: 'Espacio (superficie vs interior), tiempo exacto (horas, días, meses) y Preposition Stranding.'
   },
   {
     id: 'wh_words',
-    title: '❓ Preguntas WH',
+    title: 'Preguntas WH',
+    icon: <HelpCircle size={15} strokeWidth={2.1} />,
     badge: 'Preguntas & Conectores',
     description: 'Palabras WH (where, what, who, when, why, how, which) para preguntar o conectar frases.'
   },
   {
     id: 'logical_connectors',
-    title: '🔗 Conectores Lógicos',
+    title: 'Conectores Lógicos',
+    icon: <Link2 size={15} strokeWidth={2.1} />,
     badge: 'Discurso & Fluidez',
     description: 'Conectores de contraste, causa-efecto, adición, secuencia y transiciones conversacionales nativas.'
   },
   {
     id: 'phrasal_verbs',
-    title: '🚀 Phrasal Verbs',
+    title: 'Phrasal Verbs',
+    icon: <Rocket size={15} strokeWidth={2.1} />,
     badge: 'Verbos Frasales Esenciales',
     description: 'Los verbos frasales más usados en trabajo, reuniones y conversación real (con múltiples acepciones y opuestos).'
   },
   {
     id: 'cefr_general',
-    title: '🌐 Vocabulario CEFR',
+    title: 'Vocabulario CEFR',
+    icon: <Globe size={15} strokeWidth={2.1} />,
     badge: 'Banco Completo A1 – C2',
     description: 'Listas completas oficiales MCER (A1 a C2) con definiciones, IPA, ejemplos bilingües y red de sinónimos/antónimos.'
   }
@@ -133,31 +155,22 @@ export default function VocabularyHubPage() {
             <h1
               style={{
                 fontSize: 'clamp(1.45rem, 3vw, 1.95rem)',
-                fontWeight: 900,
+                fontWeight: 800,
                 margin: '0 0 0.25rem 0',
                 letterSpacing: '-0.025em',
-                fontFamily: 'var(--font-display)',
-                color: 'var(--text-primary)'
+                fontFamily: 'var(--f-ui)',
+                color: 'var(--ink)'
               }}
             >
               Gimnasio de Vocabulario
             </h1>
-            <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: '0.9rem', lineHeight: 1.45 }}>
+            <p style={{ color: 'var(--ink-2)', margin: 0, fontSize: '0.9rem', lineHeight: 1.45 }}>
               Elige un banco temático o nivel CEFR y entrena directamente; la dificultad escala automáticamente según tu racha.
             </p>
           </div>
-          <span
-            style={{
-              fontSize: '0.78rem',
-              color: 'var(--accent-green, #34D399)',
-              background: 'rgba(52, 211, 153, 0.12)',
-              padding: '0.35rem 0.8rem',
-              borderRadius: '999px',
-              fontWeight: 800,
-              border: '1px solid rgba(52, 211, 153, 0.3)'
-            }}
-          >
-            ✨ Banco Semántico Activo
+          <span className="ll-badge ll-badge--ok">
+            <Sparkles size={14} strokeWidth={2.1} />
+            <span>Banco Semántico Activo</span>
           </span>
         </div>
 
@@ -174,6 +187,7 @@ export default function VocabularyHubPage() {
                     onClick={() => setActiveCategory(cat.id)}
                     className={`${styles.categoryPill} ${isActive ? styles.categoryPillActive : ''}`}
                   >
+                    {cat.icon}
                     <span>{cat.title}</span>
                   </button>
                 );
@@ -190,14 +204,14 @@ export default function VocabularyHubPage() {
                 onClick={() => setShowResumenModal(true)}
                 title="Abrir fichas conceptuales, acepciones, IPA y ejemplos"
               >
-                <BookOpen size={14} />
+                <BookOpen size={15} strokeWidth={2.1} />
                 <span>Ficha Resumen</span>
               </button>
             </div>
           </div>
 
           <div className={styles.contextDescRow}>
-            <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+            <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--ink-2)', lineHeight: 1.45 }}>
               <span className={styles.contextBadge}>{currentCategoryConfig.badge}</span>
               {currentCategoryConfig.description}
             </p>
@@ -221,9 +235,9 @@ export default function VocabularyHubPage() {
           >
             <span
               className={styles.modeBtnIcon}
-              style={{ background: 'rgba(26, 193, 231, 0.16)', color: 'var(--brand-cyan, #1AC1E7)' }}
+              style={{ background: 'var(--guide-bg)', color: 'var(--guide-ink)' }}
             >
-              <Layers size={18} />
+              <Layers size={18} strokeWidth={2.1} />
             </span>
             <span>
               <span className={styles.modeBtnTitle}>Explorar Banco</span>
@@ -238,9 +252,9 @@ export default function VocabularyHubPage() {
           >
             <span
               className={styles.modeBtnIcon}
-              style={{ background: 'rgba(253, 186, 59, 0.18)', color: 'var(--brand-yellow, #FDBA3B)' }}
+              style={{ background: 'var(--feedback-warn-bg)', color: 'var(--feedback-warn-ink)' }}
             >
-              <Zap size={18} />
+              <Zap size={18} strokeWidth={2.1} />
             </span>
             <span>
               <span className={styles.modeBtnTitle}>Repaso (15)</span>
@@ -255,9 +269,9 @@ export default function VocabularyHubPage() {
           >
             <span
               className={styles.modeBtnIcon}
-              style={{ background: 'rgba(255, 80, 118, 0.16)', color: 'var(--brand-pink, #FF5076)' }}
+              style={{ background: 'var(--feedback-danger-bg)', color: 'var(--feedback-danger-ink)' }}
             >
-              <Flame size={18} />
+              <Flame size={18} strokeWidth={2.1} />
             </span>
             <span>
               <span className={styles.modeBtnTitle}>Trivia Infinita</span>
@@ -272,9 +286,9 @@ export default function VocabularyHubPage() {
           >
             <span
               className={styles.modeBtnIcon}
-              style={{ background: 'rgba(52, 211, 153, 0.16)', color: 'var(--accent-green, #34D399)' }}
+              style={{ background: 'var(--feedback-success-bg)', color: 'var(--feedback-success-ink)' }}
             >
-              <Volume2 size={18} />
+              <Volume2 size={18} strokeWidth={2.1} />
             </span>
             <span>
               <span className={styles.modeBtnTitle}>Lectura + Audio</span>
@@ -289,9 +303,9 @@ export default function VocabularyHubPage() {
           >
             <span
               className={styles.modeBtnIcon}
-              style={{ background: 'rgba(140, 49, 197, 0.16)', color: 'var(--brand-purple, #8C31C5)' }}
+              style={{ background: 'var(--ai-bg)', color: 'var(--ai-ink)' }}
             >
-              <Link2 size={18} />
+              <Link2 size={18} strokeWidth={2.1} />
             </span>
             <span>
               <span className={styles.modeBtnTitle}>Conector</span>
@@ -309,19 +323,23 @@ export default function VocabularyHubPage() {
                   type="button"
                   onClick={() => setExploreLayout('grid')}
                   className={`${styles.subViewSegBtn} ${exploreLayout === 'grid' ? styles.subViewSegBtnActive : ''}`}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                 >
-                  ⊞ Vista Cuadrícula
+                  <LayoutGrid size={15} strokeWidth={2.1} />
+                  <span>Vista Cuadrícula</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setExploreLayout('swiper')}
                   className={`${styles.subViewSegBtn} ${exploreLayout === 'swiper' ? styles.subViewSegBtnActive : ''}`}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                 >
-                  🃏 Tarjetas Interactivas
+                  <GalleryHorizontalEnd size={15} strokeWidth={2.1} />
+                  <span>Tarjetas Interactivas</span>
                 </button>
               </div>
 
-              <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+              <span style={{ fontSize: '0.8rem', color: 'var(--ink-2)' }}>
                 {exploreLayout === 'grid'
                   ? 'Busca palabras, escucha pronunciación nativa y explora todas sus acepciones.'
                   : 'Estudia tarjeta por tarjeta con audio nativo y ejemplos reales.'}

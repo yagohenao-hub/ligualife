@@ -6,19 +6,19 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   margin-bottom: 0.75rem;
 }
 
 .topicName {
-  font-family: var(--font-heading);
+  font-family: var(--f-ui);
   font-size: 1.125rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
 }
 
 .description {
-  color: var(--text-secondary);
+  color: var(--ink-2);
   font-size: 0.875rem;
   line-height: 1.5;
   margin-bottom: 1rem;
@@ -32,7 +32,7 @@
 
 .badge {
   background: rgba(124, 58, 237, 0.15);
-  color: var(--accent-purple);
+  color: var(--action-ai);
   padding: 0.2rem 0.6rem;
   border-radius: 20px;
   font-size: 0.75rem;
@@ -40,6 +40,6 @@
 }
 
 .order {
-  color: var(--text-secondary);
+  color: var(--ink-2);
   font-size: 0.75rem;
 }

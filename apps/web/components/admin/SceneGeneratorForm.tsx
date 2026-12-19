@@ -52,7 +52,7 @@ export function SceneGeneratorForm({ onImageReady }: SceneGeneratorFormProps) {
             transition: 'all 0.2s'
           }}
         >
-          ✨ Asistente de Prompt (IA)
+          Asistente de Prompt (IA)
         </button>
         <button 
           onClick={() => setActiveTab('url')}
@@ -67,7 +67,7 @@ export function SceneGeneratorForm({ onImageReady }: SceneGeneratorFormProps) {
             transition: 'all 0.2s'
           }}
         >
-          🔗 Enlazar Imagen Existente
+          Enlazar Imagen Existente
         </button>
       </div>
 

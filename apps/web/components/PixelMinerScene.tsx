@@ -154,7 +154,7 @@ export function PixelMinerScene() {
         {/* --- CENTER FLOATING ICON / STATUS --- */}
         <g transform="translate(180, 45)">
           <rect x="0" y="0" width="40" height="40" rx="8" fill="#1e293b" stroke="#334155" strokeWidth="2" />
-          <text x="20" y="26" textAnchor="middle" fontSize="20" fill="#10b981">🚧</text>
+          <text x="20" y="26" textAnchor="middle" fontSize="20" fill="#10b981"></text>
         </g>
 
         {/* --- RIGHT MINER & SHOVEL / GEM CART --- */}

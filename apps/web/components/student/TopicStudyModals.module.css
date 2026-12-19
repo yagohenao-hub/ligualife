@@ -1,0 +1,274 @@
+/* ============================================================================
+   TopicStudyModals — LinguaLife UI v2.0 (Desktop + Mobile/PWA)
+   ============================================================================ */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.headerMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.limitBanner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--feedback-warn-bg);
+  border: 1px solid color-mix(in srgb, var(--yellow) 40%, transparent);
+  color: var(--feedback-warn-ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.sectionCard {
+  background: var(--surface-2);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: var(--f-ui);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.descText {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+/* ── Bloques de sentido ── */
+.blocksRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.blockChip {
+  padding: 6px 12px;
+  border-radius: var(--r-md);
+  font-family: var(--f-ui);
+  font-size: 0.86rem;
+  font-weight: 700;
+  border: var(--bw) solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.blockProtagonist {
+  background: var(--guide-bg);
+  color: var(--guide-ink);
+  border-color: color-mix(in srgb, var(--cyan) 40%, transparent);
+}
+
+.blockMoment {
+  background: var(--feedback-warn-bg);
+  color: var(--feedback-warn-ink);
+  border-color: color-mix(in srgb, var(--yellow) 45%, transparent);
+}
+
+.blockAction {
+  background: var(--ai-bg);
+  color: var(--ai-ink);
+  border-color: color-mix(in srgb, var(--purple) 40%, transparent);
+}
+
+.plusSign {
+  font-family: var(--f-mono);
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+/* ── Ejemplos ── */
+.examplesList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.exampleItem {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s-3);
+}
+
+.exampleEn {
+  font-family: var(--f-ui);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.exampleEs {
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+/* ── Contraste error / correcto ── */
+.mistakeGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
+}
+
+@media (max-width: 600px) {
+  .mistakeGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mistakeBox {
+  padding: var(--s-3);
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mistakeWrong {
+  background: var(--feedback-danger-bg);
+  border: 1px solid color-mix(in srgb, var(--feedback-danger) 35%, transparent);
+}
+
+.mistakeRight {
+  background: var(--feedback-success-bg);
+  border: 1px solid color-mix(in srgb, var(--feedback-success) 35%, transparent);
+}
+
+.mistakeLabelWrong {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--feedback-danger-ink);
+}
+
+.mistakeLabelRight {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--feedback-success-ink);
+}
+
+.mistakeText {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ── Repaso 15 retos ── */
+.itemsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.itemRow {
+  background: var(--card);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.itemMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.itemNum {
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.promptText {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.blankSlot {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: var(--r-sm);
+  background: var(--guide-bg);
+  color: var(--guide-ink);
+  font-family: var(--f-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.hintRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--feedback-warn-ink);
+}
+
+.solutionBox {
+  background: var(--feedback-success-bg);
+  border: 1px solid color-mix(in srgb, var(--feedback-success) 35%, transparent);
+  border-radius: var(--r-md);
+  padding: var(--s-3);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.solutionMain {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--feedback-success-ink);
+  font-size: 0.9rem;
+}
+
+.solutionWhy {
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.ctaBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  padding: var(--s-4);
+  background: var(--card);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-lg);
+}

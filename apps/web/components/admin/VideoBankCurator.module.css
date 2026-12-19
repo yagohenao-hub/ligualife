@@ -14,14 +14,14 @@
   gap: 1rem;
   flex-wrap: wrap;
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-glass);
+  border-bottom: 1px solid var(--line);
 }
 
 .logoGroup {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  color: var(--text-primary);
+  color: var(--ink);
   flex-shrink: 0;
 }
 
@@ -55,8 +55,8 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-glass);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 99px;
   padding: 0.45rem 0.6rem 0.45rem 1rem;
   flex: 1;
@@ -65,7 +65,7 @@
 }
 
 .searchIcon {
-  color: var(--text-secondary);
+  color: var(--ink-2);
   flex-shrink: 0;
 }
 
@@ -74,13 +74,13 @@
   background: none;
   border: none;
   outline: none;
-  color: var(--text-primary);
+  color: var(--ink);
   font-size: 0.88rem;
   min-width: 0;
 }
 
 .searchInput::placeholder {
-  color: var(--text-secondary);
+  color: var(--ink-2);
   opacity: 0.7;
 }
 
@@ -90,7 +90,7 @@
   gap: 0.4rem;
   padding: 0.4rem 1rem;
   border-radius: 99px;
-  background: var(--accent);
+  background: var(--guide-ink);
   color: #0d0d1a;
   font-weight: 600;
   font-size: 0.85rem;
@@ -116,9 +116,9 @@
   gap: 0.4rem;
   padding: 0.5rem 1rem;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-glass);
-  color: var(--text-secondary);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
   font-size: 0.85rem;
   cursor: pointer;
   transition: all 0.2s;
@@ -126,8 +126,8 @@
 }
 
 .toggleBtn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text-primary);
+  background: var(--surface-2);
+  color: var(--ink);
 }
 
 .toggleActive {
@@ -164,7 +164,7 @@
   gap: 1rem;
   padding: 4rem 2rem;
   text-align: center;
-  color: var(--text-secondary);
+  color: var(--ink-2);
   max-width: 400px;
   width: 100%;
 }
@@ -178,8 +178,8 @@
 .videoCard {
   width: 100%;
   max-width: 420px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-glass);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 20px;
   padding: 1.5rem;
   display: flex;
@@ -200,7 +200,7 @@
   font-size: 0.78rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.6);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-2);
   padding: 0.3rem 0.7rem;
   border-radius: 6px;
 }
@@ -210,7 +210,7 @@
   align-items: center;
   gap: 0.3rem;
   font-size: 0.72rem;
-  color: var(--accent);
+  color: var(--guide-ink);
 }
 
 /* ── YouTube player — 9:16 ── */
@@ -220,7 +220,7 @@
   border-radius: 12px;
   overflow: hidden;
   background: #000;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: none;
 }
 
 .player iframe {
@@ -249,7 +249,7 @@
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
-  color: var(--text-primary);
+  color: var(--ink);
 }
 
 /* ── Metadata selects ── */
@@ -257,8 +257,8 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border-glass);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 0.85rem;
 }
@@ -274,13 +274,13 @@
   text-transform: uppercase;
   font-weight: 700;
   opacity: 0.45;
-  color: var(--text-secondary);
+  color: var(--ink-2);
 }
 
 .selectGroup select {
   background: rgba(0, 0, 0, 0.3);
-  border: 1px solid var(--border-glass);
-  color: var(--text-primary);
+  border: 1px solid var(--line);
+  color: var(--ink);
   padding: 0.45rem 0.6rem;
   border-radius: 6px;
   font-family: inherit;
@@ -331,7 +331,7 @@
 }
 
 .addBtn {
-  background: var(--accent);
+  background: var(--guide-ink);
   color: #0d0d1a;
 }
 

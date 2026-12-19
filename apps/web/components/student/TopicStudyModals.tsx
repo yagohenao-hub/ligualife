@@ -1,7 +1,7 @@
 import React from 'react'
 import {
   AlertCircle,
-  ArrowLeft,
+  ArrowRight,
   Award,
   BookOpen,
   Check,
@@ -14,28 +14,32 @@ import {
   Sparkles,
   Target,
   Trophy,
-  X,
   Zap,
 } from 'lucide-react'
-import styles from '@/styles/StudentDashboard.module.css'
+import styles from './TopicStudyModals.module.css'
+import { Badge, Button, EmptyState, ModalDialog, Skeleton, Tabs } from '@/components/ui'
 import { useStudentPortal } from '@/context/StudentPortalContext'
 import { InfiniteTriviaModal } from '@/components/InfiniteTriviaModal'
 import { ShortReadingModal } from '@/components/ShortReadingModal'
 import { getTopicSummary } from '@/lib/curriculum-summary'
 import { getMixedPracticeItems } from '@/lib/student-portal-helpers'
 
-function getLegoBlockClass(blkText: string) {
+function getBlockClass(blkText: string) {
   const lower = blkText.toLowerCase()
   if (blkText.includes('🟡') || lower.includes('persona') || lower.includes('sujeto') || lower.includes('protagonista')) {
-    return `${styles.legoBlock} ${styles.legoBlockYellow}`
+    return `${styles.blockChip} ${styles.blockProtagonist}`
   }
   if (blkText.includes('🔵') || lower.includes('tiempo') || lower.includes('modal') || lower.includes('did') || lower.includes('do')) {
-    return `${styles.legoBlock} ${styles.legoBlockBlue}`
+    return `${styles.blockChip} ${styles.blockMoment}`
   }
   if (blkText.includes('🔴') || lower.includes('acción') || lower.includes('verbo')) {
-    return `${styles.legoBlock} ${styles.legoBlockRed}`
+    return `${styles.blockChip} ${styles.blockAction}`
   }
-  return styles.legoBlock
+  return styles.blockChip
+}
+
+function cleanBlockLabel(blkText: string) {
+  return blkText.replace(/[🟡🔵🔴]/g, '').trim()
 }
 
 function renderPromptWithBlank(prompt: string) {
@@ -49,7 +53,7 @@ function renderPromptWithBlank(prompt: string) {
         <span key={i}>
           {part}
           {i < parts.length - 1 && (
-            <span className={styles.blankSlotBadge} title="Espacio para responder en tu mente">
+            <span className={styles.blankSlot} title="Espacio para responder mentalmente">
               ( ... )
             </span>
           )}
@@ -62,19 +66,19 @@ function renderPromptWithBlank(prompt: string) {
 export function getTierVisual(tier: number) {
   switch (tier) {
     case 1:
-      return { name: 'Bronze', icon: <Award size={13} color="#ea580c" />, class: styles.tier1, desc: 'Streak 5+', color: '#ea580c' }
+      return { name: 'Bronze', icon: <Award size={14} strokeWidth={2.1} color="var(--feedback-warn-ink)" />, class: '', desc: 'Racha 5+', color: 'var(--feedback-warn-ink)' }
     case 2:
-      return { name: 'Silver', icon: <Shield size={13} color="#94A3B8" />, class: styles.tier2, desc: 'Streak 10+', color: '#94a3b8' }
+      return { name: 'Silver', icon: <Shield size={14} strokeWidth={2.1} color="var(--ink-2)" />, class: '', desc: 'Racha 10+', color: 'var(--ink-2)' }
     case 3:
-      return { name: 'Gold', icon: <Trophy size={13} color="#FBBF24" />, class: styles.tier3, desc: 'Streak 15+', color: '#f59e0b' }
+      return { name: 'Gold', icon: <Trophy size={14} strokeWidth={2.1} color="var(--feedback-warn-ink)" />, class: '', desc: 'Racha 15+', color: 'var(--feedback-warn-ink)' }
     case 4:
-      return { name: 'Diamond', icon: <Gem size={13} color="#38BDF8" />, class: styles.tier4, desc: 'Streak 20+', color: '#38bdf8' }
+      return { name: 'Diamond', icon: <Gem size={14} strokeWidth={2.1} color="var(--guide-ink)" />, class: '', desc: 'Racha 20+', color: 'var(--guide-ink)' }
     case 5:
     case 6:
-      return { name: 'Platinum', icon: <Crown size={13} color="#34D399" />, class: styles.tier5, desc: 'Streak 25+', color: '#10b981' }
+      return { name: 'Platinum', icon: <Crown size={14} strokeWidth={2.1} color="var(--feedback-success-ink)" />, class: '', desc: 'Racha 25+', color: 'var(--feedback-success-ink)' }
     case 0:
     default:
-      return { name: 'Unranked', icon: <CircleDot size={13} color="#64748B" />, class: styles.tier0, desc: 'Sin rango', color: '#475569' }
+      return { name: 'Sin rango', icon: <CircleDot size={14} strokeWidth={2.1} color="var(--ink-3)" />, class: '', desc: 'Sin rango', color: 'var(--ink-3)' }
   }
 }
 
@@ -100,324 +104,256 @@ export function TopicStudyModals() {
     closeShortReading,
   } = useStudentPortal()
 
+  const order = selectedTopic?.topicOrder ?? 0
+  const currentTier = masteryMap[order]?.tier ?? 0
+  const tierCfg = getTierVisual(currentTier)
+  const summary = selectedTopic
+    ? getTopicSummary(order, selectedTopic.topicName, selectedTopic.cachedSlides)
+    : null
+  const cleanTitle = selectedTopic && summary
+    ? (selectedTopic.topicName || summary.title).replace(/\s*\([^)]*\)/g, '').trim()
+    : ''
+
   return (
     <>
-      {/* === Modal de Repaso: Diapositiva Única de Concepto Esencial & Repaso Activo === */}
-      {selectedTopic && (() => {
-        const order = selectedTopic.topicOrder ?? 0
-        const currentTier = masteryMap[order]?.tier ?? 0
-        const tierCfg = getTierVisual(currentTier)
-        const summary = getTopicSummary(order, selectedTopic.topicName, selectedTopic.cachedSlides)
-        const cleanTitle = (selectedTopic.topicName || summary.title).replace(/\s*\([^)]*\)/g, '').trim()
+      <ModalDialog
+        open={Boolean(selectedTopic && summary)}
+        onClose={closeTopicModal}
+        title={cleanTitle}
+        subtitle={`Tema #${order} · ${tierCfg.name}`}
+        size="lg"
+      >
+        {selectedTopic && summary && (
+          <div className={styles.stack}>
+            <div className={styles.headerMeta}>
+              <Tabs<'resumen' | 'ia'>
+                ariaLabel="Modo de estudio del tema"
+                value={topicModalTab}
+                onChange={(val) => {
+                  setTopicModalTab(val)
+                  if (val === 'ia' && !practiceDoc && !practiceLoading) {
+                    generatePractice(selectedTopic)
+                  }
+                }}
+                items={[
+                  { value: 'resumen', label: 'Ficha de Resumen', icon: <BookOpen size={15} strokeWidth={2.1} /> },
+                  { value: 'ia', label: 'Repaso (15 retos)', icon: <Zap size={15} strokeWidth={2.1} /> },
+                ]}
+              />
+              <Badge variant="neutral" icon={tierCfg.icon}>{tierCfg.name}</Badge>
+            </div>
 
-        return (
-          <div className={styles.modalOverlay} onClick={closeTopicModal} role="dialog" aria-modal="true">
-            <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-              {/* Top Navigation Bar */}
-              <div className={styles.modalNavHeader}>
-                <button
-                  type="button"
-                  className={styles.modalBackBtn}
-                  onClick={closeTopicModal}
-                  aria-label="Volver al temario"
-                >
-                  <ArrowLeft size={18} />
-                  <span>Volver</span>
-                </button>
+            {practiceLimitNotice && (
+              <div className={styles.limitBanner} role="status">
+                <Clock size={16} strokeWidth={2.1} />
+                <span>{practiceLimitNotice}</span>
+              </div>
+            )}
 
-                <div className={styles.modalTitleWrap}>
-                  <span className={styles.tierBadge} style={{ borderColor: tierCfg.color, color: tierCfg.color }}>
-                    {tierCfg.icon}
-                  </span>
-                  <div className={styles.modalTitleText}>
-                    <span className={styles.modalTopicOrder}>Tema #{order}</span>
-                    <span className={styles.modalCleanTitle}>{cleanTitle}</span>
+            {/* VISTA 1: REPASO */}
+            {topicModalTab === 'ia' && (
+              <div className={styles.stack}>
+                {practiceLoading && (
+                  <div className={styles.sectionCard}>
+                    <div className={styles.sectionTitle}>
+                      <Sparkles size={17} strokeWidth={2.1} color="var(--ai-ink)" />
+                      <span>Generando tu sesión de repaso...</span>
+                    </div>
+                    <Skeleton height={54} radius="md" />
+                    <Skeleton height={54} radius="md" />
+                    <Skeleton height={54} radius="md" />
+                  </div>
+                )}
+
+                {!practiceLoading && practiceDoc?.activities && (() => {
+                  const mixedItems = getMixedPracticeItems(practiceDoc.activities)
+                  return (
+                    <>
+                      <div className={styles.sectionCard}>
+                        <div className={styles.sectionTitle}>
+                          <Sparkles size={17} strokeWidth={2.1} color="var(--ai-ink)" />
+                          <span>Gimnasio Mental de Repaso</span>
+                        </div>
+                        <p className={styles.descText}>
+                          Lee cada reto y responde mentalmente en menos de 3 segundos. Luego pulsa <strong>Ver solución</strong> para comprobar tu reflejo.
+                        </p>
+                      </div>
+
+                      <div className={styles.itemsList}>
+                        {mixedItems.map((item, idx) => {
+                          const isRevealed = Boolean(revealedSolutions[item.itemKey])
+                          const catVariant =
+                            item.category === 'pattern'
+                              ? 'guide'
+                              : item.category === 'trap'
+                                ? 'warn'
+                                : 'ai'
+
+                          return (
+                            <div key={item.itemKey} className={styles.itemRow}>
+                              <div className={styles.itemMeta}>
+                                <span className={styles.itemNum}>#{idx + 1}</span>
+                                <Badge variant={catVariant}>
+                                  {item.category === 'pattern' && <Layers size={12} strokeWidth={2.1} />}
+                                  {item.category === 'trap' && <AlertCircle size={12} strokeWidth={2.1} />}
+                                  {item.category === 'sprint' && <Zap size={12} strokeWidth={2.1} />}
+                                  <span>{item.categoryLabel}</span>
+                                </Badge>
+                              </div>
+
+                              <div className={styles.promptText}>{renderPromptWithBlank(item.prompt)}</div>
+
+                              {item.hint && (
+                                <div className={styles.hintRow}>
+                                  <Sparkles size={14} strokeWidth={2.1} />
+                                  <span>Pista: {item.hint}</span>
+                                </div>
+                              )}
+
+                              <div>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() =>
+                                    setRevealedSolutions((prev) => ({
+                                      ...prev,
+                                      [item.itemKey]: !prev[item.itemKey],
+                                    }))
+                                  }
+                                >
+                                  {isRevealed ? 'Ocultar solución' : 'Ver solución y explicación'}
+                                </Button>
+                              </div>
+
+                              {isRevealed && (
+                                <div className={styles.solutionBox}>
+                                  <div className={styles.solutionMain}>
+                                    <Check size={16} strokeWidth={2.1} />
+                                    <span>{item.solution}</span>
+                                  </div>
+                                  <div className={styles.solutionWhy}>{item.explanation}</div>
+                                </div>
+                              )}
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </>
+                  )
+                })()}
+
+                {!practiceLoading && !practiceDoc && (
+                  <EmptyState
+                    icon={<Zap size={24} strokeWidth={2.1} />}
+                    title="Sesión de Repaso Activo"
+                    description={`Genera 15 retos rápidos mezclados con pistas y explicaciones para fijar ${cleanTitle}.`}
+                    action={
+                      <Button variant="primary" size="sm" onClick={() => generatePractice(selectedTopic)}>
+                        <Sparkles size={15} strokeWidth={2.1} />
+                        <span>Iniciar Repaso (15 retos)</span>
+                      </Button>
+                    }
+                  />
+                )}
+              </div>
+            )}
+
+            {/* VISTA 2: FICHA DE RESUMEN */}
+            {topicModalTab === 'resumen' && (
+              <div className={styles.stack}>
+                <div className={styles.sectionCard}>
+                  <div className={styles.sectionTitle}>
+                    <Target size={17} strokeWidth={2.1} color="var(--guide-ink)" />
+                    <span>1. ¿De qué se trata el tema?</span>
+                  </div>
+                  <p className={styles.descText}>{summary.concept}</p>
+                </div>
+
+                <div className={styles.sectionCard}>
+                  <div className={styles.sectionTitle}>
+                    <Layers size={17} strokeWidth={2.1} color="var(--feedback-success-ink)" />
+                    <span>2. Bloques de sentido (Protagonista + Momento + Acción)</span>
+                  </div>
+                  <div className={styles.blocksRow}>
+                    {summary.structureBlocks.map((blk, i) => (
+                      <React.Fragment key={i}>
+                        <span className={getBlockClass(blk)}>{cleanBlockLabel(blk)}</span>
+                        {i < summary.structureBlocks.length - 1 && (
+                          <span className={styles.plusSign}>+</span>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
+                  <p className={styles.descText}>
+                    {summary.correctMethod.includes('—')
+                      ? summary.correctMethod.split('—').slice(1).join('—').trim()
+                      : summary.correctMethod}
+                  </p>
+                </div>
+
+                <div className={styles.sectionCard}>
+                  <div className={styles.sectionTitle}>
+                    <BookOpen size={17} strokeWidth={2.1} color="var(--ai-ink)" />
+                    <span>3. Ejemplos en acción</span>
+                  </div>
+                  <div className={styles.examplesList}>
+                    {summary.examples.map((ex, i) => (
+                      <div key={i} className={styles.exampleItem}>
+                        <div className={styles.exampleEn}>&ldquo;{ex.en}&rdquo;</div>
+                        <div className={styles.exampleEs}>→ {ex.es}</div>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  className={styles.modalCloseBtn}
-                  onClick={closeTopicModal}
-                  aria-label="Cerrar ventana"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-
-              {/* Tab Selector: Ficha de Resumen vs Repaso */}
-              <div className={styles.modalTabBar}>
-                <button
-                  type="button"
-                  className={`${styles.modalTabBtn} ${topicModalTab === 'resumen' ? styles.modalTabActive : ''}`}
-                  onClick={() => setTopicModalTab('resumen')}
-                >
-                  <BookOpen size={16} />
-                  <span>Ficha de Resumen</span>
-                </button>
-
-                <button
-                  type="button"
-                  className={`${styles.modalTabBtn} ${topicModalTab === 'ia' ? styles.modalTabActive : ''}`}
-                  onClick={() => {
-                    setTopicModalTab('ia')
-                    if (!practiceDoc && !practiceLoading) {
-                      generatePractice(selectedTopic)
-                    }
-                  }}
-                >
-                  <Zap size={16} />
-                  <span>Repaso</span>
-                </button>
-              </div>
-
-              <div className={styles.slidesContainer}>
-                {practiceLimitNotice && (
-                  <div className={styles.limitNoticeBanner}>
-                    <Clock size={16} />
-                    <span>{practiceLimitNotice}</span>
+                <div className={styles.sectionCard}>
+                  <div className={styles.sectionTitle}>
+                    <AlertCircle size={17} strokeWidth={2.1} color="var(--feedback-warn-ink)" />
+                    <span>4. Errores comunes a evitar</span>
                   </div>
-                )}
-
-                {/* VISTA 1: REPASO (15 RETOS MEZCLADOS) */}
-                {topicModalTab === 'ia' && (
-                  <div>
-                    {practiceLoading && (
-                      <div className={styles.aiLoadingState}>
-                        <div className={styles.aiSpinner} />
-                        <div className={styles.aiLoadingTitle}>Generando tu Sesión de Repaso...</div>
-                        <div className={styles.aiLoadingSub}>
-                          Estructurando 15 retos mezclados: Fill the Pattern, Spot the Trap y Reverse Sprint para <b>{cleanTitle}</b>.
-                        </div>
-                      </div>
-                    )}
-
-                    {!practiceLoading && practiceDoc && practiceDoc.activities && (() => {
-                      const mixedItems = getMixedPracticeItems(practiceDoc.activities)
-                      return (
-                        <div className={styles.practiceDoc}>
-                          <div className={styles.mentalGymBanner}>
-                            <div className={styles.mentalGymHeader}>
-                              <Sparkles size={18} color="#c084fc" />
-                              <span className={styles.mentalGymTitle}>Gimnasio Mental de Repaso</span>
-                            </div>
-                            <p className={styles.mentalGymDesc}>
-                              <strong>Sin escribir:</strong> Lee cada reto y responde mentalmente en menos de <strong>3 segundos</strong>. Luego pulsa <em>&quot;Ver Solución&quot;</em> para comprobar tu agilidad y reflejo inmediato.
-                            </p>
-                          </div>
-
-                          <div className={styles.practiceDocHeader}>
-                            <div className={styles.docTitleRow}>
-                              <Target size={20} color="var(--accent-primary)" />
-                              <div>
-                                <div className={styles.docTitle}>
-                                  {practiceDoc.documentTitle || `Sesión de Repaso: ${cleanTitle}`}
-                                </div>
-                                <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
-                                  15 retos rápidos mezclados para consolidar agilidad y reflejos automáticos
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className={styles.itemsList}>
-                            {mixedItems.map((item, idx) => {
-                              const itemKey = item.itemKey
-                              const isRevealed = revealedSolutions[itemKey]
-                              return (
-                                <div key={itemKey} className={styles.itemRow}>
-                                  <div className={styles.itemMetaRow}>
-                                    <span className={styles.itemNum}>#{idx + 1}</span>
-                                    <span
-                                      className={`${styles.mixedCategoryBadge} ${
-                                        item.category === 'pattern'
-                                          ? styles.badgePattern
-                                          : item.category === 'trap'
-                                            ? styles.badgeTrap
-                                            : styles.badgeSprint
-                                      }`}
-                                    >
-                                      {item.category === 'pattern' && <Layers size={12} />}
-                                      {item.category === 'trap' && <AlertCircle size={12} />}
-                                      {item.category === 'sprint' && <Zap size={12} />}
-                                      <span>{item.categoryLabel}</span>
-                                    </span>
-                                  </div>
-
-                                  <div className={styles.itemPromptRow}>
-                                    <span className={styles.itemPromptText}>{renderPromptWithBlank(item.prompt)}</span>
-                                  </div>
-
-                                  {item.hint && (
-                                    <div className={styles.itemHint}>
-                                      <Sparkles size={13} color="var(--accent-amber)" />
-                                      <span>Pista: {item.hint}</span>
-                                    </div>
-                                  )}
-
-                                  <div className={styles.itemActionRow}>
-                                    <button
-                                      type="button"
-                                      className={styles.solutionToggleBtn}
-                                      onClick={() =>
-                                        setRevealedSolutions((prev) => ({ ...prev, [itemKey]: !prev[itemKey] }))
-                                      }
-                                    >
-                                      {isRevealed ? 'Ocultar Solución' : 'Ver Solución & Explicación'}
-                                    </button>
-                                  </div>
-
-                                  {isRevealed && (
-                                    <div className={styles.solutionRevealBox}>
-                                      <div className={styles.solutionCorrect}>
-                                        <Check size={16} />
-                                        <span>{item.solution}</span>
-                                      </div>
-                                      <div className={styles.solutionWhy}>{item.explanation}</div>
-                                    </div>
-                                  )}
-                                </div>
-                              )
-                            })}
-                          </div>
-                        </div>
-                      )
-                    })()}
-
-                    {!practiceLoading && !practiceDoc && (
-                      <div className={styles.emptyPracticeCard}>
-                        <Zap size={34} color="#a855f7" />
-                        <h3>Sesión de Repaso Activo</h3>
-                        <p>
-                          Genera 15 retos rápidos mezclados con pistas y explicaciones para fijar <b>{cleanTitle}</b> en tu memoria.
-                        </p>
-                        <button
-                          type="button"
-                          className={styles.ctaPracticeBtn}
-                          onClick={() => generatePractice(selectedTopic)}
-                        >
-                          <Sparkles size={16} />
-                          <span>Iniciar Repaso (15 Retos)</span>
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* VISTA 2: FICHA ESENCIAL DE REPASO */}
-                {topicModalTab === 'resumen' && (
-                  <div>
-                    <div className={styles.summarySlideCard}>
-                      <div className={styles.summarySlideHeader}>
-                        <span className={styles.summaryHeaderTitle}>Ficha Esencial de Repaso</span>
-                      </div>
-
-                      <div className={styles.summaryGrid}>
-                        <div className={styles.summaryBlock}>
-                          <div className={styles.summaryBlockTitle}>
-                            <Target size={18} color="#38bdf8" />
-                            <span>1. ¿De qué se trata el tema?</span>
-                          </div>
-                          <p className={styles.summaryBlockDesc}>{summary.concept}</p>
-                        </div>
-
-                        <div className={styles.summaryBlock}>
-                          <div className={styles.summaryBlockTitle}>
-                            <Sparkles size={18} color="#10b981" />
-                            <span>2. La Forma Correcta de Hacerlo</span>
-                          </div>
-                          {summary.structureBlocks.some((b) => b.includes('🟡') || b.includes('🔵') || b.includes('🔴')) && (
-                            <div className={styles.tricolorPedagogyBadge}>
-                              <span>🇨🇴</span>
-                              <span>
-                                <strong>Bandera de Colombia:</strong> Persona 🟡 + Palabra de Tiempo 🔵 + Acción 🔴
-                              </span>
-                            </div>
-                          )}
-                          <div className={styles.legoBlocksRow}>
-                            {summary.structureBlocks.map((blk, i) => (
-                              <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                                <span className={getLegoBlockClass(blk)}>{blk}</span>
-                                {i < summary.structureBlocks.length - 1 && (
-                                  <span className={styles.legoPlus}>+</span>
-                                )}
-                              </span>
-                            ))}
-                          </div>
-                          <p className={styles.summaryBlockSub}>
-                            {summary.correctMethod.includes('—')
-                              ? summary.correctMethod.split('—').slice(1).join('—').trim()
-                              : summary.correctMethod}
-                          </p>
-                        </div>
-
-                        <div className={styles.summaryBlock}>
-                          <div className={styles.summaryBlockTitle}>
-                            <BookOpen size={18} color="#a855f7" />
-                            <span>3. Ejemplos en Acción</span>
-                          </div>
-                          <div className={styles.examplesList}>
-                            {summary.examples.map((ex, i) => (
-                              <div key={i} className={styles.exampleItem}>
-                                <div className={styles.exampleEn}>&quot;{ex.en}&quot;</div>
-                                <div className={styles.exampleEs}>→ {ex.es}</div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className={styles.summaryBlock}>
-                          <div className={styles.summaryBlockTitle}>
-                            <AlertCircle size={18} color="#f59e0b" />
-                            <span>4. Errores Comunes a Evitar</span>
-                          </div>
-                          <div className={styles.mistakeCompareBox}>
-                            <div className={styles.mistakeWrong}>
-                              <span className={styles.mistakeLabelWrong}>❌ Evita:</span>
-                              <span className={styles.mistakeText}>&quot;{summary.commonMistake.wrong}&quot;</span>
-                            </div>
-                            <div className={styles.mistakeRight}>
-                              <span className={styles.mistakeLabelRight}>✅ Lo correcto:</span>
-                              <span className={styles.mistakeText}>&quot;{summary.commonMistake.correct}&quot;</span>
-                            </div>
-                          </div>
-                          <p className={styles.summaryBlockSub} style={{ marginTop: '0.65rem' }}>
-                            {summary.commonMistake.explanation}
-                          </p>
-                        </div>
-                      </div>
+                  <div className={styles.mistakeGrid}>
+                    <div className={`${styles.mistakeBox} ${styles.mistakeWrong}`}>
+                      <span className={styles.mistakeLabelWrong}>Evita</span>
+                      <span className={styles.mistakeText}>&ldquo;{summary.commonMistake.wrong}&rdquo;</span>
                     </div>
-
-                    <div className={styles.resumenBottomCta}>
-                      <div>
-                        <div className={styles.ctaTitle}>¿Listo para practicar este tema?</div>
-                        <div className={styles.ctaSubtitle}>
-                          Pon a prueba tus reflejos con 15 ejercicios interactivos y soluciones explicadas.
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        className={styles.ctaPracticeBtn}
-                        onClick={() => {
-                          setTopicModalTab('ia')
-                          if (!practiceDoc && !practiceLoading) {
-                            generatePractice(selectedTopic)
-                          }
-                        }}
-                      >
-                        <Zap size={16} />
-                        <span>Ir a Repaso (15 Retos) →</span>
-                      </button>
+                    <div className={`${styles.mistakeBox} ${styles.mistakeRight}`}>
+                      <span className={styles.mistakeLabelRight}>Lo correcto</span>
+                      <span className={styles.mistakeText}>&ldquo;{summary.commonMistake.correct}&rdquo;</span>
                     </div>
                   </div>
-                )}
+                  <p className={styles.descText}>{summary.commonMistake.explanation}</p>
+                </div>
+
+                <div className={styles.ctaBanner}>
+                  <div>
+                    <strong style={{ fontFamily: 'var(--f-ui)', fontSize: '0.96rem', color: 'var(--ink)' }}>
+                      ¿Listo para practicar este tema?
+                    </strong>
+                    <p className={styles.descText}>
+                      Pon a prueba tus reflejos con 15 retos interactivos y soluciones explicadas.
+                    </p>
+                  </div>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={() => {
+                      setTopicModalTab('ia')
+                      if (!practiceDoc && !practiceLoading) {
+                        generatePractice(selectedTopic)
+                      }
+                    }}
+                  >
+                    <Zap size={15} strokeWidth={2.1} />
+                    <span>Ir a Repaso (15 retos)</span>
+                    <ArrowRight size={15} strokeWidth={2.1} />
+                  </Button>
+                </div>
               </div>
-            </div>
+            )}
           </div>
-        )
-      })()}
+        )}
+      </ModalDialog>
 
-      {/* === Modal Interactivo: Juego de Trivia Infinita === */}
       {showTriviaModal && activeTriviaTopic && (() => {
         const triviaMeta = getTopicSummary(activeTriviaTopic.order, activeTriviaTopic.name)
         return (
@@ -437,7 +373,6 @@ export function TopicStudyModals() {
         )
       })()}
 
-      {/* === Modal Interactivo: Short Reading con Audio TTS & IA === */}
       {activeReadingTopic && (
         <ShortReadingModal
           topicOrder={activeReadingTopic.order}

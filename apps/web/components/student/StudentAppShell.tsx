@@ -124,10 +124,10 @@ export function StudentAppShell({
   }
 
   const navItems: NavItemConfig[] = [
-    { key: 'summary', label: 'Inicio', shortLabel: 'Inicio', href: '/student', icon: <Home size={20} /> },
-    { key: 'classes', label: 'Clases', shortLabel: 'Clases', href: '/student/classes', icon: <Calendar size={20} /> },
-    { key: 'topics', label: 'Temario', shortLabel: 'Temario', href: '/student/topics', icon: <BookOpen size={20} /> },
-    { key: 'vocabulary', label: 'Vocabulario', shortLabel: 'Vocab.', href: '/student/vocabulary', icon: <Target size={20} /> },
+    { key: 'summary', label: 'Inicio', shortLabel: 'Inicio', href: '/student', icon: <Home size={20} strokeWidth={2.1} /> },
+    { key: 'classes', label: 'Clases', shortLabel: 'Clases', href: '/student/classes', icon: <Calendar size={20} strokeWidth={2.1} /> },
+    { key: 'topics', label: 'Temario', shortLabel: 'Temario', href: '/student/topics', icon: <BookOpen size={20} strokeWidth={2.1} /> },
+    { key: 'vocabulary', label: 'Vocabulario', shortLabel: 'Vocab.', href: '/student/vocabulary', icon: <Target size={20} strokeWidth={2.1} /> },
   ]
 
   const firstName = profile?.name?.split(' ')[0] || 'Estudiante'
@@ -178,7 +178,7 @@ export function StudentAppShell({
             title={sidebarExpanded ? 'Colapsar menú' : 'Desplegar menú'}
             aria-label={sidebarExpanded ? 'Colapsar menú' : 'Desplegar menú'}
           >
-            {sidebarExpanded ? <PanelLeftClose size={17} /> : <PanelLeftOpen size={17} />}
+            {sidebarExpanded ? <PanelLeftClose size={18} strokeWidth={2.1} /> : <PanelLeftOpen size={18} strokeWidth={2.1} />}
           </button>
         </div>
 
@@ -245,7 +245,7 @@ export function StudentAppShell({
                 onClick={openScheduleModal}
                 title={!sidebarExpanded ? 'Horario del profesor' : undefined}
               >
-                <span className={styles.navIconWrap}><Clock size={19} /></span>
+                <span className={styles.navIconWrap}><Clock size={19} strokeWidth={2.1} /></span>
                 {sidebarExpanded && <span className={styles.navLabel}>Horario Regular</span>}
               </button>
               <button
@@ -254,7 +254,7 @@ export function StudentAppShell({
                 onClick={openRateModal}
                 title={!sidebarExpanded ? 'Calificar profesor' : undefined}
               >
-                <span className={styles.navIconWrap}><Star size={19} /></span>
+                <span className={styles.navIconWrap}><Star size={19} strokeWidth={2.1} /></span>
                 {sidebarExpanded && <span className={styles.navLabel}>Calificar Profesor</span>}
               </button>
             </div>
@@ -271,7 +271,7 @@ export function StudentAppShell({
               onClick={handleInstallClick}
               title="Instalar LinguaLife como App"
             >
-              <Download size={16} />
+              <Download size={16} strokeWidth={2.1} />
               {sidebarExpanded && <span>Instalar App</span>}
             </button>
           )}
@@ -307,7 +307,7 @@ export function StudentAppShell({
                 title="Cerrar sesión"
                 aria-label="Cerrar sesión"
               >
-                <LogOut size={15} />
+                <LogOut size={16} strokeWidth={2.1} />
                 {sidebarExpanded && <span>Salir</span>}
               </button>
             )}
@@ -324,7 +324,7 @@ export function StudentAppShell({
             onClick={() => setMobileDrawerOpen(true)}
             aria-label="Abrir menú lateral"
           >
-            <Menu size={20} />
+            <Menu size={20} strokeWidth={2.1} />
           </button>
           <Link href="/student" className={styles.logoLink}>
             <LinguaLifeLogo size="sm" />
@@ -354,12 +354,12 @@ export function StudentAppShell({
                 onClick={() => setMobileDrawerOpen(false)}
                 aria-label="Cerrar menú"
               >
-                <X size={18} />
+                <X size={18} strokeWidth={2.1} />
               </button>
             </div>
 
             {profile && (
-              <div className={styles.profileMiniCard} style={{ marginBottom: '0.85rem' }}>
+              <div className={`${styles.profileMiniCard} ${styles.drawerProfile}`}>
                 <span className={styles.avatarCircle}>{initials}</span>
                 <div className={styles.profileMeta}>
                   <span className={styles.profileName}>{profile.name}</span>
@@ -429,7 +429,7 @@ export function StudentAppShell({
                       openScheduleModal()
                     }}
                   >
-                    <span className={styles.navIconWrap}><Clock size={19} /></span>
+                    <span className={styles.navIconWrap}><Clock size={19} strokeWidth={2.1} /></span>
                     <span className={styles.navLabel}>Ajustar Horario Regular</span>
                   </button>
                   <button
@@ -440,7 +440,7 @@ export function StudentAppShell({
                       openRateModal()
                     }}
                   >
-                    <span className={styles.navIconWrap}><Star size={19} /></span>
+                    <span className={styles.navIconWrap}><Star size={19} strokeWidth={2.1} /></span>
                     <span className={styles.navLabel}>Calificar a tu Profesor</span>
                   </button>
                 </div>
@@ -452,7 +452,7 @@ export function StudentAppShell({
             <div className={styles.sidebarFooter}>
               {showInstallAction && (
                 <button type="button" className={styles.installBtn} onClick={handleInstallClick}>
-                  <Download size={16} />
+                  <Download size={16} strokeWidth={2.1} />
                   <span>Instalar LinguaLife App</span>
                 </button>
               )}
@@ -466,7 +466,7 @@ export function StudentAppShell({
                     logout()
                   }}
                 >
-                  <LogOut size={16} />
+                  <LogOut size={16} strokeWidth={2.1} />
                   <span>Cerrar sesión</span>
                 </button>
               )}
@@ -475,28 +475,28 @@ export function StudentAppShell({
         </div>
       )}
 
+      {/* ═══ FLOATING GLASS TOAST (Nivel 2 — máx 2 capas) ═══ */}
+      {toastBanner && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`ll-glass ${toastBanner.type === 'success' ? 'll-glass--ok' : 'll-glass--err'} ${styles.floatingToast}`}
+        >
+          <span>{toastBanner.text}</span>
+          <button
+            type="button"
+            className={styles.toastCloseBtn}
+            onClick={dismissToast}
+            aria-label="Cerrar notificación"
+          >
+            <X size={16} strokeWidth={2.1} />
+          </button>
+        </div>
+      )}
+
       {/* ═══ MAIN CONTENT STAGE ═══ */}
       <main className={styles.mainStage}>
         <div className={styles.contentInner}>
-          {toastBanner && (
-            <div
-              role="status"
-              className={`${styles.toastBanner} ${
-                toastBanner.type === 'success' ? styles.toastSuccess : styles.toastError
-              }`}
-            >
-              <span>{toastBanner.text}</span>
-              <button
-                type="button"
-                className={styles.toastCloseBtn}
-                onClick={dismissToast}
-                aria-label="Cerrar notificación"
-              >
-                ✕
-              </button>
-            </div>
-          )}
-
           {children}
         </div>
       </main>

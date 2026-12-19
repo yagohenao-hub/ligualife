@@ -230,7 +230,7 @@ export function ShortReadingModal({
             <span className={styles.topicBadge}>Tema #{topicOrder}</span>
             <div className={styles.titleText}>
               <h2 className={styles.topicName}>{topicName}</h2>
-              <span className={styles.featureLabel}>📖 Short Reading (Micro-lectura enfocada)</span>
+              <span className={styles.featureLabel}>Short Reading (Micro-lectura enfocada)</span>
             </div>
           </div>
 
@@ -240,7 +240,7 @@ export function ShortReadingModal({
             onClick={onClose} 
             aria-label="Cerrar lectura"
           >
-            <X size={20} />
+            <X size={20} strokeWidth={2.1} />
           </button>
         </div>
 
@@ -263,12 +263,12 @@ export function ShortReadingModal({
                   >
                     {isPlayingAudio ? (
                       <>
-                        <Square size={16} />
+                        <Square size={16} strokeWidth={2.1} />
                         <span>Pausar Lectura</span>
                       </>
                     ) : (
                       <>
-                        <Volume2 size={18} />
+                        <Volume2 size={18} strokeWidth={2.1} />
                         <span>Escuchar Lectura</span>
                       </>
                     )}
@@ -281,7 +281,7 @@ export function ShortReadingModal({
                       onClick={handleStopAudio}
                       title="Detener audio"
                     >
-                      <Square size={14} />
+                      <Square size={14} strokeWidth={2.1} />
                     </button>
                   )}
 
@@ -320,7 +320,7 @@ export function ShortReadingModal({
                 <header className={styles.readingHeader}>
                   <h3 className={styles.readingTitle}>{reading.title}</h3>
                   <span className={styles.focusTag}>
-                    <Sparkles size={13} /> {reading.focusGrammar}
+                    <Sparkles size={13} strokeWidth={2.1} /> {reading.focusGrammar}
                   </span>
                 </header>
 
@@ -335,7 +335,7 @@ export function ShortReadingModal({
               {reading.quickQuestion && (
                 <div className={styles.comprehensionBox}>
                   <div className={styles.comprehensionHeader}>
-                    <HelpCircle size={17} color="var(--accent-primary)" />
+                    <HelpCircle size={17} color="var(--guide-ink)" strokeWidth={2.1} />
                     <span className={styles.comprehensionTitle}>Micro-Check de Comprensión</span>
                   </div>
 
@@ -379,12 +379,12 @@ export function ShortReadingModal({
                     <div className={styles.feedbackWrap}>
                       {selectedAnswer === reading.quickQuestion.correctIndex ? (
                         <div className={styles.feedbackSuccess}>
-                          <CheckCircle2 size={16} />
+                          <CheckCircle2 size={16} strokeWidth={2.1} />
                           <span>¡Correcto! {reading.quickQuestion.explanationEs}</span>
                         </div>
                       ) : (
                         <div className={styles.feedbackError}>
-                          <AlertCircle size={16} />
+                          <AlertCircle size={16} strokeWidth={2.1} />
                           <span>Revisa el texto. {reading.quickQuestion.explanationEs}</span>
                         </div>
                       )}
@@ -396,7 +396,7 @@ export function ShortReadingModal({
               {/* Banner de Aviso de Límite si se superó */}
               {limitNotice && (
                 <div className={styles.limitAlert}>
-                  <Clock size={16} />
+                  <Clock size={16} strokeWidth={2.1} />
                   <span>{limitNotice}</span>
                 </div>
               )}
@@ -415,7 +415,7 @@ export function ShortReadingModal({
             disabled={generatingAi}
             title="Diseñar una nueva variante de lectura de 100 palabras con Gemini"
           >
-            <RefreshCw size={15} className={generatingAi ? styles.spinIcon : ''} />
+            <RefreshCw size={15} className={generatingAi ? styles.spinIcon : ''} strokeWidth={2.1} />
             <span>{generatingAi ? 'Creando con IA...' : 'Generar otra lectura con IA'}</span>
           </button>
 
